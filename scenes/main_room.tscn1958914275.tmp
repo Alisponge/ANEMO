@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://cb6b4i545qsnv"]
+
+[ext_resource type="PackedScene" uid="uid://bo610oiydry06" path="res://scenes/van.tscn" id="1_i44h1"]
+[ext_resource type="Script" uid="uid://dc0ls3jcs2m1y" path="res://player.gd" id="1_nsuby"]
+[ext_resource type="Script" uid="uid://c27v3qogl7buc" path="res://scripts/storm/storm_manager.gd" id="3_dsxa0"]
+[ext_resource type="PackedScene" uid="uid://ydc5xlsxifba" path="res://scenes/tornado.tscn" id="4_i44h1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i44h1"]
+albedo_color = Color(0.053355604, 0.36976376, 0.062347993, 1)
+metallic_specular = 0.0
+
+[sub_resource type="Environment" id="Environment_c6fgr"]
+ambient_light_source = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dsxa0"]
+radius = 0.3203125
+height = 1.8095703
+
+[node name="Main_Room" type="Node3D"]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+use_collision = true
+size = Vector3(100, 0.2, 100)
+material = SubResource("StandardMaterial3D_i44h1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.884524, 0.4664947, 0, -0.4664947, 0.884524, 0, 29.87904, 26.72202)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_c6fgr")
+
+[node name="Van" parent="." instance=ExtResource("1_i44h1")]
+
+[node name="Player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("van_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9673746, 0)
+script = ExtResource("1_nsuby")
+van_node = NodePath("../Van")
+mouse_sensitivity = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08830571, 0)
+shape = SubResource("CapsuleShape3D_dsxa0")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4223361, 0)
+
+[node name="Storm_Manager" type="Node3D" parent="."]
+script = ExtResource("3_dsxa0")
+tornado_scene = ExtResource("4_i44h1")
