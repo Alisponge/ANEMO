@@ -22,7 +22,6 @@ func schedule_flash() -> void:
 	flash_time = randf_range(time_lower_bound, time_upper_bound)
 
 func lightning_burst() -> void:
-	print("Lightning flash")
 	var tween = create_tween()
 	
 	tween.tween_property(self, "light_energy", max_energy, 0.05)

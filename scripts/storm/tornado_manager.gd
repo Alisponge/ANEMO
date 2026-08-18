@@ -10,6 +10,7 @@ func _ready() -> void:
 	add_to_group("tornado")
 	targetPosition = _get_target_position()
 	print("tornado.tscn instanciated")
+	$Freight.play()
 
 func _get_target_position():
 	

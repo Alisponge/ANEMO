@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://ydc5xlsxifba"]
+[gd_scene load_steps=9 format=3 uid="uid://ydc5xlsxifba"]
 
 [ext_resource type="Script" uid="uid://b7rnaf3j1f6ai" path="res://scripts/storm/tornado_manager.gd" id="1_7jxaq"]
 [ext_resource type="PackedScene" uid="uid://d0pb67illka70" path="res://scenes/vortex_particles.tscn" id="2_shahy"]
 [ext_resource type="Script" uid="uid://djc44lwb1jlnd" path="res://scripts/storm/storm_updraft.gd" id="3_3gxx4"]
 [ext_resource type="Script" uid="uid://bhqq688xjjlvu" path="res://scripts/storm/lightning_manager.gd" id="4_2nlrq"]
 [ext_resource type="PackedScene" uid="uid://dfqdqy01u2yqs" path="res://scenes/lightning.tscn" id="4_vctls"]
+[ext_resource type="AudioStream" uid="uid://cermubpyr54dm" path="res://audio/wind/freight.mp3" id="6_yxxy5"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_7jxaq"]
 top_radius = 300.0
@@ -28,6 +29,7 @@ mesh = SubResource("CylinderMesh_7jxaq")
 [node name="Area3D" type="Area3D" parent="."]
 gravity_point_unit_distance = 1000.0
 script = ExtResource("3_3gxx4")
+lift_strength = 10000.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 500, 0)
@@ -36,6 +38,11 @@ shape = SubResource("CylinderShape3D_shahy")
 [node name="lightning_spawner" type="Node3D" parent="."]
 script = ExtResource("4_2nlrq")
 lightning_scene = ExtResource("4_vctls")
+
+[node name="Freight" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_yxxy5")
+autoplay = true
+max_distance = 1500.0
 
 [connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
 [connection signal="body_exited" from="Area3D" to="Area3D" method="_on_body_exited"]

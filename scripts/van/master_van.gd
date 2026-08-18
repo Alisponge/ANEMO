@@ -2,6 +2,7 @@ extends VehicleBody3D
 
 @export var max_engine_force: float = 300.0
 @export var max_steering_angle: float = 0.4
+@export var interior_exit_point: Node3D 
 
 @onready var driver_camera: Camera3D = $driver_camera
 
@@ -10,8 +11,8 @@ var current_driver: Node3D = null
 
 func _physics_process(delta):
 	if is_being_driven:
-		var steer_input = Input.get_axis("ui_right", "ui_left")
-		var accel_input = Input.get_axis("ui_down", "ui_up")
+		var steer_input = Input.get_axis("move_right", "move_left")
+		var accel_input = Input.get_axis("move_down", "move_up")
 		
 		steering = steer_input * max_steering_angle
 		engine_force = accel_input * max_engine_force
@@ -20,22 +21,34 @@ func _physics_process(delta):
 		steering = 0.0
 		
 	# Wind Forces
-	
 	var anemometer = get_tree().get_first_node_in_group("anemometer")
 	if anemometer != null:
 		var wind_direction: Vector3 = Vector3.RIGHT
 		var push_force: float = anemometer.current_wind_speed
 		
 		apply_central_force(wind_direction * push_force)
+		
+	# Extraction Logic
+	
+	if abs(global_position.x) > 500.0 or abs(global_position.z) > 500.0:
+		extract_to_garage()
+
+func extract_to_garage() -> void:
+	set_physics_process(false)
+	print("Extraction")
+	FadeTransition.transition_to_scene("res://scenes/garage.tscn")
 
 func enter_seat(player_node: Node3D):
 	current_driver = player_node
 	is_being_driven = true
 	
+	if driver_camera.has_method("reset_view"):
+		driver_camera.reset_view()
+	
 	player_node.set_physics_process(false)
 	player_node.hide()
 	
-	var player_col = player_node.get_node_or_null("CollisionShape3D")
+	var player_col = player_node.find_child("*CollisionShape3D*", true, false) as CollisionShape3D
 	if player_col:
 		player_col.disabled = true
 		
@@ -47,23 +60,23 @@ func exit_seat():
 	
 	is_being_driven = false
 	
-	current_driver.global_position = global_position + Vector3(0.0, 0.3, 0.0)
+	if interior_exit_point:
+		current_driver.global_transform = interior_exit_point.global_transform
+	else:
+		current_driver.global_position = global_position + Vector3(0.0, 0.3, 0.0)
+	
 	current_driver.show()
 	
 	if "is_driving" in current_driver:
 		current_driver.is_driving = false
 	
-	var player_col = current_driver.get_node_or_null("CollisionShape3D")
-	if player_col:
-		player_col.disabled = false
-	
-	var player_cam = current_driver.get_node_or_null("Camera3D")
+	var player_cam = current_driver.find_child("*Camera3D*", true, false) as Camera3D
 	if player_cam:
 		player_cam.make_current()
+	
+	var player_col = current_driver.find_child("*CollisionShape3D*", true, false) as CollisionShape3D
+	if player_col:
+		player_col.disabled = false
 		
 	current_driver.set_physics_process(true)
 	current_driver = null
-
-func _unhandled_input(event):
-	if is_being_driven and event.is_action_pressed("drive"):
-		exit_seat()

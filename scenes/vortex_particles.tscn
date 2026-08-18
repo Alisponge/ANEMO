@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://d0pb67illka70"]
+[gd_scene load_steps=24 format=3 uid="uid://d0pb67illka70"]
 
 [sub_resource type="Curve" id="Curve_wdsaw"]
 _data = [Vector2(0.02364865, 0), 0.0, 0.0, 0, 0, Vector2(0.14527026, 1), 0.0, 0.0, 0, 0, Vector2(0.7567567, 1), 0.0, 0.0, 0, 0, Vector2(0.9729729, 0), 0.0, 0.0, 0, 0]
@@ -54,10 +54,12 @@ billboard_mode = 3
 particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
+distance_fade_mode = 1
+distance_fade_min_distance = 5.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_xt2ba"]
 material = SubResource("StandardMaterial3D_8wxo7")
-size = Vector2(20, 20)
+size = Vector2(30, 30)
 
 [sub_resource type="Curve" id="Curve_ou35r"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.7466216, 0.3026135), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -84,6 +86,10 @@ radial_accel_max = 29.999996
 radial_accel_curve = SubResource("CurveTexture_dp0jj")
 tangential_accel_min = 70.0
 tangential_accel_max = 70.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_wdsaw"]
+material = SubResource("StandardMaterial3D_8wxo7")
+size = Vector2(50, 50)
 
 [sub_resource type="Curve" id="Curve_3t6q1"]
 _data = [Vector2(0, 0.22214586), 0.0, 0.0, 0, 0, Vector2(0.39864862, 1), 0.0, 0.0, 0, 0, Vector2(0.9527027, 0), 0.0, 0.0, 0, 0]
@@ -115,8 +121,10 @@ scale_curve = SubResource("CurveTexture_iji0h")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4y0ck"]
 transparency = 1
-albedo_color = Color(0.41568628, 0.21176471, 0.0627451, 0.78431374)
+albedo_color = Color(0.19375905, 0.08586972, 0.014318923, 0.78431374)
 billboard_mode = 2
+distance_fade_mode = 1
+distance_fade_min_distance = 5.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_8wxo7"]
 material = SubResource("StandardMaterial3D_4y0ck")
@@ -154,6 +162,8 @@ scale_curve = SubResource("CurveTexture_l8rog")
 transparency = 1
 albedo_color = Color(0.41568628, 0.21176471, 0.0627451, 0.34117648)
 billboard_mode = 2
+distance_fade_mode = 1
+distance_fade_min_distance = 5.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_ttplg"]
 material = SubResource("StandardMaterial3D_dqh3t")
@@ -162,27 +172,29 @@ size = Vector2(10, 10)
 [node name="tornado_particles" type="Node3D"]
 
 [node name="vortex_particles" type="GPUParticles3D" parent="."]
-amount = 7000
+amount = 3000
 lifetime = 15.0
-visibility_aabb = AABB(-500, -50, -500, 1000, 1200, 1000)
+visibility_aabb = AABB(-1000, -500, -1000, 2000, 2000, 2000)
 process_material = SubResource("ParticleProcessMaterial_4y0ck")
 draw_pass_1 = SubResource("QuadMesh_xt2ba")
 
 [node name="spine_particles" type="GPUParticles3D" parent="."]
-amount = 10000
+amount = 100
 lifetime = 3.5
-visibility_aabb = AABB(-500, -50, -500, 1000, 1200, 1000)
+visibility_aabb = AABB(-1000, -500, -1000, 2000, 2000, 2000)
 process_material = SubResource("ParticleProcessMaterial_3t6q1")
-draw_pass_1 = SubResource("QuadMesh_xt2ba")
+draw_pass_1 = SubResource("QuadMesh_wdsaw")
 
 [node name="ground_debris_particles" type="GPUParticles3D" parent="."]
 amount = 100
 lifetime = 5.0
+visibility_aabb = AABB(-1000, -500, -1000, 2000, 2000, 2000)
 process_material = SubResource("ParticleProcessMaterial_kj4nf")
 draw_pass_1 = SubResource("QuadMesh_8wxo7")
 
 [node name="ground_dust_particles" type="GPUParticles3D" parent="."]
 amount = 30
 lifetime = 5.0
+visibility_aabb = AABB(-1000, -500, -1000, 2000, 2000, 2000)
 process_material = SubResource("ParticleProcessMaterial_y1l0c")
 draw_pass_1 = SubResource("QuadMesh_ttplg")

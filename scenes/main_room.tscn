@@ -1,12 +1,13 @@
 [gd_scene load_steps=15 format=4 uid="uid://cb6b4i545qsnv"]
 
 [ext_resource type="PackedScene" uid="uid://bo610oiydry06" path="res://scenes/van.tscn" id="1_i44h1"]
-[ext_resource type="Script" uid="uid://dc0ls3jcs2m1y" path="res://player.gd" id="1_nsuby"]
 [ext_resource type="Script" uid="uid://c27v3qogl7buc" path="res://scripts/storm/storm_manager.gd" id="3_dsxa0"]
 [ext_resource type="Script" uid="uid://dw6ajinxr4epg" path="res://scripts/terrain/generate_terrain.gd" id="3_w27ju"]
 [ext_resource type="PackedScene" uid="uid://ydc5xlsxifba" path="res://scenes/tornado.tscn" id="4_i44h1"]
 [ext_resource type="Shape3D" uid="uid://dpkowpybx7f8d" path="res://scenes/terrain_collision.res" id="4_ruwqf"]
 [ext_resource type="PackedScene" uid="uid://d0cs5yk0ij0xb" path="res://scenes/debug_overlay.tscn" id="5_eaoe7"]
+[ext_resource type="PackedScene" uid="uid://dop6qtc0acb4n" path="res://scenes/player.tscn" id="6_ruwqf"]
+[ext_resource type="Script" uid="uid://e130kd2km8ns" path="res://scripts/mission_manager.gd" id="8_2noi8"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_i44h1"]
 sky_top_color = Color(0.20235455, 0.098852344, 0.4250097, 1)
@@ -49,10 +50,6 @@ _surfaces = [{
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_2noi8"]
 seed = -1663698233
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dsxa0"]
-radius = 0.3203125
-height = 1.8095703
-
 [node name="Main_Room" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -77,21 +74,13 @@ noise = SubResource("FastNoiseLite_2noi8")
 shape = ExtResource("4_ruwqf")
 
 [node name="play_space" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 481.531, 0.2587502, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 468.51657, -1.2444224, 0)
 
 [node name="Van" parent="play_space" instance=ExtResource("1_i44h1")]
 
-[node name="Player" type="CharacterBody3D" parent="play_space" node_paths=PackedStringArray("van_node")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9673746, 0)
-script = ExtResource("1_nsuby")
+[node name="Player" parent="play_space" node_paths=PackedStringArray("van_node") instance=ExtResource("6_ruwqf")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.9093597, 0.15151203)
 van_node = NodePath("../Van")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="play_space/Player"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08830571, 0)
-shape = SubResource("CapsuleShape3D_dsxa0")
-
-[node name="Camera3D" type="Camera3D" parent="play_space/Player"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4223361, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.34202012, -0.93969256, 0, 0.93969256, 0.34202012, 0, 29.638794, -1000)
@@ -99,3 +88,43 @@ light_energy = 0.05
 light_volumetric_fog_energy = 1.64
 
 [node name="DebugOverlay" parent="." instance=ExtResource("5_eaoe7")]
+visible = false
+
+[node name="Mission_Manager" type="CanvasLayer" parent="."]
+script = ExtResource("8_2noi8")
+
+[node name="ui_container" type="Control" parent="Mission_Manager"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="objective_label" type="Label" parent="Mission_Manager/ui_container"]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 160.0
+offset_right = 177.0
+offset_bottom = 183.0
+
+[node name="estimated_ef_label" type="Label" parent="Mission_Manager/ui_container"]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 221.0
+offset_right = 180.0
+offset_bottom = 244.0
+
+[node name="biome_label" type="Label" parent="Mission_Manager/ui_container"]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 279.0
+offset_right = 184.0
+offset_bottom = 302.0
+
+[node name="danger_rating_label" type="Label" parent="Mission_Manager/ui_container"]
+layout_mode = 0
+offset_left = 161.0
+offset_top = 355.0
+offset_right = 201.0
+offset_bottom = 378.0

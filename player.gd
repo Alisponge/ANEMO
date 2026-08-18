@@ -2,22 +2,22 @@ extends CharacterBody3D
 
 const SPEED = 3.0
 @export var van_node: VehicleBody3D
-
 @export var mouse_sensitivity: float = 0.003
-@onready var camera = $Camera3D
 
-# Add a state flag to track driving status
+@onready var camera = $Camera3D
+@onready var raycast: RayCast3D = $Camera3D/RayCast3D
+@onready var left_hand = $Camera3D/left_hand
+@onready var right_hand = $Camera3D/right_hand
+
+var current_interactable: Node = null
 var is_driving: bool = false
 
 func _physics_process(delta: float) -> void:
-	# Ignore player movement completely if currently driving
 	if is_driving:
 		return
-
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-
-	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * SPEED
@@ -25,7 +25,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-
 	move_and_slide()
 
 func _ready():
@@ -34,18 +33,49 @@ func _ready():
 		camera.make_current()
 
 func _unhandled_input(event):
-	# Ignore mouse movement if currently driving
-	if is_driving:
-		return
-
-	if event is InputEventMouseMotion:
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		camera.rotate_x(-event.relative.y * mouse_sensitivity)
-		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-80), deg_to_rad(80))
-		
+	
 	if event.is_action_pressed("drive"):
 		if van_node and van_node.has_method("enter_seat"):
 			if not van_node.is_being_driven:
 				is_driving = true
 				van_node.enter_seat(self)
 				get_viewport().set_input_as_handled()
+				
+				left_hand.set_driving_mode(true)
+				right_hand.set_driving_mode(true)
+			elif van_node.is_being_driven:
+				is_driving = false
+				van_node.exit_seat()
+				
+				left_hand.set_driving_mode(false)
+				right_hand.set_driving_mode(false)
+	
+	# Interaction framework
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			if raycast.is_colliding():
+				var target = raycast.get_collider()
+				var hit_point = raycast.get_collision_point()
+				
+				print("INTERACTION: Raycast hit: ", target.name)
+				
+				if target.has_method("start_interact"):
+					print("INTERACTION: Target has function 'start_interact'")
+					current_interactable = target
+					current_interactable.start_interact()
+					right_hand.reach_out(target, hit_point)
+					
+				elif target.has_method("on_interact"):
+					print("INTERACTION: Target has function 'on_interact'")
+					target.on_interact()
+					right_hand.poke_button(target, hit_point)
+		else:
+			if current_interactable:
+				if current_interactable.has_method("stop_interact"):
+					current_interactable.stop_interact()
+				current_interactable = null
+				right_hand.return_to_rest()
+	
+	if event is InputEventMouseMotion and current_interactable:
+		if current_interactable.has_method("process_drag"):
+			current_interactable.process_drag(event.relative.y)

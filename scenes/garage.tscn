@@ -1,0 +1,122 @@
+[gd_scene load_steps=14 format=3 uid="uid://ccm8stjk1rf4k"]
+
+[ext_resource type="Script" uid="uid://t81go6hhxj3q" path="res://scripts/garage/master_garage.gd" id="1_3yerp"]
+[ext_resource type="Material" uid="uid://cuwjge1nbgy6a" path="res://materials/garage_floor.tres" id="2_18b1i"]
+[ext_resource type="Material" uid="uid://cq7hwf0y84mxb" path="res://materials/garage_roof.tres" id="3_47l8i"]
+[ext_resource type="PackedScene" uid="uid://dop6qtc0acb4n" path="res://scenes/player.tscn" id="4_6thhw"]
+[ext_resource type="Material" uid="uid://bjufxuc76iapo" path="res://materials/garage_brick.tres" id="4_v0fcm"]
+[ext_resource type="Script" uid="uid://b4u0vh4molkic" path="res://scripts/garage/monitor/monitor_screen_texture.gd" id="6_47l8i"]
+[ext_resource type="PackedScene" uid="uid://bdywhgpl6inng" path="res://scenes/monitor_screen.tscn" id="7_47l8i"]
+[ext_resource type="Script" uid="uid://54dcfr0r3ubl" path="res://scripts/garage/monitor/monitor_interaction.gd" id="8_oyih7"]
+[ext_resource type="Script" uid="uid://oarj0qcsafrd" path="res://scripts/garage/master_chair.gd" id="8_v0fcm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47l8i"]
+resource_local_to_scene = true
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_v0fcm"]
+material = SubResource("StandardMaterial3D_47l8i")
+size = Vector2(1, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v0fcm"]
+size = Vector3(1, 0.5515137, 0.0053710938)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oyih7"]
+size = Vector3(2.5292969, 1, 1.8094482)
+
+[node name="Garage" type="Node3D" node_paths=PackedStringArray("menu_camera", "player")]
+script = ExtResource("1_3yerp")
+menu_camera = NodePath("MenuCamera")
+player = NodePath("Player")
+
+[node name="Room Structure" type="Node3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.789093, 0, 0)
+use_collision = true
+size = Vector3(14.578186, 0.005859375, 6)
+material = ExtResource("2_18b1i")
+
+[node name="Ceiling" type="CSGBox3D" parent="Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.883072, 3.7739174, 0)
+size = Vector3(14.766144, 0.005859375, 6)
+material = ExtResource("3_47l8i")
+
+[node name="Left Wall" type="CSGBox3D" parent="Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7839813, 1.888, 3)
+size = Vector3(14.567963, 3.775, 0.4)
+material = ExtResource("4_v0fcm")
+
+[node name="Back Wall" type="CSGBox3D" parent="Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.219984, 1.888, 0.0056881905)
+size = Vector3(0.306042, 3.775, 6.388623)
+material = ExtResource("4_v0fcm")
+
+[node name="Divider Wall" type="CSGBox3D" parent="Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8890705, 1.888, -1.4425418)
+size = Vector3(0.306042, 3.775, 3.4921632)
+
+[node name="Right Wall" type="CSGBox3D" parent="Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8095398, 1.8876953, -3)
+size = Vector3(14.61908, 3.7753906, 0.4)
+material = ExtResource("4_v0fcm")
+
+[node name="Desk" type="Node3D" parent="."]
+
+[node name="Desk" type="CSGBox3D" parent="Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.089759, 0.9263227, -2.320045)
+size = Vector3(2.3388062, 0.09814453, 1)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.028181, 1.7596219, -3.5279098)
+light_color = Color(0.9684637, 0.65317726, 0.5369163, 1)
+light_energy = 0.395
+
+[node name="PC" type="Node3D" parent="Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.47728038)
+
+[node name="Monitor" type="CSGBox3D" parent="Desk/PC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.063045, 1.4596779, -2.5361705)
+size = Vector3(1, 0.6, 0.03)
+
+[node name="ScreenFace" type="MeshInstance3D" parent="Desk/PC" node_paths=PackedStringArray("screen_viewport")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.063515, 1.4800539, -2.5190609)
+mesh = SubResource("QuadMesh_v0fcm")
+script = ExtResource("6_47l8i")
+screen_viewport = NodePath("SubViewport")
+
+[node name="SubViewport" type="SubViewport" parent="Desk/PC/ScreenFace"]
+size = Vector2i(1024, 768)
+
+[node name="MonitorScreen" parent="Desk/PC/ScreenFace/SubViewport" instance=ExtResource("7_47l8i")]
+offset_left = -1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
+
+[node name="Area3D" type="Area3D" parent="Desk/PC/ScreenFace" node_paths=PackedStringArray("viewport")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03895092)
+script = ExtResource("8_oyih7")
+viewport = NodePath("../SubViewport")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Desk/PC/ScreenFace/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0008544922, -0.03455758)
+shape = SubResource("BoxShape3D_v0fcm")
+
+[node name="Chair" type="CSGCylinder3D" parent="Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9813, 0.27176106, -1.2575418)
+height = 0.515625
+
+[node name="Area3D" type="Area3D" parent="Desk/Chair"]
+script = ExtResource("8_v0fcm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Desk/Chair/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14648485, 0, 0.40472412)
+shape = SubResource("BoxShape3D_oyih7")
+
+[node name="Player" parent="." instance=ExtResource("4_6thhw")]
+transform = Transform3D(0.9983176, 0, 0.057982214, 0, 1, 0, -0.057982214, 0, 0.9983176, 7.772781, 1.4598026, 0.62978625)
+
+[node name="MenuCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.061321, 1.4575992, -1.719262)
