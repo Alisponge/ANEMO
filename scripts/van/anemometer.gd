@@ -8,7 +8,7 @@ extends CSGBox3D
 
 var current_wind_speed: float = 0.0
 
-func _process(delta):
+func _process(_delta):
 	var tornado = get_tree().get_nodes_in_group("tornado")
 	
 	if tornado.size() > 0:

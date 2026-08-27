@@ -1,12 +1,12 @@
 [gd_scene load_steps=14 format=3 uid="uid://ccm8stjk1rf4k"]
 
 [ext_resource type="Script" uid="uid://t81go6hhxj3q" path="res://scripts/garage/master_garage.gd" id="1_3yerp"]
-[ext_resource type="Material" uid="uid://cuwjge1nbgy6a" path="res://materials/garage_floor.tres" id="2_18b1i"]
-[ext_resource type="Material" uid="uid://cq7hwf0y84mxb" path="res://materials/garage_roof.tres" id="3_47l8i"]
+[ext_resource type="Material" uid="uid://cuwjge1nbgy6a" path="res://materials/garage/garage_floor.tres" id="2_18b1i"]
+[ext_resource type="Material" uid="uid://cq7hwf0y84mxb" path="res://materials/garage/garage_roof.tres" id="3_47l8i"]
 [ext_resource type="PackedScene" uid="uid://dop6qtc0acb4n" path="res://scenes/player.tscn" id="4_6thhw"]
-[ext_resource type="Material" uid="uid://bjufxuc76iapo" path="res://materials/garage_brick.tres" id="4_v0fcm"]
+[ext_resource type="Material" uid="uid://bjufxuc76iapo" path="res://materials/garage/garage_brick.tres" id="4_v0fcm"]
 [ext_resource type="Script" uid="uid://b4u0vh4molkic" path="res://scripts/garage/monitor/monitor_screen_texture.gd" id="6_47l8i"]
-[ext_resource type="PackedScene" uid="uid://bdywhgpl6inng" path="res://scenes/monitor_screen.tscn" id="7_47l8i"]
+[ext_resource type="PackedScene" uid="uid://bdywhgpl6inng" path="res://scenes/van/monitor_screen.tscn" id="7_47l8i"]
 [ext_resource type="Script" uid="uid://54dcfr0r3ubl" path="res://scripts/garage/monitor/monitor_interaction.gd" id="8_oyih7"]
 [ext_resource type="Script" uid="uid://oarj0qcsafrd" path="res://scripts/garage/master_chair.gd" id="8_v0fcm"]
 

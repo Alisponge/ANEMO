@@ -6,7 +6,7 @@
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Control" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("van_speed_label", "wind_speed_label", "van_position_label")]
+[node name="Control" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("van_speed_label", "wind_speed_label", "van_position_label", "line_edit")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 372.0
@@ -15,6 +15,7 @@ script = ExtResource("1_wl0fn")
 van_speed_label = NodePath("Van Speed")
 wind_speed_label = NodePath("Wind Speed")
 van_position_label = NodePath("Van Position")
+line_edit = NodePath("../LineEdit")
 
 [node name="Van Speed" type="Label" parent="CanvasLayer/Control"]
 layout_mode = 0
@@ -35,3 +36,11 @@ offset_top = 66.0
 offset_right = 40.0
 offset_bottom = 89.0
 text = "Van Position: 0, 0, 0"
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer"]
+offset_left = 111.0
+offset_top = 571.0
+offset_right = 977.0
+offset_bottom = 602.0
+
+[connection signal="text_submitted" from="CanvasLayer/LineEdit" to="CanvasLayer/Control" method="_on_line_edit_text_submitted"]

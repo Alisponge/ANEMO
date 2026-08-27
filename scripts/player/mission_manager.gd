@@ -32,10 +32,10 @@ func _ready() -> void:
 	var current_biome = GameManager.current_mission_information["biome"]
 	var danger_rating = "30/100"
 	
-	objective_label.text = current_objective
-	estimated_ef_label.text = current_estimated_ef
-	biome_label.text = current_biome
-	danger_rating_label.text = danger_rating
+	objective_label.text = "OBJECTIVE: " +current_objective
+	estimated_ef_label.text = "ESTIMATED EF RATING: " + current_estimated_ef
+	biome_label.text = "CURRENT BIOME: " + current_biome
+	danger_rating_label.text = "DANGER RATING: " + danger_rating
 	
 	flash_information()
 

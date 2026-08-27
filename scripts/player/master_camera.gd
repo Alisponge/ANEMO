@@ -3,7 +3,7 @@ extends Camera3D
 var tornado: Node3D
 @export var max_shake_distance: float = 500
 @export var max_shake_intensity: float = 1.5
-@export var mouse_sensitivity: float = 0.003
+@export var mouse_sensitivity: float = GameManager.sensitivity
 @export var is_driver_camera: bool = false
 
 var noise: FastNoiseLite = FastNoiseLite.new()
@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 	
 	var distance = global_position.distance_to(tornado.global_position)
 	var intensity = clamp(1.0 - (distance / max_shake_distance), 0.0, 1.0)
-	var shake = intensity * intensity * 0.5
+	var shake = intensity * intensity * 0.05
 	
 	if shake > 0.0:
 		h_offset = noise.get_noise_2d(time, 0.0) * max_shake_intensity * shake

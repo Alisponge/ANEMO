@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://vyl4fijrutd"]
+
+[ext_resource type="Script" uid="uid://c2j7f4irjk525" path="res://scripts/storm/debris/cardboard_behaviour.gd" id="1_l3nub"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iutus"]
+size = Vector3(1, 1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iutus"]
+size = Vector3(1, 1, 0.1)
+
+[node name="Cardboard" type="Node3D"]
+script = ExtResource("1_l3nub")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("BoxShape3D_iutus")
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="RigidBody3D"]
+aabb = AABB(-0.5, -0.5, -0.05, 1, 1, 0.1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = SubResource("BoxMesh_iutus")
+skeleton = NodePath("../..")
+
+[connection signal="screen_exited" from="RigidBody3D/VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

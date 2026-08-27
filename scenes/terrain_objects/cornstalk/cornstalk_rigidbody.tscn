@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://yxjjftmr23my"]
+
+[ext_resource type="PackedScene" uid="uid://byhxxr3oc1g1f" path="res://models/objects/cornstalk.glb" id="1_7nsru"]
+[ext_resource type="Script" uid="uid://dhe1peve8lhcg" path="res://scripts/terrain/cornstalk_rigidbody.gd" id="1_rogar"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rogar"]
+radius = 0.10058594
+
+[node name="CornstalkRigidbody" type="RigidBody3D" groups=["terrain_object"]]
+script = ExtResource("1_rogar")
+
+[node name="cornstalk" parent="." instance=ExtResource("1_7nsru")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_rogar")

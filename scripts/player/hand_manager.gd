@@ -15,7 +15,7 @@ func _ready():
 	position = standing_position
 	hide()
 
-func _process(delta):
+func _process(_delta):
 	if is_interacting and tracked_object != null:
 		
 		var current_global_base = get_parent().to_global(current_base_position)

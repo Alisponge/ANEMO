@@ -3,27 +3,47 @@ extends VehicleBody3D
 @export var max_engine_force: float = 300.0
 @export var max_steering_angle: float = 0.4
 @export var interior_exit_point: Node3D 
+@export var steering_speed: float = 2.5
+
+@export var electronics: Array[Node]
 
 @onready var driver_camera: Camera3D = $driver_camera
 
 var is_being_driven: bool = false
 var current_driver: Node3D = null
 
-func _physics_process(delta):
+func _ready() -> void:
+	GameManager.disable_electronics.connect(disable_electronics)
+
+func disable_electronics() -> void:
+	for light in electronics:
+		light.visible = false
+		await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
+		light.visible = true
+		await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
+		light.visible = false
+
+func _physics_process(_delta):
+	GameManager.van_pos = self.global_position
 	if is_being_driven:
 		var steer_input = Input.get_axis("move_right", "move_left")
+		var target_steering = steer_input * max_steering_angle
+		
 		var accel_input = Input.get_axis("move_down", "move_up")
 		
-		steering = steer_input * max_steering_angle
+		steering = move_toward(steering, target_steering, steering_speed * _delta)
 		engine_force = accel_input * max_engine_force
 	else:
 		engine_force = 0.0
 		steering = 0.0
 		
+		
 	# Wind Forces
 	var anemometer = get_tree().get_first_node_in_group("anemometer")
-	if anemometer != null:
-		var wind_direction: Vector3 = Vector3.RIGHT
+	var tornado = get_tree().get_first_node_in_group("tornado")
+	
+	if anemometer != null and tornado != null:
+		var wind_direction = (tornado.global_position - global_position).normalized()
 		var push_force: float = anemometer.current_wind_speed
 		
 		apply_central_force(wind_direction * push_force)
@@ -37,8 +57,13 @@ func extract_to_garage() -> void:
 	set_physics_process(false)
 	print("Extraction")
 	FadeTransition.transition_to_scene("res://scenes/garage.tscn")
-
+ 
 func enter_seat(player_node: Node3D):
+	
+	GameManager.send_radio_message.emit("Message 1", "Test Sender")
+	
+	GameManager.send_radio_message.emit("Message 2", "Test Sender")
+	
 	current_driver = player_node
 	is_being_driven = true
 	

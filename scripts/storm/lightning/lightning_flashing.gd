@@ -1,6 +1,6 @@
 extends OmniLight3D
 
-@export var max_energy: float = 100
+@export var max_energy: float = 15
 @export var time_lower_bound: float = 2
 @export var time_upper_bound: float = 7
 
