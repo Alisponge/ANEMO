@@ -1,0 +1,123 @@
+[gd_scene load_steps=15 format=3 uid="uid://d0pb67illka70"]
+
+[sub_resource type="Curve" id="Curve_wdsaw"]
+_data = [Vector2(0.02364865, 0), 0.0, 0.0, 0, 0, Vector2(0.14527026, 1), 0.0, 0.0, 0, 0, Vector2(0.7567567, 1), 0.0, 0.0, 0, 0, Vector2(0.9729729, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_ou35r"]
+curve = SubResource("Curve_wdsaw")
+
+[sub_resource type="Curve" id="Curve_iji0h"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_kj4nf"]
+curve = SubResource("Curve_iji0h")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4y0ck"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 1.0
+emission_ring_radius = 25.0
+emission_ring_inner_radius = 25.0
+emission_ring_cone_angle = 0.0
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 100.0
+initial_velocity_max = 110.0
+tangential_accel_min = 44.999996
+tangential_accel_max = 59.999996
+alpha_curve = SubResource("CurveTexture_ou35r")
+turbulence_enabled = true
+turbulence_noise_strength = 10.0
+turbulence_noise_scale = 1.5
+turbulence_influence_over_life = SubResource("CurveTexture_kj4nf")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8wxo7"]
+transparency = 2
+alpha_scissor_threshold = 0.542
+alpha_antialiasing_mode = 0
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.076389916, 0.025219062, 1.504086e-08, 1)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 2.0
+distance_fade_mode = 1
+distance_fade_min_distance = 5.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_xt2ba"]
+material = SubResource("StandardMaterial3D_8wxo7")
+size = Vector2(45, 45)
+
+[sub_resource type="Curve" id="Curve_jhwxp"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_q7qir"]
+_limits = [-2.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_bbgmk"]
+_data = [Vector2(0.0033783764, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_0j215"]
+curve_x = SubResource("Curve_jhwxp")
+curve_y = SubResource("Curve_q7qir")
+curve_z = SubResource("Curve_bbgmk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jhwxp"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.0
+emission_ring_radius = 100.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 0.1000001
+orbit_velocity_curve = SubResource("CurveXYZTexture_0j215")
+radial_velocity_min = -2.0000224
+radial_velocity_max = -2.0000224
+gravity = Vector3(0, 5, 0)
+scale_min = 0.79999995
+scale_max = 1.1999999
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q7qir"]
+transparency = 1
+albedo_color = Color(0.23137255, 0.13725491, 0.015686275, 0.78431374)
+texture_filter = 0
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_bbgmk"]
+material = SubResource("StandardMaterial3D_q7qir")
+
+[node name="tornado_particles" type="Node3D"]
+
+[node name="vortex_particles" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 2500
+lifetime = 15.0
+visibility_aabb = AABB(-1000, -500, -1000, 2000, 2000, 2000)
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_4y0ck")
+draw_pass_1 = SubResource("QuadMesh_xt2ba")
+
+[node name="debris" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+amount = 1000
+lifetime = 10.0
+visibility_aabb = AABB(-1000, -500, -1000, 2000, 2000, 2000)
+local_coords = true
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_jhwxp")
+draw_pass_1 = SubResource("QuadMesh_bbgmk")

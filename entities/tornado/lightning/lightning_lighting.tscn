@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://dfqdqy01u2yqs"]
+
+[ext_resource type="Script" uid="uid://rrg35sl7fl4x" path="res://entities/tornado/lightning/lightning_flashing.gd" id="1_cfspm"]
+
+[node name="Lightning" type="Node3D"]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+visible = false
+light_color = Color(0.8392157, 1, 1, 1)
+light_energy = 15.0
+light_volumetric_fog_energy = 100.0
+omni_range = 300.0
+omni_attenuation = 1.2
+script = ExtResource("1_cfspm")
+max_energy = 500.0

@@ -13,12 +13,22 @@ config_version=5
 config/name="ANEMO"
 run/main_scene="uid://n771snm3217"
 config/features=PackedStringArray("4.5", "Forward Plus")
-config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="res://systems/AudioBus.tres"
 
 [autoload]
 
-FadeTransition="*res://scenes/fade_transition.tscn"
-GameManager="*res://scripts/player/game_manager.gd"
+FadeTransition="*res://ui/transitions/fade_transition.tscn"
+GameManager="*res://systems/managers/game_manager.gd"
+AudioManager="*res://systems/managers/audio_manager.gd"
+RadarManager="*res://systems/managers/radar_manager.gd"
+
+[display]
+
+window/size/mode=3
+window/size/borderless=true
 
 [global_group]
 

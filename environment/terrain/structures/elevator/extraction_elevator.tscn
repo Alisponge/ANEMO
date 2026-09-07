@@ -1,0 +1,149 @@
+[gd_scene load_steps=18 format=3 uid="uid://c5qap87sstv87"]
+
+[ext_resource type="Script" uid="uid://cc1d5np4hcgk7" path="res://environment/terrain/structures/elevator/extraction_elevator.gd" id="1_a3868"]
+[ext_resource type="Script" uid="uid://dmkrqnb155pap" path="res://environment/terrain/structures/elevator/call_elevator.gd" id="2_8ulx4"]
+[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/button_relay.gd" id="3_51ckt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vae86"]
+size = Vector3(12, 2, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vae86"]
+size = Vector3(12, 2, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a3868"]
+size = Vector3(14, 25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ulx4"]
+size = Vector3(14, 25, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_51ckt"]
+size = Vector3(14, 25, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xdqtr"]
+size = Vector3(1, 25, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ngrr"]
+size = Vector3(1, 25, 15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7ww3v"]
+size = Vector3(1, 25, 15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ulx4"]
+size = Vector3(14, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3cbs0"]
+size = Vector3(14, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6n1ot"]
+size = Vector3(14, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4ngrr"]
+size = Vector3(1, 2, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7ww3v"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rtnj7"]
+size = Vector3(0.23901367, 0.21875, 0.20465088)
+
+[node name="ExtractionElevator" type="Node3D" node_paths=PackedStringArray("body")]
+script = ExtResource("1_a3868")
+body = NodePath("AnimatableBody3D")
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_vae86")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_vae86")
+skeleton = NodePath("../..")
+
+[node name="Walls" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -22, 0)
+
+[node name="W1" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -7.5)
+mesh = SubResource("BoxMesh_a3868")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W1/StaticBody3D"]
+shape = SubResource("BoxShape3D_8ulx4")
+
+[node name="W2" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 7.5)
+mesh = SubResource("BoxMesh_a3868")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W2/StaticBody3D"]
+shape = SubResource("BoxShape3D_51ckt")
+
+[node name="W3" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 10, 0)
+mesh = SubResource("BoxMesh_xdqtr")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W3/StaticBody3D"]
+shape = SubResource("BoxShape3D_4ngrr")
+
+[node name="W4" type="MeshInstance3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 10, 0)
+mesh = SubResource("BoxMesh_xdqtr")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W4"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W4/StaticBody3D"]
+shape = SubResource("BoxShape3D_7ww3v")
+
+[node name="Ramps" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -22, 0)
+
+[node name="R1" type="MeshInstance3D" parent="Ramps"]
+transform = Transform3D(1, 0, 0, 0, 0.9775522, 0.21069357, 0, -0.21069357, 0.9775522, 0, 20.95434, -12.801097)
+mesh = SubResource("BoxMesh_8ulx4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramps/R1"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramps/R1/StaticBody3D"]
+shape = SubResource("BoxShape3D_3cbs0")
+
+[node name="R2" type="MeshInstance3D" parent="Ramps"]
+transform = Transform3D(-1, 1.84746e-08, -8.544841e-08, 0, 0.9774159, 0.2113248, 8.742278e-08, 0.2113248, -0.9774159, 0, 20.954, 12.801)
+mesh = SubResource("BoxMesh_8ulx4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramps/R2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramps/R2/StaticBody3D"]
+shape = SubResource("BoxShape3D_6n1ot")
+
+[node name="Button" type="Node3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4754686, 0.74682856, 7.5184083)
+script = ExtResource("2_8ulx4")
+
+[node name="Stand" type="MeshInstance3D" parent="Button"]
+mesh = SubResource("BoxMesh_4ngrr")
+
+[node name="ButtonMesh" type="MeshInstance3D" parent="Button"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.4658636, 0.5886677)
+mesh = SubResource("CylinderMesh_7ww3v")
+
+[node name="ClickArea" type="Area3D" parent="Button"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4485606, 0.70559144)
+collision_layer = 16
+script = ExtResource("3_51ckt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Button/ClickArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00012207031, 0.020507813, -0.10568237)
+shape = SubResource("BoxShape3D_rtnj7")

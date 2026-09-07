@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bx3s5bq7yr156"]
+
+[ext_resource type="ArrayMesh" uid="uid://cgxb2wfeqw6c6" path="res://environment/terrain/props/rural/cornstalk/cornstalk_mesh.res" id="1_15p2j"]
+
+[node name="Cornstalk" type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1, 0)
+mesh = ExtResource("1_15p2j")

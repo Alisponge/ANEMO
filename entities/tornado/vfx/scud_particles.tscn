@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://457nq47ng5lf"]
+
+[ext_resource type="Texture2D" uid="uid://dsql8w2tugo06" path="res://entities/tornado/smoke.jpg" id="1_atv3p"]
+
+[sub_resource type="Curve" id="Curve_atv3p"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25337836, 1), 0.0, 0.0, 0, 0, Vector2(0.7567567, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_owjkg"]
+curve = SubResource("Curve_atv3p")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0p6vc"]
+emission_shape_scale = Vector3(0, 1, 0)
+emission_shape = 3
+emission_box_extents = Vector3(40, 0.5, 40)
+angle_min = 1.0728835e-05
+angle_max = 360.00003
+spread = 15.0
+initial_velocity_min = 15.0
+initial_velocity_max = 25.0
+gravity = Vector3(0, -1, 0)
+scale_min = 0.79999995
+scale_max = 1.5
+alpha_curve = SubResource("CurveTexture_owjkg")
+collision_mode = 1
+collision_friction = 0.2
+collision_bounce = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_owjkg"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.49019608)
+albedo_texture = ExtResource("1_atv3p")
+billboard_mode = 2
+proximity_fade_enabled = true
+proximity_fade_distance = 0.5
+distance_fade_mode = 1
+distance_fade_min_distance = 2.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_h4afb"]
+material = SubResource("StandardMaterial3D_owjkg")
+size = Vector2(3, 1)
+
+[node name="ScudParticles" type="Node3D"]
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+amount = 150
+lifetime = 5.0
+process_material = SubResource("ParticleProcessMaterial_0p6vc")
+draw_pass_1 = SubResource("QuadMesh_h4afb")

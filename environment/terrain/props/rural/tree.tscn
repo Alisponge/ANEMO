@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://cp8ynaclung72"]
+
+[ext_resource type="PackedScene" uid="uid://5ebiu0bl4d78" path="res://environment/terrain/props/rural/tree.glb" id="1_452dw"]
+[ext_resource type="Script" uid="uid://dnbor7yi66ipq" path="res://systems/relays/detach_relay.gd" id="1_qr7wj"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_452dw"]
+height = 7.495117
+
+[node name="Tree" type="RigidBody3D" groups=["terrain_object"]]
+mass = 900.0
+freeze = true
+script = ExtResource("1_qr7wj")
+
+[node name="tree" parent="." instance=ExtResource("1_452dw")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.680202, 0)
+shape = SubResource("CylinderShape3D_452dw")

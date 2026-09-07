@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3 uid="uid://c6smextay27aw"]
+
+[ext_resource type="Texture2D" uid="uid://dsql8w2tugo06" path="res://entities/tornado/smoke.jpg" id="1_hu07j"]
+
+[sub_resource type="Gradient" id="Gradient_vxwhd"]
+offsets = PackedFloat32Array(0.34615386, 0.5979021, 0.9965035, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.09707757, 0.16060853, 0.25050604, 1, 0.19516546, 0.24121475, 0.63844395, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_42kje"]
+gradient = SubResource("Gradient_vxwhd")
+fill_to = Vector2(0, 1)
+
+[resource]
+cull_mode = 2
+albedo_color = Color(0.28212807, 0.28214118, 0.30970937, 1)
+albedo_texture = ExtResource("1_hu07j")
+emission_energy_multiplier = 50.0
+emission_texture = SubResource("GradientTexture2D_42kje")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+texture_filter = 0
