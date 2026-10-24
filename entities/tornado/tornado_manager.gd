@@ -7,10 +7,19 @@ extends Node3D
 var timer: float = 0
 var targetPosition: Vector3
 
+var standard_environment: Environment
+@export var tornado_environment: Environment
+
 func _ready() -> void:
 	
 	add_to_group("tornado")
 	targetPosition = _get_target_position()
+	
+	var active_camera = get_viewport().get_camera_3d()
+	
+	if active_camera:
+		standard_environment = active_camera.environment
+	
 
 func _get_target_position():
 	
@@ -62,3 +71,22 @@ func pickup_corn() -> void:
 		if stalk_transform.origin.distance_squared_to(local_tornado_pos) < radius_squared:
 			var hidden_transform = stalk_transform.scaled_local(Vector3(0.001, 0.001, 0.001))
 			mmesh.set_instance_transform(i, hidden_transform)
+
+func _on_updraft_body_exited(_body: Node3D) -> void:
+	pass
+
+
+func _on_inner_wind_wall_body_entered(body: Node3D) -> void:
+	if body is CharacterBody3D or body is VehicleBody3D:
+		var active_camera = get_viewport().get_camera_3d()
+	
+		if active_camera:
+			active_camera.environment = tornado_environment
+
+
+func _on_inner_wind_wall_body_exited(body: Node3D) -> void:
+	if body is CharacterBody3D or body is VehicleBody3D:
+		var active_camera = get_viewport().get_camera_3d()
+	
+		if active_camera:
+			active_camera.environment = standard_environment

@@ -44,7 +44,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 150, 0)
 light_color = Color(0.77254903, 1, 1, 1)
 light_energy = 75.0
 light_volumetric_fog_energy = 150.0
-shadow_enabled = true
 omni_range = 2000.0
 
 [connection signal="body_entered" from="EMPRange" to="EMPRange" method="_on_body_entered"]

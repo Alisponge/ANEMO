@@ -17,7 +17,7 @@ func _ready() -> void:
 	van_position_label.hide()
 	line_edit.hide()
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if van != null:
 		van_speed_label.text = "Van Speed: " + str(snapped(van.linear_velocity.length(), 0.1)) + " m/s"
 		van_position_label.text = "Van Position: " + str(van.global_position.round())

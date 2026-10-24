@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c0b6aa0uc8i0n"]
+
+[node name="Flashlight" type="Node3D"]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+spot_range = 50.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer"]
+texture_filter = 2
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2

@@ -1,0 +1,45 @@
+[gd_scene load_steps=9 format=3 uid="uid://c6bcswe15oq2y"]
+
+[ext_resource type="Script" uid="uid://c0w8655ctbdsk" path="res://entities/van/interactables/anchor/anchor_lever.gd" id="1_fqet6"]
+[ext_resource type="Script" uid="uid://dmfp3yndnjg5m" path="res://systems/relays/linear_drag_component.gd" id="2_pp0il"]
+[ext_resource type="Material" uid="uid://iuxn0jxx3hxk" path="res://entities/van/textures/grey_mat.tres" id="3_7bu72"]
+[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/universal_interaction_relay.gd" id="3_odbkt"]
+[ext_resource type="Material" uid="uid://c6smextay27aw" path="res://environment/sky/sky.tres" id="5_7bu72"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_83d8e"]
+material = ExtResource("5_7bu72")
+size = Vector3(0.2, 0.5, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_41kux"]
+material = ExtResource("3_7bu72")
+size = Vector3(0.1, 0.5, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_04dlc"]
+size = Vector3(0.1, 0.5, 0.1)
+
+[node name="Anchor" type="Node3D"]
+script = ExtResource("1_fqet6")
+
+[node name="BaseMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1258802, -0.12414748)
+mesh = SubResource("BoxMesh_83d8e")
+
+[node name="Pivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -0.15)
+
+[node name="PivotMesh" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 0.86602527, -0.49999994, 0, 0.49999994, 0.86602527, 0, 0.19162096, 0.1310615)
+mesh = SubResource("BoxMesh_41kux")
+skeleton = NodePath("../../../..")
+
+[node name="LinearDragComponent" type="Node3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19162096, 0.1310615)
+script = ExtResource("2_pp0il")
+
+[node name="ClickArea" type="Area3D" parent="Pivot/LinearDragComponent"]
+collision_layer = 16
+script = ExtResource("3_odbkt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/LinearDragComponent/ClickArea"]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0.00029154867, -0.00044393912)
+shape = SubResource("BoxShape3D_04dlc")

@@ -4,10 +4,11 @@ extends Node3D
 @export var mist: GPUParticles3D
 @export var leaves: GPUParticles3D
 
-func _process(delta):
-	global_position.x = GameManager.player_pos.x
-	global_position.z = GameManager.player_pos.z
-	rain.global_position.y = GameManager.player_pos.y + 15
+func _process(_delta):
+	global_position = GameManager.van_pos
+	rain.global_position.y = GameManager.van_pos.y + 20
+	mist.global_position.y = 2 if GameManager.van_pos.y > -1 else GameManager.van_pos.y
+	leaves.global_position.y = GameManager.van_pos.y + 5.0
 	
 	# Debris/Mist moves towards the tornado
 	

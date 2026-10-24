@@ -5,6 +5,18 @@ func _ready() -> void:
 	Engine.max_fps = 90
 	game_over.connect(end_chase)
 
+# GLOBAL SAVES!! e.g. MONEY
+
+var money_balance: float
+
+# Diagnosis
+
+var diagnosis: int
+
+# Mission
+
+signal accepted_mission()
+
 # Player
 
 var player_pos: Vector3
@@ -26,12 +38,14 @@ var current_mission_information: Dictionary = {
 	"objective": "",
 	"ef_estimate": "",
 	"biome": "",
+	"danger_rating": "",
+	"base_pay": ""
 }
 
 var current_tornado: Dictionary = {
-	"type": "",
-	"ef_rating": "",
-	"center_wind_speed": "",
+	"shape": "",
+	"level": "",
+	"centre_wind_speed": "",
 	"width": ""
 }
 
@@ -40,6 +54,9 @@ var collected_packets: Array = []
 # Van
 
 var van_pos: Vector3
+var engine_on: bool
+signal start_engine
+signal stop_engine
 
 # # Extraction
 
@@ -62,8 +79,6 @@ signal disable_electronics()
 var map_max: float
 
 # Settings
-
-var sensitivity: float = 0.003
 
 # Debug
 

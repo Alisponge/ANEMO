@@ -1,0 +1,118 @@
+[gd_scene load_steps=16 format=3 uid="uid://t4a7xp15s0ba"]
+
+[ext_resource type="Script" uid="uid://dovh8q0p2bv8v" path="res://entities/van/interactables/backdoor/sliding_back_door.gd" id="1_b2wnb"]
+[ext_resource type="Texture2D" uid="uid://bumit2jpxkjnq" path="res://entities/van/interactables/shutter/back_shutter.png" id="2_hh2do"]
+[ext_resource type="Texture2D" uid="uid://bb0tt80q30h2i" path="res://entities/van/interactables/shutter/back_shutter_outside.png" id="3_jwbxm"]
+[ext_resource type="Script" uid="uid://dmfp3yndnjg5m" path="res://systems/relays/linear_drag_component.gd" id="4_hh2do"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53tnr"]
+albedo_color = Color(0.19076231, 0.19076234, 0.19076231, 1)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_t65kn"]
+material = SubResource("StandardMaterial3D_53tnr")
+size = Vector3(0.1, 2.2, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_myv0h"]
+albedo_texture = ExtResource("2_hh2do")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pgl5x"]
+material = SubResource("StandardMaterial3D_myv0h")
+size = Vector2(1.9, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pnw6c"]
+albedo_texture = ExtResource("3_jwbxm")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w8mf0"]
+material = SubResource("StandardMaterial3D_pnw6c")
+size = Vector2(1.9, 2.2)
+
+[sub_resource type="GDScript" id="GDScript_ncwiu"]
+script/source = "extends Area3D
+
+func get_main_script():
+	var current = get_parent()
+	while current != null:
+		if current.has_method(\"process_drag\"):
+			return current
+		current = current.get_parent()
+	return null
+
+func start_interact():
+	var main = get_main_script()
+	if main:
+		main.start_interact()
+
+func stop_interact():
+	var main = get_main_script()
+	if main:
+		main.stop_interact()
+
+func process_drag(mouse_delta: Vector2):
+	var main = get_main_script()
+	if main:
+		main.process_drag(mouse_delta)
+	else:
+		print(\"ERROR: Area3D could not find the script\")
+"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_spy6p"]
+size = Vector3(0.24650955, 0.095825195, 0.4078064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qkf8l"]
+albedo_color = Color(0.68100274, 0.67877924, 0, 1)
+metallic = 0.25
+metallic_specular = 0.25
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dtj2d"]
+material = SubResource("StandardMaterial3D_qkf8l")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dtj2d"]
+size = Vector3(0.1, 2.2, 1.9)
+
+[node name="BackSlidingDoor" type="Node3D"]
+script = ExtResource("1_b2wnb")
+
+[node name="DoorBody" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_t65kn")
+
+[node name="InsideFace" type="MeshInstance3D" parent="DoorBody"]
+transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -0.059722424, 0, 0)
+mesh = SubResource("PlaneMesh_pgl5x")
+
+[node name="OutsideFace" type="MeshInstance3D" parent="DoorBody"]
+transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 3.821371e-15, 4.371139e-08, -1, -1, 1.3113416e-07, 1.9106855e-15, 0.061086297, 0, 0)
+mesh = SubResource("PlaneMesh_w8mf0")
+
+[node name="LinearDragComponent" type="Node3D" parent="."]
+script = ExtResource("4_hh2do")
+drag_sensitivity = 0.002
+invert_drag = true
+
+[node name="ClickArea" type="Area3D" parent="LinearDragComponent"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1286929, 0)
+collision_layer = 16
+script = SubResource("GDScript_ncwiu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LinearDragComponent/ClickArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008841991, 0.14471436, 0.002029419)
+shape = SubResource("BoxShape3D_spy6p")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0905714, -1.115, 0)
+visible = false
+mesh = SubResource("CylinderMesh_dtj2d")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005898237, 0, 0)
+shape = SubResource("BoxShape3D_dtj2d")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80458665, 0)

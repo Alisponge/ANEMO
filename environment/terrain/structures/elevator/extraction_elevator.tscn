@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cc1d5np4hcgk7" path="res://environment/terrain/structures/elevator/extraction_elevator.gd" id="1_a3868"]
 [ext_resource type="Script" uid="uid://dmkrqnb155pap" path="res://environment/terrain/structures/elevator/call_elevator.gd" id="2_8ulx4"]
-[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/button_relay.gd" id="3_51ckt"]
+[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/universal_interaction_relay.gd" id="3_51ckt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vae86"]
 size = Vector3(12, 2, 14)

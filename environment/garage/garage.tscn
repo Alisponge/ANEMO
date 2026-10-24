@@ -1,122 +1,403 @@
-[gd_scene load_steps=14 format=3 uid="uid://ccm8stjk1rf4k"]
+[gd_scene load_steps=46 format=3 uid="uid://ccm8stjk1rf4k"]
 
 [ext_resource type="Script" uid="uid://t81go6hhxj3q" path="res://environment/garage/master_garage.gd" id="1_3yerp"]
 [ext_resource type="Material" uid="uid://cuwjge1nbgy6a" path="res://environment/garage/materials/garage_floor.tres" id="2_18b1i"]
 [ext_resource type="Material" uid="uid://cq7hwf0y84mxb" path="res://environment/garage/materials/garage_roof.tres" id="3_47l8i"]
 [ext_resource type="PackedScene" uid="uid://dop6qtc0acb4n" path="res://entities/player/player.tscn" id="4_6thhw"]
 [ext_resource type="Material" uid="uid://bjufxuc76iapo" path="res://environment/garage/materials/garage_brick.tres" id="4_v0fcm"]
+[ext_resource type="AudioStream" uid="uid://b8afxeqcek260" path="res://environment/garage_terrain/audio/low_wind.mp3" id="5_v7dpm"]
+[ext_resource type="AudioStream" uid="uid://bbjtx12y0mrmx" path="res://environment/garage_terrain/audio/medium_wind.mp3" id="6_28njl"]
 [ext_resource type="Script" uid="uid://b4u0vh4molkic" path="res://environment/garage/monitor/monitor_screen_texture.gd" id="6_47l8i"]
-[ext_resource type="PackedScene" uid="uid://bdywhgpl6inng" path="res://entities/van/screens/monitor_screen.tscn" id="7_47l8i"]
+[ext_resource type="AudioStream" uid="uid://db5guckmy2d7p" path="res://environment/garage_terrain/audio/gust.mp3" id="7_28njl"]
+[ext_resource type="PackedScene" uid="uid://bdywhgpl6inng" path="res://environment/garage/monitor/monitor_screen.tscn" id="7_47l8i"]
+[ext_resource type="Script" uid="uid://dokcdiv3x35ey" path="res://environment/garage_terrain/audio/gust_randomiser.gd" id="7_i0vnj"]
 [ext_resource type="Script" uid="uid://54dcfr0r3ubl" path="res://environment/garage/monitor/monitor_interaction.gd" id="8_oyih7"]
 [ext_resource type="Script" uid="uid://oarj0qcsafrd" path="res://environment/garage/master_chair.gd" id="8_v0fcm"]
+[ext_resource type="PackedScene" uid="uid://bo610oiydry06" path="res://entities/van/van.tscn" id="10_ucvus"]
+[ext_resource type="PackedScene" uid="uid://dpfnbheiiiaj0" path="res://ui/menu/pause_menu.tscn" id="11_uh10a"]
+[ext_resource type="Texture2D" uid="uid://csy6gq8vgyrsj" path="res://environment/terrain/textures/grass.png" id="12_qujmj"]
+[ext_resource type="PackedScene" uid="uid://q0jfk611ee68" path="res://environment/garage_terrain/garage_hill.tscn" id="13_sxreb"]
+[ext_resource type="Texture2D" uid="uid://df60h1m3xdwfk" path="res://environment/garage/textures/rug.png" id="18_i0vnj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uh10a"]
+sky_top_color = Color(0.011414707, 0.05779151, 0.14354956, 1)
+sky_horizon_color = Color(0.028459288, 0.014284992, 0.051003896, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="Sky_qujmj"]
+sky_material = SubResource("ProceduralSkyMaterial_uh10a")
+
+[sub_resource type="Environment" id="Environment_uh10a"]
+background_mode = 2
+sky = SubResource("Sky_qujmj")
+ambient_light_color = Color(0.19434929, 0.19434926, 0.19434926, 1)
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.4
+glow_blend_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.02745098, 0.015686275, 0.050980393, 1)
+fog_density = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sxreb"]
+albedo_texture = ExtResource("12_qujmj")
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_7g5f7"]
+material = SubResource("StandardMaterial3D_sxreb")
+size = Vector3(400, 1, 400)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_28njl"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("7_28njl")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dbbr5"]
+size = Vector3(13.348, 3.517, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ng6b7"]
+size = Vector3(0.55810547, 3.53833, 0.40429688)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h16ec"]
+size = Vector3(0.31677246, 3.4084473, 3.0415344)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4mb1p"]
+size = Vector3(15.404957, 3.517, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7g5f7"]
+transparency = 1
+albedo_color = Color(0.40392157, 0.40392157, 0.40392157, 0.50980395)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i0vnj"]
+size = Vector3(0.21279907, 3.329712, 6.372345)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47l8i"]
 resource_local_to_scene = true
+albedo_color = Color(0, 0, 0, 1)
 emission_enabled = true
-emission_energy_multiplier = 2.0
+emission_energy_multiplier = 0.5
 
 [sub_resource type="QuadMesh" id="QuadMesh_v0fcm"]
 material = SubResource("StandardMaterial3D_47l8i")
-size = Vector2(1, 0.55)
+size = Vector2(3, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v0fcm"]
-size = Vector3(1, 0.5515137, 0.0053710938)
+size = Vector3(3, 2, 0.005)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oyih7"]
-size = Vector3(2.5292969, 1, 1.8094482)
+size = Vector3(1.1289063, 1, 1.0682983)
 
-[node name="Garage" type="Node3D" node_paths=PackedStringArray("menu_camera", "player")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_uh10a"]
+size = Vector3(0.20947266, 3.0561523, 5.6185303)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i4f7r"]
+albedo_color = Color(0.53460366, 0.24710375, 0.034576025, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i4f7r"]
+material = SubResource("StandardMaterial3D_i4f7r")
+size = Vector3(6, 0.3, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v7dpm"]
+size = Vector3(6, 0.3, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sxreb"]
+material = SubResource("StandardMaterial3D_i4f7r")
+size = Vector3(0.2, 0.3, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7g5f7"]
+size = Vector3(0.2, 0.3, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dbbr5"]
+albedo_texture = ExtResource("18_i0vnj")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_28njl"]
+material = SubResource("StandardMaterial3D_dbbr5")
+size = Vector2(4.5, 5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0vnj"]
+albedo_color = Color(0.60274273, 0.7257949, 0.42882785, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dbbr5"]
+material = SubResource("StandardMaterial3D_i0vnj")
+size = Vector2(1, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ng6b7"]
+
+[node name="player_hub" type="Node3D" node_paths=PackedStringArray("menu_camera", "player", "van")]
 script = ExtResource("1_3yerp")
-menu_camera = NodePath("MenuCamera")
-player = NodePath("Player")
+menu_camera = NodePath("Garage/MenuCamera")
+player = NodePath("Garage/Player")
+van = NodePath("Garage/Van")
 
-[node name="Room Structure" type="Node3D" parent="."]
+[node name="PauseMenu" parent="." instance=ExtResource("11_uh10a")]
 
-[node name="Floor" type="CSGBox3D" parent="Room Structure"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.789093, 0, 0)
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_uh10a")
+
+[node name="Outside" type="Node" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Outside"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.09279, -10.320323, 1.9611931)
+mesh = SubResource("BoxMesh_7g5f7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Outside"]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, -42.23084, 20.496473, 1.2639122)
+light_color = Color(0.62441003, 0.9978383, 0.9999998, 1)
+light_energy = 0.05
+shadow_enabled = true
+
+[node name="garage_hill" parent="Outside" instance=ExtResource("13_sxreb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -48.668243, -9.8568735, -0.09222199)
+
+[node name="Audio" type="Node" parent="Outside"]
+
+[node name="low_wind_player" type="AudioStreamPlayer" parent="Outside/Audio"]
+stream = ExtResource("5_v7dpm")
+volume_db = 1.0
+autoplay = true
+
+[node name="medium_wind_player" type="AudioStreamPlayer" parent="Outside/Audio"]
+stream = ExtResource("6_28njl")
+autoplay = true
+
+[node name="gust_wind_player" type="AudioStreamPlayer3D" parent="Outside/Audio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3278584, 10.021493, 0.2314558)
+stream = SubResource("AudioStreamRandomizer_28njl")
+script = ExtResource("7_i0vnj")
+
+[node name="Garage" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.32436, 8.323562, 0)
+
+[node name="Room Structure" type="Node3D" parent="Garage"]
+
+[node name="Floor" type="CSGBox3D" parent="Garage/Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2423096, 0, 0)
 use_collision = true
-size = Vector3(14.578186, 0.005859375, 6)
+size = Vector3(15.484434, 0.006, 6)
 material = ExtResource("2_18b1i")
 
-[node name="Ceiling" type="CSGBox3D" parent="Room Structure"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.883072, 3.7739174, 0)
-size = Vector3(14.766144, 0.005859375, 6)
+[node name="Ceiling" type="CSGBox3D" parent="Garage/Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2943897, 3.6605186, 0)
+size = Vector3(15.588779, 0.22363281, 6)
 material = ExtResource("3_47l8i")
 
-[node name="Left Wall" type="CSGBox3D" parent="Room Structure"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7839813, 1.888, 3)
-size = Vector3(14.567963, 3.775, 0.4)
+[node name="Left Wall" type="CSGBox3D" parent="Garage/Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1702404, 1.8879995, 3)
+size = Vector3(13.340519, 3.775, 0.4)
 material = ExtResource("4_v0fcm")
 
-[node name="Back Wall" type="CSGBox3D" parent="Room Structure"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.219984, 1.888, 0.0056881905)
-size = Vector3(0.306042, 3.775, 6.388623)
+[node name="WallSeg" type="CSGBox3D" parent="Garage/Room Structure/Left Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.555437, 0, 0)
+size = Vector3(0.78072405, 3.775, 0.4)
 material = ExtResource("4_v0fcm")
 
-[node name="Divider Wall" type="CSGBox3D" parent="Room Structure"]
+[node name="WallSeg2" type="CSGBox3D" parent="Garage/Room Structure/Left Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.429016, 1.047925, 0)
+size = Vector3(1.5191321, 1.6791503, 0.4)
+material = ExtResource("4_v0fcm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Garage/Room Structure/Left Wall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8820095, -2.0356455, -0.5626049)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/Room Structure/Left Wall/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8740616, 1.9195013, 0.5624428)
+shape = SubResource("BoxShape3D_dbbr5")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Garage/Room Structure/Left Wall/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.333411, 1.923995, 0.5632484)
+shape = SubResource("BoxShape3D_ng6b7")
+
+[node name="Divider Wall" type="CSGBox3D" parent="Garage/Room Structure"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8890705, 1.888, -1.4425418)
 size = Vector3(0.306042, 3.775, 3.4921632)
-
-[node name="Right Wall" type="CSGBox3D" parent="Room Structure"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8095398, 1.8876953, -3)
-size = Vector3(14.61908, 3.7753906, 0.4)
 material = ExtResource("4_v0fcm")
 
-[node name="Desk" type="Node3D" parent="."]
+[node name="StaticBody3D" type="StaticBody3D" parent="Garage/Room Structure/Divider Wall"]
 
-[node name="Desk" type="CSGBox3D" parent="Desk"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.089759, 0.9263227, -2.320045)
-size = Vector3(2.3388062, 0.09814453, 1)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/Room Structure/Divider Wall/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00030517578, -0.06750488, 0.22877502)
+shape = SubResource("BoxShape3D_h16ec")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Desk"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.028181, 1.7596219, -3.5279098)
-light_color = Color(0.9684637, 0.65317726, 0.5369163, 1)
-light_energy = 0.395
+[node name="Right Wall" type="CSGBox3D" parent="Garage/Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3012924, 1.8876953, -3)
+size = Vector3(15.602585, 3.7753906, 0.4)
+material = ExtResource("4_v0fcm")
 
-[node name="PC" type="Node3D" parent="Desk"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.47728038)
+[node name="StaticBody3D" type="StaticBody3D" parent="Garage/Room Structure/Right Wall"]
 
-[node name="Monitor" type="CSGBox3D" parent="Desk/PC"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.063045, 1.4596779, -2.5361705)
-size = Vector3(1, 0.6, 0.03)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/Room Structure/Right Wall/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09497833, 0, 0)
+shape = SubResource("BoxShape3D_4mb1p")
 
-[node name="ScreenFace" type="MeshInstance3D" parent="Desk/PC" node_paths=PackedStringArray("screen_viewport")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.063515, 1.4800539, -2.5190609)
+[node name="WindowWall" type="Node" parent="Garage/Room Structure"]
+
+[node name="WindowWall" type="CSGBox3D" parent="Garage/Room Structure/WindowWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.317704, 11.559646, 0.018887281)
+size = Vector3(0.21232605, 1.0786133, 5.6312075)
+material = ExtResource("4_v0fcm")
+
+[node name="RightSeg" type="CSGBox3D" parent="Garage/Room Structure/WindowWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.317704, 9.688036, 2.5065231)
+size = Vector3(0.21232605, 2.7120361, 0.65593576)
+material = ExtResource("4_v0fcm")
+
+[node name="Window" type="CSGBox3D" parent="Garage/Room Structure/WindowWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.307399, 9.651537, 0.24026549)
+size = Vector3(0.13096237, 2.639038, 3.859162)
+material = SubResource("StandardMaterial3D_7g5f7")
+
+[node name="LeftSeg" type="CSGBox3D" parent="Garage/Room Structure/WindowWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.317704, 9.676378, -2.251721)
+size = Vector3(0.21232605, 2.6887207, 1.083339)
+material = ExtResource("4_v0fcm")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Garage/Room Structure/WindowWall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/Room Structure/WindowWall/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.318788, 10.211377, -0.010362864)
+shape = SubResource("BoxShape3D_i0vnj")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Garage/Room Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.329501, 3.6891546, -1.1742629)
+light_color = Color(0.99565476, 0.8757999, 0.76740456, 1)
+light_energy = 2.5
+
+[node name="Desk" type="Node3D" parent="Garage"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.079254, 0.46603394, -0.6116066)
+
+[node name="LeftDesk" type="CSGBox3D" parent="Garage/Desk"]
+transform = Transform3D(-0.08715577, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, -0.08715577, 1.8460909, 0.16, -0.38403243)
+size = Vector3(3.4633484, 0.09814453, 1.0654297)
+
+[node name="RightDesk" type="CSGBox3D" parent="Garage/Desk"]
+transform = Transform3D(-0.08715577, 0, -0.9961947, 0, 1, 0, 0.9961947, 0, -0.08715577, 1.809713, 0.16, 1.1508498)
+size = Vector3(3.4633484, 0.09814453, 1.0175781)
+
+[node name="PC" type="Node3D" parent="Garage/Desk"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.1829062, 1.5068026, 0.35073385)
+
+[node name="Monitor" type="CSGBox3D" parent="Garage/Desk/PC"]
+size = Vector3(3.2, 2.2, 0.03)
+
+[node name="ScreenFace" type="MeshInstance3D" parent="Garage/Desk/PC" node_paths=PackedStringArray("screen_viewport")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.032015324)
 mesh = SubResource("QuadMesh_v0fcm")
 script = ExtResource("6_47l8i")
 screen_viewport = NodePath("SubViewport")
 
-[node name="SubViewport" type="SubViewport" parent="Desk/PC/ScreenFace"]
+[node name="SubViewport" type="SubViewport" parent="Garage/Desk/PC/ScreenFace"]
 size = Vector2i(1024, 768)
 
-[node name="MonitorScreen" parent="Desk/PC/ScreenFace/SubViewport" instance=ExtResource("7_47l8i")]
+[node name="MonitorScreen" parent="Garage/Desk/PC/ScreenFace/SubViewport" instance=ExtResource("7_47l8i")]
 offset_left = -1.0
 offset_top = 1.0
 offset_right = -1.0
 offset_bottom = 1.0
 
-[node name="Area3D" type="Area3D" parent="Desk/PC/ScreenFace" node_paths=PackedStringArray("viewport")]
+[node name="Area3D" type="Area3D" parent="Garage/Desk/PC/ScreenFace" node_paths=PackedStringArray("viewport")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03895092)
 script = ExtResource("8_oyih7")
 viewport = NodePath("../SubViewport")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Desk/PC/ScreenFace/Area3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/Desk/PC/ScreenFace/Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0008544922, -0.03455758)
 shape = SubResource("BoxShape3D_v0fcm")
 
-[node name="Chair" type="CSGCylinder3D" parent="Desk"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9813, 0.27176106, -1.2575418)
+[node name="Chair" type="CSGCylinder3D" parent="Garage/Desk"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.6358088e-08, 0, 0.37422943)
 height = 0.515625
 
-[node name="Area3D" type="Area3D" parent="Desk/Chair"]
+[node name="Area3D" type="Area3D" parent="Garage/Desk/Chair"]
 script = ExtResource("8_v0fcm")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Desk/Chair/Area3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14648485, 0, 0.40472412)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/Desk/Chair/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.053709984, 0, 0.03414911)
 shape = SubResource("BoxShape3D_oyih7")
 
-[node name="Player" parent="." instance=ExtResource("4_6thhw")]
+[node name="Player" parent="Garage" node_paths=PackedStringArray("van_node") instance=ExtResource("4_6thhw")]
 transform = Transform3D(0.9983176, 0, 0.057982214, 0, 1, 0, -0.057982214, 0, 0.9983176, 7.772781, 1.4598026, 0.62978625)
+van_node = NodePath("../Van")
 
-[node name="MenuCamera" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.061321, 1.4575992, -1.719262)
+[node name="MenuCamera" type="Camera3D" parent="Garage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.370664, 1.9923711, -0.8892628)
+
+[node name="Van" parent="Garage" instance=ExtResource("10_ucvus")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31794876, -0.16598427, 0)
+
+[node name="tunnel_zone" type="Area3D" parent="Garage"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/tunnel_zone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2767944, 1.7641692, -0.004699707)
+shape = SubResource("BoxShape3D_uh10a")
+
+[node name="Balcony" type="Node3D" parent="Garage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.335431, 0, 0)
+
+[node name="Floor" type="MeshInstance3D" parent="Garage/Balcony"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.091374874, -0.15, 0.7335627)
+mesh = SubResource("BoxMesh_i4f7r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Garage/Balcony/Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/Balcony/Floor/StaticBody3D"]
+shape = SubResource("BoxShape3D_v7dpm")
+
+[node name="Railing" type="MeshInstance3D" parent="Garage/Balcony"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.967115, 0.63653815, 0.66905737)
+mesh = SubResource("BoxMesh_sxreb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Garage/Balcony/Railing"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/Balcony/Railing/StaticBody3D"]
+shape = SubResource("BoxShape3D_7g5f7")
+
+[node name="Railing2" type="MeshInstance3D" parent="Garage/Balcony"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.1363423, 0.63653815, 4.559767)
+mesh = SubResource("BoxMesh_sxreb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Garage/Balcony/Railing2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/Balcony/Railing2/StaticBody3D"]
+shape = SubResource("BoxShape3D_7g5f7")
+
+[node name="Railing3" type="MeshInstance3D" parent="Garage/Balcony"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.1363426, 0.63653815, -3.2475667)
+mesh = SubResource("BoxMesh_sxreb")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Garage/Balcony/Railing3"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Garage/Balcony/Railing3/StaticBody3D"]
+shape = SubResource("BoxShape3D_7g5f7")
+
+[node name="Lighting" type="Node3D" parent="Garage/Balcony"]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Garage/Balcony/Lighting"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.4160686, 3.0589447, -2.3512154)
+light_color = Color(0.9684637, 0.65317726, 0.5369163, 1)
+light_energy = 0.5
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Garage/Balcony/Lighting"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.4160688, 3.0589447, 2.2181764)
+light_color = Color(0.9684637, 0.65317726, 0.5369163, 1)
+light_energy = 0.5
+
+[node name="Decorations" type="Node" parent="Garage"]
+
+[node name="Rug" type="MeshInstance3D" parent="Garage/Decorations"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.883, 8.331, 0.01)
+mesh = SubResource("PlaneMesh_28njl")
+
+[node name="Poster" type="MeshInstance3D" parent="Garage/Decorations"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -14.665454, 9.951904, -2.7733781)
+mesh = SubResource("PlaneMesh_dbbr5")
+
+[node name="Map" type="MeshInstance3D" parent="Garage/Decorations"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -16.728544, 9.952938, -2.7737324)
+mesh = SubResource("PlaneMesh_ng6b7")
+
+[connection signal="body_entered" from="Garage/tunnel_zone" to="." method="_on_tunnel_zone_body_entered"]

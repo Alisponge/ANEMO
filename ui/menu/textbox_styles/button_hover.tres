@@ -1,0 +1,5 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://bet51fxy583lc"]
+
+[resource]
+content_margin_left = 32.0
+bg_color = Color(0.30513746, 0.51447374, 0.7445704, 1)

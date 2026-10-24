@@ -2,9 +2,14 @@ extends Node3D
 
 @export var menu_camera: Camera3D
 @export var player: CharacterBody3D
+@export var van: Node3D
+
 var player_camera: Camera3D
 
 func _ready() -> void:
+	
+	van.brake = 1.0
+	
 	player_camera = player.get_node("Camera3D")
 	
 	player.set_physics_process(false)
@@ -31,3 +36,9 @@ func _give_player_control() -> void:
 	player.set_process_unhandled_input(true)
 	
 	menu_camera.queue_free()
+
+
+func _on_tunnel_zone_body_entered(body: Node3D) -> void:
+	print(body)
+	if body is VehicleBody3D:
+		FadeTransition.transition_to_scene("res://environment/main_room.tscn")

@@ -1,0 +1,167 @@
+[gd_scene load_steps=15 format=3 uid="uid://c3sweeeul38t5"]
+
+[ext_resource type="Script" uid="uid://dlhqfixwes3s6" path="res://entities/van/interactables/anemometer/anemometer.gd" id="1_vb4i3"]
+[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/universal_interaction_relay.gd" id="2_jil0q"]
+[ext_resource type="Script" uid="uid://c4b6cou3mry1v" path="res://entities/van/interactables/anemometer/anemometer_crank.gd" id="3_aqi4j"]
+[ext_resource type="Material" uid="uid://iuxn0jxx3hxk" path="res://entities/van/textures/grey_mat.tres" id="3_fm8kf"]
+[ext_resource type="Script" uid="uid://cb3cpkjvxj7fp" path="res://systems/relays/circular_drag_component.gd" id="5_rhh4k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t65kn"]
+albedo_color = Color(0.54509807, 0.08235294, 0.27058825, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dhv2i"]
+height = 0.133
+radius = 0.105
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_d3qs7"]
+material = ExtResource("3_fm8kf")
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.07
+
+[sub_resource type="BoxMesh" id="BoxMesh_pw6em"]
+size = Vector3(0.25, 0.05, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f57vw"]
+size = Vector3(0.03630371, 0.033728026, 0.07099609)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fm8kf"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aqi4j"]
+material = SubResource("StandardMaterial3D_fm8kf")
+size = Vector3(0.25, 0.2, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqi4j"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.627451)
+emission_enabled = true
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rhh4k"]
+material = SubResource("StandardMaterial3D_aqi4j")
+radius = 0.015
+height = 0.03
+
+[node name="Anemometer" type="CSGBox3D" node_paths=PackedStringArray("gauge_label", "record_label", "drag_component", "l1", "l2", "l3", "l_mesh1", "l_mesh2", "l_mesh3") groups=["anemometer"]]
+size = Vector3(0.33706665, 0.4654541, 0.091796875)
+material = ExtResource("3_fm8kf")
+script = ExtResource("1_vb4i3")
+gauge_label = NodePath("Screen/GaugeLabel")
+record_label = NodePath("Screen/RecordLabel")
+storm_radius = 1000.0
+drag_component = NodePath("Pivot/CircularDragComponent")
+l1 = NodePath("Lights/L1")
+l2 = NodePath("Lights/L2")
+l3 = NodePath("Lights/L3")
+l_mesh1 = NodePath("Lights/L1/MeshInstance3D")
+l_mesh2 = NodePath("Lights/L2/MeshInstance3D")
+l_mesh3 = NodePath("Lights/L3/MeshInstance3D")
+
+[node name="Button" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.10003853, 0.05016297)
+visible = false
+radius = 0.10546875
+height = 0.11340332
+material = SubResource("StandardMaterial3D_t65kn")
+
+[node name="ClickArea" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10003853, 0.05016297)
+visible = false
+collision_layer = 16
+script = ExtResource("2_jil0q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClickArea"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.00025463104, 0.004284084)
+shape = SubResource("CylinderShape3D_dhv2i")
+
+[node name="Pipe" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.081195235, 0.4741156, -0.005289018)
+radius = 0.03125
+height = 0.6124878
+
+[node name="Pipe2" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.086937666, 0.4741156, -0.005289018)
+radius = 0.03125
+height = 0.6124878
+
+[node name="Pipe3" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0012811422, 0.4741156, -0.005289018)
+radius = 0.03125
+height = 0.6124878
+
+[node name="Pivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003229633, -0.09581324, 0.092409045)
+script = ExtResource("3_aqi4j")
+
+[node name="Handle" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, -0.22563623, 0.0027908906, 0.0510529)
+mesh = SubResource("CylinderMesh_d3qs7")
+skeleton = NodePath("../CrankHandleBase")
+
+[node name="CrankHandleBase" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12026797, 0.0027908906, 0.0021239817)
+mesh = SubResource("BoxMesh_pw6em")
+skeleton = NodePath("../..")
+
+[node name="CircularDragComponent" type="Node3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12026797, 0.0027908906, 0.0021239817)
+script = ExtResource("5_rhh4k")
+max_cycles = 3
+
+[node name="Area3D" type="Area3D" parent="Pivot/CircularDragComponent"]
+collision_layer = 16
+script = ExtResource("2_jil0q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/CircularDragComponent/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10587978, -0.00038456917, 0.04997617)
+shape = SubResource("BoxShape3D_f57vw")
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00014267117, 0.092593566, 0.028222263)
+mesh = SubResource("BoxMesh_aqi4j")
+
+[node name="GaugeLabel" type="Label3D" parent="Screen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00058963895, 0.086864844, 0.04221809)
+text = "RECORDING:"
+font_size = 6
+outline_size = 0
+vertical_alignment = 0
+
+[node name="RecordLabel" type="Label3D" parent="Screen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.001, -0.0013828427, 0.041999996)
+text = "NEW RECORD"
+font_size = 5
+outline_size = 0
+vertical_alignment = 0
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="L1" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0759166, 0.020634636, 0.056893103)
+light_energy = 0.02
+omni_range = 0.015
+omni_attenuation = 0.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lights/L1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0038751215)
+mesh = SubResource("CapsuleMesh_rhh4k")
+
+[node name="L2" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.235127e-05, 0.020634636, 0.056893103)
+light_energy = 0.02
+omni_range = 0.015
+omni_attenuation = 0.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lights/L2"]
+mesh = SubResource("CapsuleMesh_rhh4k")
+skeleton = NodePath("../../L1")
+
+[node name="L3" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.076, 0.021, 0.057)
+light_energy = 0.02
+omni_range = 0.015
+omni_attenuation = 0.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lights/L3"]
+mesh = SubResource("CapsuleMesh_rhh4k")
+skeleton = NodePath("../../L1")

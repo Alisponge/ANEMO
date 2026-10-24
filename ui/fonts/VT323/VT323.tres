@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://clsn1d7mkhtde"]
+
+[ext_resource type="FontFile" uid="uid://gdn1m2iia5a3" path="res://ui/fonts/VT323/VT323-Regular.ttf" id="1_di3x5"]
+
+[resource]
+default_font = ExtResource("1_di3x5")

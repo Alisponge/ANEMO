@@ -10,8 +10,8 @@ radius = 0.3203125
 height = 1.8095703
 
 [sub_resource type="SphereMesh" id="SphereMesh_dqkch"]
-radius = 0.1
-height = 0.2
+radius = 0.075
+height = 0.15
 
 [sub_resource type="Theme" id="Theme_qhqgy"]
 
@@ -27,9 +27,17 @@ shader = ExtResource("4_dqkch")
 shader_parameter/color_depth = 32.0000014725
 shader_parameter/dither_strength = 0.10000000475
 
-[node name="Player" type="CharacterBody3D" groups=["player"]]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("message_label", "hand_manager", "slot_1", "slot_2", "slot_3", "slot_1_img", "slot_2_img", "slot_3_img") groups=["player"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("1_g2els")
+message_label = NodePath("CanvasLayer/Message/MessageLabel")
+hand_manager = NodePath("Camera3D/HandManager")
+slot_1 = NodePath("CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot1")
+slot_2 = NodePath("CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot2")
+slot_3 = NodePath("CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot3")
+slot_1_img = NodePath("CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot1/MarginContainer/TextureRect")
+slot_2_img = NodePath("CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot2/MarginContainer/TextureRect")
+slot_3_img = NodePath("CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot3/MarginContainer/TextureRect")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08830571, 0)
@@ -47,19 +55,25 @@ collision_mask = 16
 hit_from_inside = true
 collide_with_areas = true
 
-[node name="left_hand" type="MeshInstance3D" parent="Camera3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, -0.5, -0.4)
-mesh = SubResource("SphereMesh_dqkch")
+[node name="HandManager" type="Node3D" parent="Camera3D" node_paths=PackedStringArray("right_hand", "left_hand")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 script = ExtResource("3_qhqgy")
+right_hand = NodePath("right_hand")
+left_hand = NodePath("left_hand")
 
-[node name="right_hand" type="MeshInstance3D" parent="Camera3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.5, -0.4)
+[node name="left_hand" type="MeshInstance3D" parent="Camera3D/HandManager"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.39999998, -0.0776639, 0.35000002)
 mesh = SubResource("SphereMesh_dqkch")
-script = ExtResource("3_qhqgy")
+skeleton = NodePath("../..")
+
+[node name="right_hand" type="MeshInstance3D" parent="Camera3D/HandManager"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.40000004, -0.0776639, -0.34999996)
+mesh = SubResource("SphereMesh_dqkch")
+skeleton = NodePath("../..")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+[node name="Crosshair" type="CenterContainer" parent="CanvasLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -67,13 +81,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Crosshair" type="ColorRect" parent="CanvasLayer/CenterContainer"]
+[node name="Crosshair" type="ColorRect" parent="CanvasLayer/Crosshair"]
 custom_minimum_size = Vector2(4, 4)
 layout_mode = 2
 mouse_filter = 2
 color = Color(0.8776157, 0.8776158, 0.8776157, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+[node name="Message" type="MarginContainer" parent="CanvasLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -81,7 +95,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_bottom = 100
 
-[node name="MessageLabel" type="Label" parent="CanvasLayer/MarginContainer"]
+[node name="MessageLabel" type="Label" parent="CanvasLayer/Message"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_vertical = 8
@@ -100,6 +114,86 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Inventory" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 50
+
+[node name="InventoryVBox" type="VBoxContainer" parent="CanvasLayer/Inventory"]
+layout_mode = 2
+alignment = 2
+
+[node name="InventoryHBox" type="HBoxContainer" parent="CanvasLayer/Inventory/InventoryVBox"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Slot1" type="ColorRect" parent="CanvasLayer/Inventory/InventoryVBox/InventoryHBox"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+color = Color(0, 0, 0, 0.15686275)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot1/MarginContainer"]
+layout_mode = 2
+expand_mode = 1
+
+[node name="Slot2" type="ColorRect" parent="CanvasLayer/Inventory/InventoryVBox/InventoryHBox"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+color = Color(0, 0, 0, 0.15686275)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot2/MarginContainer"]
+layout_mode = 2
+expand_mode = 1
+
+[node name="Slot3" type="ColorRect" parent="CanvasLayer/Inventory/InventoryVBox/InventoryHBox"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+color = Color(0, 0, 0, 0.15686275)
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Inventory/InventoryVBox/InventoryHBox/Slot3/MarginContainer"]
+layout_mode = 2
+expand_mode = 1
 
 [node name="PlayerLight" type="OmniLight3D" parent="."]
 light_color = Color(0.39814368, 0.5451538, 0.26239333, 1)

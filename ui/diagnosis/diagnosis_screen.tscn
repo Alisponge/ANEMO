@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3 uid="uid://byao4f8m3pbhd"]
+
+[ext_resource type="Script" uid="uid://cxod1usdscxgr" path="res://ui/diagnosis/diagnosis.gd" id="1_0yrq6"]
+
+[node name="DiagnosisScreen" type="Control" node_paths=PackedStringArray("data_label", "money_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0yrq6")
+data_label = NodePath("MarginContainer/VBoxContainer/DataLabel")
+money_label = NodePath("MarginContainer/VBoxContainer/MoneyLabel")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="DataLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "DIAGNOSIS ACCURACY:"
+
+[node name="MoneyLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "CONTINUE"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]

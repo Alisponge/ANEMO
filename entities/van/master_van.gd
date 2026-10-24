@@ -6,18 +6,48 @@ extends VehicleBody3D
 @export var steering_speed: float = 2.5
 
 @export var electronics: Array[Node]
+@export var steering_wheel_mesh: MeshInstance3D
 
 @onready var driver_camera: Camera3D = $driver_camera
+@export var engine_hum_audio: AudioStreamPlayer3D
 
+@export var hand_manager: Node3D
+@export var steer_target_l: Node3D
+@export var steer_target_r: Node3D
+
+var current_gear: String = "Park"
 var is_being_driven: bool = false
 var current_driver: Node3D = null
 
 var previous_velocity: Vector3 = Vector3.ZERO
 var fatal_crash_threshold: float = 20.0
+var pitch: float
 
 func _ready() -> void:
 	GameManager.disable_electronics.connect(disable_electronics)
 	GameManager.raise_elevator.emit()
+	GameManager.accepted_mission.connect(accepted_mission)
+	
+	GameManager.start_engine.connect(start_engine)
+	GameManager.stop_engine.connect(stop_engine)
+	GameManager.engine_on = false
+	disable_electronics()
+
+func start_engine():
+	enable_electronics()
+
+func stop_engine():
+	disable_electronics()
+
+func accepted_mission() -> void:
+	brake = 0.0
+	sleeping = false
+
+func enable_electronics() -> void:
+	await get_tree().create_timer(randf_range(1, 2)).timeout
+	for light in electronics:
+		await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
+		light.visible = true
 
 func disable_electronics() -> void:
 	for light in electronics:
@@ -27,7 +57,11 @@ func disable_electronics() -> void:
 		await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
 		light.visible = false
 
-func _physics_process(_delta):
+func play_engine_hum() -> void:
+	await get_tree().create_timer(randf_range(0.7, 1)).timeout
+	engine_hum_audio.play()
+	
+func _physics_process(delta):
 	
 	var current_velocity = linear_velocity
 	var velocity_change = (previous_velocity - current_velocity).length()
@@ -39,17 +73,53 @@ func _physics_process(_delta):
 	previous_velocity = current_velocity
 	
 	GameManager.van_pos = self.global_position
-	if is_being_driven:
+	
+	if GameManager.engine_on and engine_hum_audio.playing == false:
+		play_engine_hum()
+	if GameManager.engine_on == false and engine_hum_audio.playing == true:
+		engine_hum_audio.stop()
+	
+	if GameManager.engine_on and is_being_driven:
 		var steer_input = Input.get_axis("move_right", "move_left")
 		var target_steering = steer_input * max_steering_angle
-		
 		var accel_input = Input.get_axis("move_down", "move_up")
 		
-		steering = move_toward(steering, target_steering, steering_speed * _delta)
-		engine_force = accel_input * max_engine_force
-	else:
-		engine_force = 0.0
-		steering = 0.0
+		steering = move_toward(steering, target_steering, steering_speed * delta)
+		
+		# Visual steering wheel spin
+		
+		var max_visual_rotation: float = deg_to_rad(270.0)
+		var visual_spin = remap(steering, max_steering_angle, -max_steering_angle, max_visual_rotation, -max_visual_rotation)
+		steering_wheel_mesh.rotation.y = visual_spin
+	
+		if current_gear == "Park":
+			engine_force = 0
+			brake = 1000.0
+		elif current_gear == "Reverse":
+			if accel_input < 0:
+				engine_force = accel_input * max_engine_force
+				brake = 0.0
+			elif accel_input > 0:
+				engine_force = 0.0
+			else:
+				engine_force = 0.0
+				brake = 0.0
+				
+		elif current_gear == "Drive":
+			if accel_input > 0:
+				engine_force = accel_input * max_engine_force
+				brake = 0.0
+			elif accel_input < 0:
+				engine_force = 0.0
+				brake = abs(accel_input) * 250
+			else:
+				engine_force = 0.0
+				brake = 0.0
+			
+		var current_speed = linear_velocity.length()
+		var gear_curve = fmod(current_speed, 10.0)
+		
+		engine_hum_audio.pitch_scale = remap(gear_curve, 0.0, 10.0, 0.85, 1.3)
 		
 		
 	# Wind Forces
@@ -60,12 +130,9 @@ func _physics_process(_delta):
 		var wind_direction = (tornado.global_position - global_position).normalized()
 		var push_force: float = anemometer.current_wind_speed
 		
-		apply_central_force(wind_direction * push_force)
+		if not get_meta("is_anchored", false):
+			apply_central_force(wind_direction * push_force)
 		
-	# Extraction Logic
-	
-	if abs(global_position.x) > GameManager.map_max or abs(global_position.z) > GameManager.map_max:
-		extract_to_garage()
 
 func extract_to_garage() -> void:
 	set_physics_process(false)
@@ -74,12 +141,11 @@ func extract_to_garage() -> void:
  
 func enter_seat(player_node: Node3D):
 	
-	GameManager.send_radio_message.emit("Message 1", "Test Sender")
-	
-	GameManager.send_radio_message.emit("Message 2", "Test Sender")
-	
 	current_driver = player_node
 	is_being_driven = true
+	
+	if hand_manager.has_method("set_driving_mode"):
+		hand_manager.set_driving_mode(true, steer_target_l, steer_target_r)
 	
 	if driver_camera.has_method("reset_view"):
 		driver_camera.reset_view()
@@ -103,6 +169,9 @@ func exit_seat():
 		return
 	
 	is_being_driven = false
+	
+	if hand_manager.has_method("set_driving_mode"):
+		hand_manager.set_driving_mode(false)
 	
 	if interior_exit_point:
 		current_driver.global_transform = interior_exit_point.global_transform

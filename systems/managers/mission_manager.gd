@@ -1,52 +1,188 @@
-extends CanvasLayer
+extends Node
 
-@onready var objective_label = $ui_container/objective_label
-@onready var estimated_ef_label = $ui_container/estimated_ef_label
-@onready var biome_label = $ui_container/biome_label
-@onready var danger_rating_label = $ui_container/danger_rating_label
-@onready var ui_container = $ui_container
+@export var map_texture: Texture2D
+@export var map_display: TextureRect
+@export var h_container: HBoxContainer
+@export var rural_colour: Color =Color("#89bd63")
+@export var info_panel: PanelContainer
+@export var time_label: Label
+
+var current_missions: Array
+var time_h: int = 1
+var time_m: int =  15
+var time_s: float = 10.0
 
 func _ready() -> void:
-	await get_tree().process_frame
 	
-	# temp current tornado stuff
 	
-	GameManager.current_tornado["type"] = "V-Shaped"
-	GameManager.current_tornado["ef_rating"] = "3"
-	GameManager.current_tornado["centre_wind_speed"] = "40"
-	GameManager.current_tornado["width"] = "100"
+	# (BETA) Three completely random missions
 	
-	GameManager.current_mission_information["biome"] = "Great Plains"
+	var image = map_texture.get_image()
+	var width = image.get_width()
+	var height = image.get_height()
+			
+	var missions = make_missions("r", 2)
+	for mission in missions:
+		
+		# Flat button
+		
+		#var button_instance = Button.new()
+		#h_container.add_child(button_instance)
+		#button_instance.name = "Mission Button"
+		#button_instance.text = " --- New Mission --- \n Biome: " + str(mission.biome) + "\n Danger Rating: " + str(mission.danger_rating)
+		#button_instance.pressed.connect(_on_mission_button_pressed.bind(mission))
+		if true: # temp true
+			var found = false
+			var spawn_pos = Vector2.ZERO
+			var attempts = 0
+			
+			while not found and attempts < 1000:
+				var rand_x = randi_range(0, width - 1)
+				var rand_y = randi_range(0, height - 1)
+				var pixel = image.get_pixel(rand_x, rand_y)
+				
+				if pixel.is_equal_approx(rural_colour):
+					spawn_pos = Vector2(rand_x, rand_y)
+					found = true
+				
+				attempts += 1
+				
+			if found:
+				var t_node = Button.new() 
+				var style = StyleBoxFlat.new()
+				
+				style.bg_color = Color.BLACK
+				style.corner_radius_top_left = 10
+				style.corner_radius_top_right = 10
+				style.corner_radius_bottom_right = 10
+				style.corner_radius_bottom_left = 10
+				style.anti_aliasing = false
+				
+				t_node.add_theme_stylebox_override("normal", style)
+				t_node.add_theme_stylebox_override("hover", style)
+				t_node.add_theme_stylebox_override("pressed", style)
+				t_node.custom_minimum_size = Vector2(16, 16)
+				
+				t_node.pressed.connect(_on_mission_button_pressed.bind(mission))
+				
+				t_node.mouse_entered.connect(_on_tornado_hover.bind(mission, t_node))
+				t_node.mouse_exited.connect(_on_tornado_unhover)
+				
+				var scale_x = map_display.size.x / float(width)
+				var scale_y = map_display.size.y / float(height)
+				var scaled_pos = Vector2(spawn_pos.x * scale_x, spawn_pos.y * scale_y)
+				
+				map_display.add_child(t_node)
+				t_node.position = scaled_pos - (t_node.custom_minimum_size / 2.0)
+				
+				map_display.add_child(t_node)
+				
+				t_node.position = scaled_pos - (t_node.custom_minimum_size / 2.0)
+				
+	return
 	
-	#
+func _on_mission_button_pressed(mission) -> void:
+	GameManager.current_tornado["shape"] = mission.shape
+	GameManager.current_tornado["level"] = mission.level
+	GameManager.current_tornado["centre_wind_speed"] = mission.centre_wind_speed
+	GameManager.current_tornado["width"] = mission.width
+	GameManager.current_mission_information["objective"] = mission.mission_objective
+	GameManager.current_mission_information["biome"] = mission.biome
+	GameManager.current_mission_information["danger_rating"] = mission.danger_rating
+	GameManager.current_mission_information["base_pay"] = mission.base_pay
 	
-	GameManager.current_mission_information["objective"] = "Observe and Diagnose"
+func make_missions(type: String, amount: int): # Type either "rural", "suburban", or "urban". Amount any int.
+	current_missions.clear()
 	
-	var min_estimate = clamp(int(GameManager.current_tornado["ef_rating"]) - randi_range(0, 1), 0, 5)
-	var max_estimate = clamp(min_estimate + randi_range(1, 2), 0, 5)
+	# Defining mission qualities
+	# # Tornado
+	var shape: String
+	var shape_int: int
 	
-	GameManager.current_mission_information["ef_estimate"] = str(min_estimate) + " - " + str(max_estimate)
+	var level: int
 	
-	var current_objective = GameManager.current_mission_information["objective"]
-	var current_estimated_ef = GameManager.current_mission_information["ef_estimate"]
-	var current_biome = GameManager.current_mission_information["biome"]
-	var danger_rating = "30/100"
+	var centre_wind_speed: int
 	
-	objective_label.text = "OBJECTIVE: " +current_objective
-	estimated_ef_label.text = "ESTIMATED EF RATING: " + current_estimated_ef
-	biome_label.text = "CURRENT BIOME: " + current_biome
-	danger_rating_label.text = "DANGER RATING: " + danger_rating
+	var width: float
 	
-	flash_information()
+	# # Biome
+	
+	var biome: String
+	var biome_int: int
+	
+	# # Danger Level
+	
+	var danger_rating: int = 0
+	
+	# # Money
+	
+	var base_pay: float
+	
+	if type == "r": # Random
+		for mission in range(amount):
+			# Shape
+			shape_int = randi_range(0,0)
+			if shape_int == 0:
+				shape = "stovepipe"
+			
+			# Level (1-5)
+			level = randi_range(1,5)
+			
+			# Centre wind speed
+			centre_wind_speed = (level * 50) + randi_range(-25, 25)
+			
+			# Width
+			width = 20 * level if level != 0 else 15
+			width += randf_range(-10, 10) if level != 0 else randf_range(-4, 4)
+			
+			# Biome
+			biome_int = randi_range(0, 0)
+			if biome_int == 0:
+				biome = "Rural"
+			
+			# Danger Level
+			
+			danger_rating = 0
+			danger_rating += level * 15
+			danger_rating += roundi(centre_wind_speed / 15)
+			danger_rating += 5 if biome == "Rural" else 10
+			
+			# Base Pay
+			
+			var mult = 2.5 + randf_range(-0.25, 0.25)
+			base_pay = roundi(danger_rating * mult)
+			
+			var new_mission: Dictionary = {
+				"shape": shape,
+				"level": level,
+				"centre_wind_speed": centre_wind_speed,
+				"width": width,
+				"biome": biome,
+				"mission_objective": "Observe and Diagnose",
+				"danger_rating": danger_rating,
+				"base_pay": base_pay
+			}
+			
+			current_missions.append(new_mission)
+	
+	return current_missions
 
-func flash_information() -> void:
-	ui_container.modulate.a = 1.0
-	ui_container.show()
+func _on_tornado_hover(mission, button_node) -> void:
+	info_panel.get_node("Label").text = " --- New Mission --- \n Biome: " + str(mission.biome) + "\n Danger Rating: " + str(mission.danger_rating) + "\n Base Pay: $" + str(mission.base_pay)
+	info_panel.global_position = button_node.global_position + Vector2(24, -24)
+	info_panel.visible = true
 	
-	var tween = create_tween()
+func _on_tornado_unhover() -> void:
+	info_panel.visible = false
+
+func _process(delta: float) -> void:
+	time_s += delta
 	
-	tween.tween_interval(5.0)
+	if time_s > 60:
+		time_m += 1
+		time_s = 0
+		if time_m == 60:
+			time_h += 1 
+			time_h = 0
 	
-	tween.tween_property(ui_container, "modulate:a", 0.0, 1.5)
-	
-	tween.tween_callback(ui_container.hide)
+	time_label.text = "11-JAN-64 0" + str(time_h) + ":" + str(time_m) + ":" + str(floori(time_s))

@@ -1,0 +1,57 @@
+[gd_scene load_steps=10 format=3 uid="uid://cc1axqxd2pfrc"]
+
+[ext_resource type="Script" uid="uid://dy3b05aa5by82" path="res://entities/van/interactables/radio/master_radio.gd" id="1_y83x7"]
+[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/universal_interaction_relay.gd" id="2_ldjbc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fo3mb"]
+albedo_color = Color(0.51718444, 0.5171845, 0.51718444, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y83x7"]
+material = SubResource("StandardMaterial3D_fo3mb")
+size = Vector3(0.6, 0.4, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7h80l"]
+albedo_color = Color(0.32915837, 0.3291584, 0.3291584, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4b7o3"]
+material = SubResource("StandardMaterial3D_7h80l")
+size = Vector3(0.385, 0.1, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y83x7"]
+albedo_color = Color(0.4045111, 0.40451115, 0.4045111, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ldjbc"]
+material = SubResource("StandardMaterial3D_y83x7")
+size = Vector2(0.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3mpwk"]
+size = Vector3(0.39708984, 0.1, 0.04)
+
+[node name="Radio" type="Node3D"]
+script = ExtResource("1_y83x7")
+
+[node name="RadioBody" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_y83x7")
+
+[node name="Button" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0011334643, -0.1177612, 0.11919816)
+mesh = SubResource("BoxMesh_4b7o3")
+
+[node name="text_background" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.058634877, 0.10611883)
+mesh = SubResource("QuadMesh_ldjbc")
+skeleton = NodePath("Label3D")
+
+[node name="Label3D" type="Label3D" parent="text_background"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0043471456, 0.0023556352)
+pixel_size = 0.002
+text = "> INCOMING TRANSITION"
+font_size = 16
+
+[node name="ClickArea" type="Area3D" parent="."]
+collision_layer = 16
+script = ExtResource("2_ldjbc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClickArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0068054646, -0.11554679, 0.12403378)
+shape = SubResource("BoxShape3D_3mpwk")

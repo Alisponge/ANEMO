@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://dnu7xreaknkeg"]
+
+[ext_resource type="Script" uid="uid://1x4tg5341e86" path="res://entities/van/interactables/shifter/gear_shift.gd" id="1_oiia2"]
+[ext_resource type="Material" uid="uid://iuxn0jxx3hxk" path="res://entities/van/textures/grey_mat.tres" id="2_n0ncs"]
+[ext_resource type="Script" uid="uid://dmfp3yndnjg5m" path="res://systems/relays/linear_drag_component.gd" id="3_oiia2"]
+[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/universal_interaction_relay.gd" id="4_n0ncs"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6qet7"]
+material = ExtResource("2_n0ncs")
+size = Vector3(0.3, 0.2, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j40ux"]
+size = Vector3(0.1, 0.3, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_otdp0"]
+size = Vector3(0.116, 0.32320556, 0.128)
+
+[node name="Shifter" type="Node3D" node_paths=PackedStringArray("stick_node")]
+script = ExtResource("1_oiia2")
+stick_node = NodePath("Stick")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.070070684, 0, 0)
+mesh = SubResource("BoxMesh_6qet7")
+
+[node name="Label3D" type="Label3D" parent="Base"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.058921546, 0.102000475, 0)
+text = "P
+
+R
+
+D"
+font_size = 12
+
+[node name="Stick" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25246003, 0)
+mesh = SubResource("BoxMesh_j40ux")
+
+[node name="LinearDragComponent" type="Node3D" parent="Stick"]
+script = ExtResource("3_oiia2")
+is_vertical = false
+
+[node name="ClickArea" type="Area3D" parent="Stick/LinearDragComponent"]
+collision_layer = 16
+script = ExtResource("4_n0ncs")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stick/LinearDragComponent/ClickArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9591064e-05, 0.0002014041, 0.0022888184)
+shape = SubResource("BoxShape3D_otdp0")

@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://djvbexa1eglmv"]
+
+[ext_resource type="Script" uid="uid://ckxw2pnjp4qnj" path="res://entities/tornado/debris/physical/debris_object_data.gd" id="1_k282e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sa8md"]
+size = Vector3(2.2, 3, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gq275"]
+size = Vector3(2.2, 3, 3)
+
+[node name="Tractor" type="Area3D"]
+collision_mask = 3
+script = ExtResource("1_k282e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_sa8md")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_gq275")
+
+[node name="Headlights" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.17998773, -1.0342398)
+light_energy = 30.0
+light_volumetric_fog_energy = 30.0
+spot_range = 100.0
+spot_angle = 30.0

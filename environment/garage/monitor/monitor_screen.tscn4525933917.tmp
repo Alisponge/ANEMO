@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://bdywhgpl6inng"]
+
+[ext_resource type="Script" uid="uid://l5nlwvcutc8u" path="res://environment/garage/monitor/monitor_button_interaction.gd" id="1_qb77y"]
+[ext_resource type="Script" uid="uid://bs3kgvjov1nx4" path="res://systems/managers/mission_manager.gd" id="2_njfae"]
+
+[node name="MonitorScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qb77y")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="begin_button" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "START SHIFT"
+
+[node name="MissionManager" type="Node" parent="." node_paths=PackedStringArray("h_container")]
+script = ExtResource("2_njfae")
+h_container = NodePath("../MarginContainer/VBoxContainer/HBoxContainer")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/begin_button" to="." method="_on_begin_button_pressed"]

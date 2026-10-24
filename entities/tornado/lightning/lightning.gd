@@ -15,7 +15,6 @@ extends Node3D
 @export var height: int = 300
 @export var light: OmniLight3D
 
-var map_size
 var starting_point
 
 func _ready() -> void:
@@ -23,12 +22,9 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	
-	map_size = 500.0 if Engine.is_editor_hint() else GameManager.map_max
+	await get_tree().process_frame
 	
-	var random_x = randf_range(0, map_size)
-	var random_z = randf_range(0, map_size)
 	
-	global_position = Vector3(random_x, 0, random_z)
 	starting_point = Vector3(0, height, 0)
 	
 	draw_lightning(generate_strike())
@@ -40,11 +36,11 @@ func _ready() -> void:
 	for i in range(randi_range(2, 6)):
 		mesh_instance.visible = true
 		light.visible = true
-		await get_tree().create_timer(randf_range(0.02, 0.05)).timeout
+		await get_tree().create_timer(randf_range(0.01, 0.03)).timeout
 		
 		mesh_instance.visible = false
 		light.visible = false
-		await get_tree().create_timer(randf_range(0.02, 0.05)).timeout
+		await get_tree().create_timer(randf_range(0.01, 0.02)).timeout
 	
 	mesh_instance.visible = false
 	light.visible = false
@@ -117,7 +113,7 @@ func branch(current_point: Vector3, current_distance: int) -> Array:
 	var new_branches: Array = []
 	var branch_num: int
 	
-	if current_point.y > (height/2):
+	if current_point.y > float((height/2)):
 		
 		# 50% chance for no branch in the top half
 		# 40% chance for two branches in the top half

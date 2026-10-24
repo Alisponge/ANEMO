@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://q0jfk611ee68"]
+
+[ext_resource type="PackedScene" uid="uid://6ycnjpoyi4wm" path="res://environment/garage_terrain/garage_hill.glb" id="1_u08pp"]
+
+[node name="garage_hill" instance=ExtResource("1_u08pp")]

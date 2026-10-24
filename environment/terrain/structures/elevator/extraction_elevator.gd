@@ -23,4 +23,4 @@ func lower_elevator() -> void:
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.tween_property(body, "global_position", rest_pos - Vector3(0, 11, 0), 10)
 	await get_tree().create_timer(10.0).timeout
-	FadeTransition.transition_to_scene("scenes/garage.tscn")
+	FadeTransition.transition_to_scene("ui/diagnosis/diagnosis_screen.tscn")

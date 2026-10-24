@@ -12,10 +12,11 @@ var player_node: CharacterBody3D
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and line_edit.has_focus():
 		submit_data()
+		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func submit_data() -> void:
 	var player_input = line_edit.text
-	FadeTransition.transition_to_scene("res://scenes/garage.tscn")
+	GameManager.diagnosis = int(player_input)
 
 func on_interact():
 	#player_node.set_physics_process(false)
@@ -46,9 +47,9 @@ func print_packets() -> void:
 		
 		await get_tree().create_timer(0.05).timeout
 	
-	var average: int = 0
+	var average: float = 0
 	if count > 0:
-		average = total_speed / count
+		average = float(total_speed / count)
 	
 	rich_text_label.append_text("\n --- TRANSFER COMPLETE ---\n")
 	rich_text_label.append_text("> TOTAL PACKETS: " + str(count) + "\n")

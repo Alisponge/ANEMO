@@ -1,55 +1,28 @@
-[gd_scene load_steps=55 format=4 uid="uid://bo610oiydry06"]
+[gd_scene load_steps=62 format=3 uid="uid://bo610oiydry06"]
 
 [ext_resource type="Script" uid="uid://b71hg5lbe24q7" path="res://entities/van/master_van.gd" id="1_5df7p"]
-[ext_resource type="Script" uid="uid://bb6eba5si2nb4" path="res://entities/van/gadgets/shutter/toggle_shutter.gd" id="1_pyp5x"]
-[ext_resource type="Script" uid="uid://dlhqfixwes3s6" path="res://entities/van/gadgets/anemometer/anemometer.gd" id="2_5df7p"]
-[ext_resource type="AudioStream" uid="uid://b0gbyre0sswb4" path="res://entities/van/gadgets/shutter/front_shutter_thud.mp3" id="3_pbryw"]
+[ext_resource type="Script" uid="uid://bb6eba5si2nb4" path="res://entities/van/interactables/shutter/toggle_shutter.gd" id="1_pyp5x"]
+[ext_resource type="AudioStream" uid="uid://b0gbyre0sswb4" path="res://entities/van/interactables/shutter/front_shutter_thud.mp3" id="3_pbryw"]
 [ext_resource type="Script" uid="uid://bxnml4i8feipn" path="res://entities/player/master_camera.gd" id="4_41kux"]
-[ext_resource type="Script" uid="uid://c0w8655ctbdsk" path="res://entities/van/gadgets/anchor/anchor_lever.gd" id="4_73gqn"]
-[ext_resource type="AudioStream" uid="uid://bdje7u1ag46n2" path="res://entities/van/gadgets/shutter/shutter_sliding.mp3" id="4_f5sve"]
+[ext_resource type="AudioStream" uid="uid://bdje7u1ag46n2" path="res://entities/van/interactables/shutter/shutter_sliding.mp3" id="4_f5sve"]
 [ext_resource type="Material" uid="uid://uejhh0kcgg61" path="res://entities/van/van.tres" id="5_53tnr"]
 [ext_resource type="Texture2D" uid="uid://ddn2y0oyrvkqw" path="res://entities/van/textures/van_floor.png" id="5_dtj2d"]
-[ext_resource type="Script" uid="uid://bma4duftub1pn" path="res://systems/relays/lever_relay.gd" id="5_ewbuq"]
+[ext_resource type="Material" uid="uid://iuxn0jxx3hxk" path="res://entities/van/textures/grey_mat.tres" id="6_vhv61"]
+[ext_resource type="PackedScene" uid="uid://c3sweeeul38t5" path="res://entities/van/interactables/anemometer/anemometer.tscn" id="8_h8jyc"]
 [ext_resource type="PackedScene" uid="uid://chwaxnx0dy2gt" path="res://entities/van/screens/van_screen.tscn" id="9_04dlc"]
 [ext_resource type="Script" uid="uid://bryqqfp8j78wt" path="res://entities/van/screens/van_terminal.gd" id="9_etc3w"]
 [ext_resource type="Script" uid="uid://b4u0vh4molkic" path="res://environment/garage/monitor/monitor_screen_texture.gd" id="9_fpyd8"]
-[ext_resource type="PackedScene" uid="uid://cc1axqxd2pfrc" path="res://entities/van/gadgets/radio/radio.tscn" id="9_t65kn"]
-[ext_resource type="Script" uid="uid://c0nr4rq7y1oq1" path="res://entities/van/gadgets/radar/radar_screen_mesh.gd" id="12_lmbcp"]
-[ext_resource type="PackedScene" uid="uid://cydtyhvu4akxf" path="res://entities/van/gadgets/radar/radar_screen.tscn" id="12_mqskd"]
-[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/button_relay.gd" id="13_t65kn"]
-[ext_resource type="Script" uid="uid://dovh8q0p2bv8v" path="res://entities/van/gadgets/backdoor/sliding_back_door.gd" id="14_dhv2i"]
-[ext_resource type="Texture2D" uid="uid://bumit2jpxkjnq" path="res://entities/van/gadgets/shutter/back_shutter.png" id="15_qkf8l"]
-[ext_resource type="Texture2D" uid="uid://bb0tt80q30h2i" path="res://entities/van/gadgets/shutter/back_shutter_outside.png" id="16_dtj2d"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_41kux"]
-transparency = 1
-albedo_color = Color(1, 1, 1, 0.078431375)
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_73gqn"]
-_surfaces = [{
-"aabb": AABB(-3.2809815, 1.7160026, -0.9769066, 1.3821156, 1.2340239, 1.9670495),
-"attribute_data": PackedByteArray("AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAACHjFE/AACAP4eMUT8AAAAApW34PT6PVD/PynM/Q49UP6Vt+D1uVVY/z8pzP0OPVD/PynM/dFVWP6Vt+D1uVVY/AAAAAAAAgD+HjFE/AACAPwAAAAAAAAAAAAAAAAAAgD8AAIA/NeM/PwAAAADizTk+AAAAAAAAAAAAAAAAh4xRPwAAgD+WOYA+AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/NeM/PwAAAAAAAIA/AACAPwAAAAAAAAAAAAAAAAAAgD+WOYA+AACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAACWOYA+AACAP5Y5gD4AAAAAAAAAAAAAAAAAAAAAAACAP5Y5gD4AAIA/AAAAAAAAAACHjFE/AACAP4eMUT8AAAAApW34PS5jLD/PynM/NGMsP6Vt+D1fKS4/z8pzPzRjLD/PynM/ZSkuP6Vt+D1fKS4/AAAAAAAAgD+HjFE/AACAPwAAAAAAAAAAAAAAAAAAgD8AAIA/NOM/PwAAAADkzTk+AAAAAAAAAAAAAAAAh4xRPwAAgD+XOYA+AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/NOM/PwAAAAAAAIA/AACAPwAAAAAAAAAAAAAAAAAAgD+XOYA+AACAPwAAgD8AAAAAAAAAAAAAAAAAAIA/AAAAAAAAAACXOYA+AACAP5c5gD4AAAAAAAAAAAAAAAAAAAAAAACAP5c5gD4AAIA/"),
-"format": 34359738391,
-"material": SubResource("StandardMaterial3D_41kux"),
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 108,
-"vertex_data": PackedByteArray("4u5RwPml2z9NMXA/4u5RwPml2z8zOnC/mvtRwKG62z8zOnC/mvtRwKG62z8zOnC/4u5RwPml2z8zOnC/bpESwHDaO0AzOnC/bpESwHDaO0AzOnC/4u5RwPml2z8zOnC/4u5RwPml2z9NMXA/mvtRwKG62z8zOnC/mvtRwKG62z9NMXA/4u5RwPml2z9NMXA/Jp4SwMTkO0BNMXA/mvtRwKG62z9NMXA/mvtRwKG62z8zOnC/4u5RwPml2z9NMXA/mvtRwKG62z9NMXA/Jp4SwMTkO0BNMXA/bpESwHDaO0AzOnC/Jp4SwMTkO0AzOnC/mvtRwKG62z8zOnC/mvtRwKG62z8zOnC/Jp4SwMTkO0AzOnC/Jp4SwMTkO0BNMXA/4u5RwPml2z9NMXA/bpESwHDaO0BNMXA/bpESwHDaO0AzOnC/Jp4SwMTkO0BNMXA/bpESwHDaO0BNMXA/4u5RwPml2z9NMXA/Jp4SwMTkO0BNMXA/Jp4SwMTkO0AzOnC/bpESwHDaO0AzOnC/bpESwHDaO0AzOnC/bpESwHDaO0BNMXA/Jp4SwMTkO0BNMXA/Cg7zv8Dn6T8E1Xm/mA9MwMDn6T+NFnq/mA9MwMDn6T8E1Xm/mA9MwMDn6T+NFnq/aMcSwDzNPECMFnq/mA9MwMDn6T8E1Xm/aMcSwDzNPECMFnq/aMcSwDzNPEAD1Xm/mA9MwMDn6T8E1Xm/Cg7zv8Dn6T+NFnq/mA9MwMDn6T+NFnq/Cg7zv8Dn6T8E1Xm/Cg7zv8Dn6T+NFnq/aMcSwDzNPECMFnq/mA9MwMDn6T+NFnq/Cg7zv8Dn6T8E1Xm/mA9MwMDn6T8E1Xm/aMcSwDzNPEAD1Xm/Cg7zvzzNPECMFnq/Cg7zv8Dn6T+NFnq/Cg7zv8Dn6T8E1Xm/Cg7zvzzNPECMFnq/aMcSwDzNPECMFnq/Cg7zv8Dn6T+NFnq/Cg7zvzzNPEAD1Xm/Cg7zv8Dn6T8E1Xm/aMcSwDzNPEAD1Xm/Cg7zvzzNPECMFnq/Cg7zv8Dn6T8E1Xm/Cg7zvzzNPEAD1Xm/Cg7zvzzNPECMFnq/aMcSwDzNPEAD1Xm/aMcSwDzNPECMFnq/Cg7zvzzNPECMFnq/Cg7zvzzNPEAD1Xm/aMcSwDzNPEAD1Xm/Cg7zv8Dn6T8Aen0/mA9MwMDn6T93OH0/mA9MwMDn6T8Aen0/mA9MwMDn6T93OH0/aMcSwDzNPEB4OH0/mA9MwMDn6T8Aen0/aMcSwDzNPEB4OH0/aMcSwDzNPEABen0/mA9MwMDn6T8Aen0/Cg7zv8Dn6T93OH0/mA9MwMDn6T93OH0/Cg7zv8Dn6T8Aen0/Cg7zv8Dn6T93OH0/aMcSwDzNPEB4OH0/mA9MwMDn6T93OH0/Cg7zv8Dn6T8Aen0/mA9MwMDn6T8Aen0/aMcSwDzNPEABen0/Cg7zvzzNPEB4OH0/Cg7zv8Dn6T93OH0/Cg7zv8Dn6T8Aen0/Cg7zvzzNPEB4OH0/aMcSwDzNPEB4OH0/Cg7zv8Dn6T93OH0/Cg7zvzzNPEABen0/Cg7zv8Dn6T8Aen0/aMcSwDzNPEABen0/Cg7zvzzNPEB4OH0/Cg7zv8Dn6T8Aen0/Cg7zvzzNPEABen0/Cg7zvzzNPEB4OH0/aMcSwDzNPEABen0/aMcSwDzNPEB4OH0/Cg7zvzzNPEB4OH0/Cg7zvzzNPEABen0/aMcSwDzNPEABen0/o0ZcOaLGrVyjRlw5osatXKNGXDmixq1c/////6JGUWP/////okZRY/////+iRlFjosaiRv//AACixqJG//8AAKLGokb//wAAo0ZcOaLGrVyjRlw5osatXKNGXDmixq1cXDlcuf//AABcOVy5//8AAFw5XLn//wAA/3//f6JGUWP/f/9/okZRY/9//3+iRlFj/////6JGUWP/////okZRY/////+iRlFjXDlcuf//AABcOVy5//8AAFw5XLn//wAAosaiRv//AACixqJG//8AAKLGokb//wAA/3//f6JGUWP/f/9/okZRY/9//3+iRlFjW7mixqLGrVxbuaLGosatXFu5osaixq1cW7mixqLGrVxbuaLGosatXFu5osaixq1c/38AAAAA/z//fwAAAAD/P/9/AAAAAP8/xzjHuMe4m+PHOMe4x7ib48c4x7jHuJvjxzjHuMe4m+PHOMe4x7ib48c4x7jHuJvj/38AAAAA/z//fwAAAAD/P/9/AAAAAP8///////9/AAD//////38AAP//////fwAA/3//f/9/AAD/f/9//38AAP9//3//fwAA////f///AAD///9///8AAP///3///wAA//////9/AAD//////38AAP//////fwAA/3//f/9/AAD/f/9//38AAP9//3//fwAA////f///AAD///9///8AAP///3///wAA/3///wAA/z//f///AAD/P/9///8AAP8//3///wAA/z//f///AAD/P/9///8AAP8//38AAAAA/z//fwAAAAD/P/9/AAAAAP8/xzjHuMe4m+PHOMe4x7ib48c4x7jHuJvjxzjHuMe4m+PHOMe4x7ib48c4x7jHuJvj/38AAAAA/z//fwAAAAD/P/9/AAAAAP8///////9/AAD//////38AAP//////fwAA/3//f/9/AAD/f/9//38AAP9//3//fwAA////f///AAD///9///8AAP///3///wAA//////9/AAD//////38AAP//////fwAA/3//f/9/AAD/f/9//38AAP9//3//fwAA////f///AAD///9///8AAP///3///wAA/3///wAA/z//f///AAD/P/9///8AAP8//3///wAA/z//f///AAD/P/9///8AAP8/")
-}]
-
-[sub_resource type="ArrayMesh" id="ArrayMesh_pbryw"]
-_surfaces = [{
-"aabb": AABB(-3.4103703, 0.88637257, -1.0802696, 1.5215099, 2.178414, 2.1556296),
-"attribute_data": PackedByteArray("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"),
-"format": 34359738391,
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 480,
-"vertex_data": PackedByteArray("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gkNawGJ56T/+OnK/AuRAwGJ56T8C028/w1FMwGJ56T8KXm8/gkNawGJ56T8C028/h75ZwFQH6T8C028/h75ZwPRHZj8C028/gkNawGJ56T8C028/mRlZwGJ56T8C028/h75ZwFQH6T8C028/h75ZwFQH6T8C028/mRlZwGJ56T8C028/6EdZwFQH6T8C028/AuRAwGJ56T8C028/w1FMwGJ56T8C028/w1FMwGJ56T8KXm8/AuRAwGJ56T8C028/EoBMwFQH6T8C028/w1FMwGJ56T8C028/AuRAwGJ56T8C028/AuRAwFQH6T8C028/EoBMwFQH6T8C028/AuRAwFQH6T8KXm8/AuRAwPRHZj/52XC/AuRAwPRHZj8KXm8/AuRAwGJ56T8C028/AuRAwPRHZj/52XC/AuRAwFQH6T8KXm8/AuRAwGJ56T8C028/AuRAwFQH6T8KXm8/AuRAwFQH6T8C028/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3///wAAAAD/f/////8AAP9///8AAAAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3///wAAAAD/f///AAAAAP9///8AAAAA/////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3///wAAAAD/f///AAAAAP9//////wAA/3///wAAAAD/f///AAAAAP9//////wAA////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8/////f/9//n////9//3/+f////3//f/5//38AAP//AAD/fwAAAAAAAP9/AAAAAAAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAAAAAAD/fwAA//8AAP9/AAAAAAAA/////wAA/z//////AAD/P/////8AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/38AAP//AAD/fwAAAAAAAP9/AAD//wAA/38AAAAAAAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/////f/9//n////9//3/+f////3//f/5/XDlbuf//AABcOVu5//8AAFw5W7n//wAAosajRv//AACixqNG//8AAKLGo0b//wAAXDlcuf//AABcOVy5//8AAFw5XLn//wAAXDlcuQAAAABcOVy5AAAAAFw5XLkAAAAA/////6JGUWP/////okZRY/////+iRlFj/3//f6JGUWP/f/9/okZRY/9//3+iRlFjosaiRv//AACixqJG//8AAKLGokb//wAAosaiRgAAAACixqJGAAAAAKLGokYAAAAA/3//f6JGUWP/f/9/okZRY/9//3+iRlFj/////6JGUWP/////okZRY/////+iRlFjXDlcuf//AABcOVy5//8AAFw5XLn//wAA/////6JGUWP/////okZRY/////+iRlFj/3//f6JGUWP/f/9/okZRY/9//3+iRlFjosaiRv//AACixqJG//8AAKLGokb//wAA/38AAP//AAD/fwAAAAAAAP9/AAAAAAAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAAAAAAD/fwAAAAAAAP9/AAAAAAAA/////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//38AAP//AAD/fwAAAAAAAP9/AAAAAAAA/38AAP//AAD/fwAAAAAAAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5/////f/9//n////9//3/+f////3//f/5//////6JGUWP/////okZRY/////+iRlFjokZcOaLGrlyiRlw5osauXKJGXDmixq5cXDlcuf//AABcOVy5//8AAFw5XLn//wAAXDlcuf//AABcOVy5//8AAFw5XLn//wAAokZcOaLGrlyiRlw5osauXKJGXDmixq5cXjleuf//AABeOV65//8AAF45Xrn//wAAXDlcuf//AABcOVy5//8AAFw5XLn//wAAXDlcuf7/AABcOVy5/v8AAFw5XLn+/wAA/////6JGUWP/////okZRY/////+iRlFj/3//f6JGUWP/f/9/okZRY/9//3+iRlFjosaiRv//AACixqJG//8AAKLGokb//wAAHMSrSPf/BgQcxKtI9/8GBBzEq0gAAACAosaiRv//AACixqJG//8AAKLGokb//wAA/////6JGUWP/////okZRY/////+iRlFjXDlcuf//AABcOVy5//8AAFw5XLn//wAA/3//f6JGUWP/f/9/okZRY/9//3+iRlFj/////6JGUWP/////okZRY/////+iRlFjosaiRv//AACixqJG//8AAKLGokb//wAA/3//f6JGUWP/f/9/okZRY/9//3+iRlFjAAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3///wAAAAD/f///AAAAAP9//////wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3///wAAAAD/f/////8AAP9//////wAA/3///wAAAAD/f///AAAAAP9///8AAAAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3///wAAAAD/f///AAAAAP9///8AAAAA/3///wAAAAD/f///AAAAAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f///AAAAAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5/////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAAAAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8//////wAA/z//////AAD/P/////8AAP8//////wAA/z//////AAD/P/////8AAP8//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9///8AAAAA/3///wAAAAD/f/////8AAP9///8AAAAA/3//////AAD/f/////8AAP9///8AAAAA/3//////AAD/f///AAAAAP9//////wAA/3//////AAD/f///AAAAAP9///8AAAAA/3//////AAD/f///AAAAAP9///8AAAAA/3//////AAD/f///AAAAAP9//////wAA////f/9//n////9//3/+f////3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8//3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5/////f/9//n////9//3/+f////3//f/5/////f/9//n////9//3/+f////3//f/5/")
-}]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w8mf0"]
-albedo_color = Color(0.26657522, 0.2665752, 0.2665752, 1)
+[ext_resource type="PackedScene" uid="uid://cc1axqxd2pfrc" path="res://entities/van/interactables/radio/radio.tscn" id="9_t65kn"]
+[ext_resource type="PackedScene" uid="uid://c6bcswe15oq2y" path="res://entities/van/interactables/anchor/anchor.tscn" id="10_f57vw"]
+[ext_resource type="Script" uid="uid://c0nr4rq7y1oq1" path="res://entities/van/interactables/radar/radar_screen_mesh.gd" id="12_lmbcp"]
+[ext_resource type="PackedScene" uid="uid://cydtyhvu4akxf" path="res://entities/van/interactables/radar/radar_screen.tscn" id="12_mqskd"]
+[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/universal_interaction_relay.gd" id="13_t65kn"]
+[ext_resource type="Script" uid="uid://bmju88qef1tug" path="res://entities/van/interactables/ignition/ignition.gd" id="15_h8jyc"]
+[ext_resource type="Script" uid="uid://dgnncjfljte4i" path="res://entities/player/hand_manager.gd" id="16_n7vv1"]
+[ext_resource type="PackedScene" uid="uid://dnu7xreaknkeg" path="res://entities/van/interactables/shifter/shifter.tscn" id="16_p6ryh"]
+[ext_resource type="PackedScene" uid="uid://t4a7xp15s0ba" path="res://entities/van/interactables/backdoor/back_sliding_door.tscn" id="19_h8jyc"]
+[ext_resource type="AudioStream" uid="uid://b78wfrrnn32qf" path="res://entities/van/audio/successful_ignition.mp3" id="25_ncwiu"]
+[ext_resource type="AudioStream" uid="uid://d0wks06xuen48" path="res://entities/van/audio/engine_hum_looped.mp3" id="26_f57vw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pgl5x"]
 albedo_texture = ExtResource("5_dtj2d")
@@ -58,20 +31,73 @@ texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_pnw6c"]
 material = SubResource("StandardMaterial3D_pgl5x")
-size = Vector3(5.34, 1, 1.857)
+size = Vector3(5.34, 2, 2)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t65kn"]
-albedo_color = Color(0.54509807, 0.08235294, 0.27058825, 1)
+[sub_resource type="BoxMesh" id="BoxMesh_n7vv1"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.3, 1, 0.7)
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_dhv2i"]
-height = 0.133
-radius = 0.105
+[sub_resource type="BoxMesh" id="BoxMesh_h8jyc"]
+material = ExtResource("6_vhv61")
+size = Vector3(4.317, 0.1, 2.05)
 
-[sub_resource type="BoxMesh" id="BoxMesh_41kux"]
-size = Vector3(0.1, 0.5, 0.1)
+[sub_resource type="BoxMesh" id="BoxMesh_p6ryh"]
+material = ExtResource("5_53tnr")
+size = Vector3(4, 2.168, 0.1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_04dlc"]
-size = Vector3(0.11035156, 0.49035645, 0.33480835)
+[sub_resource type="BoxMesh" id="BoxMesh_ncwiu"]
+material = ExtResource("5_53tnr")
+size = Vector3(4, 2.168, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f57vw"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.1, 0.7, 2.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o3kli"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.1, 0.3, 2.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0fkk3"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.1, 1.2, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xj4sg"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.1, 1.2, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q0m7k"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.1, 0.6, 2.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pp06v"]
+material = ExtResource("6_vhv61")
+size = Vector3(1.5, 1.2, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oa1vu"]
+material = ExtResource("6_vhv61")
+size = Vector3(1.5, 1.2, 0.1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vhv61"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.4
+
+[sub_resource type="TorusMesh" id="TorusMesh_n7vv1"]
+inner_radius = 0.25
+outer_radius = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_ibd8v"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.4, 0.1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vhv61"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_f57vw"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ll6o0"]
 resource_local_to_scene = true
@@ -81,11 +107,30 @@ shading_mode = 0
 material = SubResource("StandardMaterial3D_ll6o0")
 size = Vector2(0.4, 0.4)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h8jyc"]
+albedo_color = Color(0.15127608, 0.15127608, 0.15127608, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_p6ryh"]
+material = SubResource("StandardMaterial3D_h8jyc")
+size = Vector2(0.4, 0.4)
+
 [sub_resource type="BoxMesh" id="BoxMesh_lmbcp"]
 size = Vector3(0.5, 0.5, 0.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ll6o0"]
 size = Vector3(0.1, 0.6, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ylapi"]
+size = Vector3(0.05, 0.05, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pw6em"]
+size = Vector3(0.022827148, 0.04547119, 0.04891205)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3fm63"]
+material = ExtResource("6_vhv61")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.02
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_04dlc"]
 viewport_path = NodePath("Terminal/ScreenFace/SubViewport")
@@ -103,49 +148,9 @@ size = Vector2(1.3, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_6shvx"]
 size = Vector3(0.6605835, 0.060295105, 0.31622314)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53tnr"]
-albedo_color = Color(0.19076231, 0.19076234, 0.19076231, 1)
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_t65kn"]
-material = SubResource("StandardMaterial3D_53tnr")
-size = Vector3(0.1, 2.2, 1.9)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_myv0h"]
-albedo_texture = ExtResource("15_qkf8l")
-texture_filter = 0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_pgl5x"]
-material = SubResource("StandardMaterial3D_myv0h")
-size = Vector2(1.9, 2.2)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pnw6c"]
-albedo_texture = ExtResource("16_dtj2d")
-texture_filter = 0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_w8mf0"]
-material = SubResource("StandardMaterial3D_pnw6c")
-size = Vector2(1.9, 2.2)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_spy6p"]
-size = Vector3(0.09262848, 0.095825195, 0.4078064)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qkf8l"]
-albedo_color = Color(0.68100274, 0.67877924, 0, 1)
-metallic = 0.25
-metallic_specular = 0.25
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_dtj2d"]
-material = SubResource("StandardMaterial3D_qkf8l")
-top_radius = 0.05
-bottom_radius = 0.05
-height = 0.4
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_dtj2d"]
-size = Vector3(0.1, 2.2, 1.9)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_pyp5x"]
-size = Vector3(5.3511963, 0.10107422, 2.1102295)
+[sub_resource type="SphereMesh" id="SphereMesh_h8jyc"]
+radius = 0.075
+height = 0.15
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_73gqn"]
 size = Vector3(5.256363, 2.1524658, 0.15539551)
@@ -162,115 +167,50 @@ size = Vector3(0.12939453, 1.7829132, 1.8513184)
 [sub_resource type="BoxShape3D" id="BoxShape3D_mqskd"]
 size = Vector3(5.4, 2, 2)
 
-[node name="Van" type="VehicleBody3D" node_paths=PackedStringArray("interior_exit_point", "electronics") groups=["van"]]
-mass = 1000.0
+[sub_resource type="BoxShape3D" id="BoxShape3D_pyp5x"]
+size = Vector3(5.3511963, 0.10107422, 2.1102295)
+
+[node name="Van" type="VehicleBody3D" node_paths=PackedStringArray("interior_exit_point", "electronics", "steering_wheel_mesh", "engine_hum_audio", "hand_manager", "steer_target_l", "steer_target_r") groups=["van"]]
+mass = 3000.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(-0.5, -1, 0)
 continuous_cd = true
 angular_damp = 3.0
 script = ExtResource("1_5df7p")
-max_engine_force = 1500.0
+max_engine_force = 3000.0
 interior_exit_point = NodePath("Seat/exit_seat_point")
-steering_speed = 1.5
-electronics = [NodePath("Lighting/GreenLight"), NodePath("Lighting/LeftHeadlight"), NodePath("Lighting/DoorLight"), NodePath("Lighting/FrontLight"), NodePath("Lighting/RightHeadlight")]
+steering_speed = 0.5
+electronics = [NodePath("Lighting/GreenLight"), NodePath("Lighting/LeftHeadlight"), NodePath("Lighting/DoorLight"), NodePath("Lighting/FrontLight"), NodePath("Lighting/RightHeadlight"), NodePath("Interactables/Radar/Radar")]
+steering_wheel_mesh = NodePath("Structure/SteeringPivot/Wheel")
+engine_hum_audio = NodePath("Audio/engine_hum")
+hand_manager = NodePath("driver_camera/HandManager")
+steer_target_l = NodePath("Structure/SteeringPivot/Wheel/SteerTargetL")
+steer_target_r = NodePath("Structure/SteeringPivot/Wheel/SteerTargetR")
 
 [node name="Structure" type="Node3D" parent="."]
 
-[node name="Front" type="Node3D" parent="Structure"]
-
-[node name="Windows" type="Node3D" parent="Structure/Front"]
-
-[node name="Windows CSG" type="CSGCombiner3D" parent="Structure/Front/Windows"]
+[node name="Shutters" type="Node3D" parent="Structure"]
 visible = false
 
-[node name="Windshield" type="CSGBox3D" parent="Structure/Front/Windows/Windows CSG"]
-transform = Transform3D(0.63067573, -0.77604634, 0, 0.77604634, 0.63067573, 0, 0, 0, 1, -2.785554, 2.32592, -6.788969e-05)
-size = Vector3(1.5705785, 0.001, 1.8766403)
-material = SubResource("StandardMaterial3D_41kux")
-
-[node name="RightWindow" type="CSGBox3D" parent="Structure/Front/Windows/Windows CSG"]
-transform = Transform3D(0.99999994, 0, 0, 0, -4.3711385e-08, -1, 0, 0.99999994, -4.371139e-08, -2.6865911, 2.3887057, -0.9764066)
-size = Vector3(1.5754504, 0.001, 1.1226416)
-material = SubResource("StandardMaterial3D_41kux")
-
-[node name="cutter" type="CSGBox3D" parent="Structure/Front/Windows/Windows CSG/RightWindow"]
-transform = Transform3D(-3.417816e-08, 0.78190696, -0.62338316, -0.9999947, -1.6462208e-08, 3.417816e-08, 1.6461978e-08, 0.6233884, 0.7819124, -0.5334778, -0.04816115, -0.30066442)
-operation = 2
-size = Vector3(0.1442926, 1.1241462, 1.7277325)
-material = SubResource("StandardMaterial3D_41kux")
-
-[node name="LeftWindow" type="CSGBox3D" parent="Structure/Front/Windows/Windows CSG"]
-transform = Transform3D(0.99999994, 0, 0, 0, -4.3711385e-08, -1, 0, 0.99999994, -4.371139e-08, -2.6865911, 2.3887057, 0.98964286)
-size = Vector3(1.5754504, 0.001, 1.1226416)
-material = SubResource("StandardMaterial3D_41kux")
-
-[node name="cutter" type="CSGBox3D" parent="Structure/Front/Windows/Windows CSG/LeftWindow"]
-transform = Transform3D(-3.4178157e-08, 0.7819069, -0.6233831, -0.99999464, -1.6462208e-08, 3.4178157e-08, 1.6461975e-08, 0.6233884, 0.7819124, -0.5334778, -0.025518537, -0.30066442)
-operation = 2
-size = Vector3(0.1442926, 1.1241462, 1.7277325)
-material = SubResource("StandardMaterial3D_41kux")
-
-[node name="Windows Mesh" type="MeshInstance3D" parent="Structure/Front/Windows"]
-mesh = SubResource("ArrayMesh_73gqn")
-
-[node name="Front Structure CSG" type="CSGCombiner3D" parent="Structure/Front"]
-visible = false
-
-[node name="LeftPanel" type="CSGBox3D" parent="Structure/Front/Front Structure CSG"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6455572, 1.3554573, 0.9834753)
-visible = false
-size = Vector3(1.5133934, 0.93015766, 0.09689331)
-
-[node name="LeftWindshieldPillar" type="CSGBox3D" parent="Structure/Front/Front Structure CSG"]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -2.158591, 2.9932559, 1.0015856)
-visible = false
-size = Vector3(0.5236315, 0.14306188, 0.14754868)
-
-[node name="LeftWindshieldPillarTop" type="CSGBox3D" parent="Structure/Front/Front Structure CSG"]
-transform = Transform3D(0.6303913, -0.7762775, 0, 0.7762775, 0.6303913, 0, 0, 0, 1, -2.8453352, 2.3744667, 0.9834753)
-visible = false
-size = Vector3(1.5705785, 0.15502024, 0.09689331)
-
-[node name="RightWindshieldPillar" type="CSGBox3D" parent="Structure/Front/Front Structure CSG"]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -2.158591, 2.9932559, -1.0064952)
-visible = false
-size = Vector3(0.5236315, 0.14306188, 0.14754868)
-
-[node name="RightWindshieldPillarTop" type="CSGBox3D" parent="Structure/Front/Front Structure CSG"]
-transform = Transform3D(0.6303913, -0.7762775, 0, 0.7762775, 0.6303913, 0, 0, 0, 1, -2.8453352, 2.3744667, -0.9857814)
-visible = false
-size = Vector3(1.5705785, 0.15502024, 0.09689331)
-
-[node name="RightPanel" type="CSGBox3D" parent="Structure/Front/Front Structure CSG"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6422343, 1.3555713, -0.98927265)
-visible = false
-size = Vector3(1.506279, 0.9383974, 0.09689331)
-
-[node name="FrontPanel" type="CSGBox3D" parent="Structure/Front/Front Structure CSG"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2121434, 1.3617761, -0.004699588)
-visible = false
-size = Vector3(0.39645386, 0.9244814, 1.8830261)
-
-[node name="Front Structure Mesh" type="MeshInstance3D" parent="Structure/Front"]
-mesh = SubResource("ArrayMesh_pbryw")
-
-[node name="Shutters" type="Node3D" parent="Structure/Front"]
-
-[node name="right_shutter" type="CSGBox3D" parent="Structure/Front/Shutters"]
+[node name="right_shutter" type="CSGBox3D" parent="Structure/Shutters" node_paths=PackedStringArray("shutter_thud_sound", "shutter_slide_sound")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.555, 0.915, -1.042)
 size = Vector3(1.3862686, 1.7173665, 0.05128479)
 script = ExtResource("1_pyp5x")
 side_y_offset = 1.2
 fall_time = 0.2
+shutter_thud_sound = NodePath("../front_shutter/shutter_thud_sound")
+shutter_slide_sound = NodePath("../front_shutter/shutter_slide_sound")
 
-[node name="left_shutter" type="CSGBox3D" parent="Structure/Front/Shutters"]
+[node name="left_shutter" type="CSGBox3D" parent="Structure/Shutters" node_paths=PackedStringArray("shutter_thud_sound", "shutter_slide_sound")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.555, 0.91461325, 1.042)
 size = Vector3(1.386, 1.717, 0.051)
 script = ExtResource("1_pyp5x")
 side_y_offset = 1.2
 fall_time = 0.2
+shutter_thud_sound = NodePath("../front_shutter/shutter_thud_sound")
+shutter_slide_sound = NodePath("../front_shutter/shutter_slide_sound")
 
-[node name="front_shutter" type="CSGBox3D" parent="Structure/Front/Shutters"]
+[node name="front_shutter" type="CSGBox3D" parent="Structure/Shutters" node_paths=PackedStringArray("shutter_thud_sound", "shutter_slide_sound")]
 transform = Transform3D(-4.3684906e-08, 0.6157301, -0.78795695, -1.521693e-09, 0.78795695, 0.6157301, 1.0000002, 2.8097134e-08, -3.3484863e-08, -1.908, 3.819, 0)
 size = Vector3(2.0048313, 2.0315347, 0.05128479)
 script = ExtResource("1_pyp5x")
@@ -278,37 +218,101 @@ side_y_offset = -1.2
 fall_time = 0.2
 raise_time = 3.0
 is_front = true
+shutter_thud_sound = NodePath("shutter_thud_sound")
+shutter_slide_sound = NodePath("shutter_slide_sound")
 
-[node name="shutter_thud_sound" type="AudioStreamPlayer3D" parent="Structure/Front/Shutters/front_shutter"]
+[node name="shutter_thud_sound" type="AudioStreamPlayer3D" parent="Structure/Shutters/front_shutter"]
 transform = Transform3D(-4.368489e-08, -1.521695e-09, 0.9999998, 0.6157303, 0.78795725, 2.8097144e-08, -0.78795725, 0.6157303, -3.3484877e-08, 5.9473244e-08, -2.2780278, -0.13536835)
 stream = ExtResource("3_pbryw")
 
-[node name="shutter_slide_sound" type="AudioStreamPlayer3D" parent="Structure/Front/Shutters/front_shutter"]
+[node name="shutter_slide_sound" type="AudioStreamPlayer3D" parent="Structure/Shutters/front_shutter"]
 transform = Transform3D(-4.368489e-08, -1.521695e-09, 0.9999998, 0.6157303, 0.78795725, 2.8097144e-08, -0.78795725, 0.6157303, -3.3484877e-08, 5.9473244e-08, -2.2780278, -0.13536835)
 stream = ExtResource("4_f5sve")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Structure/Front"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7356176, 1.2602761, 0.0062984526)
-size = Vector3(0.5177002, 1, 1.8918457)
-
-[node name="Roof" type="CSGBox3D" parent="Structure/Front"]
-transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -0.2587157, 3.017301, -0.0021483898)
-size = Vector3(4.3174314, 7.1951904, 1.8572266)
-material = SubResource("StandardMaterial3D_w8mf0")
-
-[node name="Base" type="MeshInstance3D" parent="Structure/Front"]
+[node name="Base" type="MeshInstance3D" parent="Structure"]
 transform = Transform3D(1, 0, 0, 0, 0.099633574, 0, 0, 0, 1, -0.6656862, 0.8284671, -0.0010741949)
 mesh = SubResource("BoxMesh_pnw6c")
+skeleton = NodePath("")
 
-[node name="RightWall" type="CSGBox3D" parent="Structure/Front"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03300415, 1.9586799, -1)
-size = Vector3(3.8727417, 2.1679077, 0.15332031)
-material = ExtResource("5_53tnr")
+[node name="Terminal" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.92213887, -0.14081061, -0.36032245, 0.15095027, 0.98854136, 0, 0.35619363, -0.05439077, 0.93282783, -2.990843, 1.3827802, -0.44854596)
+mesh = SubResource("BoxMesh_n7vv1")
+skeleton = NodePath("")
 
-[node name="LeftWall" type="CSGBox3D" parent="Structure/Front"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.031051025, 1.9707954, 1)
-size = Vector3(3.8688354, 2.1688232, 0.15332031)
-material = ExtResource("5_53tnr")
+[node name="Roof" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.259, 3.017, 0)
+mesh = SubResource("BoxMesh_h8jyc")
+skeleton = NodePath("")
+
+[node name="RightWall" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.959, -1)
+mesh = SubResource("BoxMesh_p6ryh")
+skeleton = NodePath("")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.959, 1)
+mesh = SubResource("BoxMesh_ncwiu")
+skeleton = NodePath("")
+
+[node name="BonnetMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.93106854, 0.36484426, 0, -0.36484426, 0.93106854, 0, 0, 0, 1, -3.3205225, 1.5890373, 0.0004054606)
+mesh = SubResource("BoxMesh_f57vw")
+
+[node name="TopMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.6745987, 0.7381846, 0, -0.7381846, 0.6745987, 0, 0, 0, 1, -2.5019376, 2.9284244, 0)
+mesh = SubResource("BoxMesh_o3kli")
+
+[node name="RightBar" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.8438318, 0.5366075, 0, -0.5366075, 0.8438318, 0, 0, 0, 1, -2.8808217, 2.3993607, -0.94724226)
+mesh = SubResource("BoxMesh_0fkk3")
+
+[node name="LeftBar" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.8438318, 0.5366075, 0, -0.5366075, 0.8438318, 0, 0, 0, 1, -2.881, 2.399, 0.947)
+mesh = SubResource("BoxMesh_xj4sg")
+
+[node name="LowerBonnetMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4444165, 0.982522, 0.007616192)
+mesh = SubResource("BoxMesh_q0m7k")
+
+[node name="LeftDoor" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6457076, 1.3256642, 1.0032227)
+mesh = SubResource("BoxMesh_pp06v")
+
+[node name="RightDoor" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.646, 1.326, -1)
+mesh = SubResource("BoxMesh_oa1vu")
+
+[node name="Column" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.37539944, 0.92686313, 0, -0.92686313, 0.37539944, 0, 0, 0, 1, -2.8192248, 1.8726466, 0.40237743)
+mesh = SubResource("CylinderMesh_vhv61")
+skeleton = NodePath("")
+
+[node name="SteeringPivot" type="Node3D" parent="Structure"]
+transform = Transform3D(0.37460664, 0.92718387, 0, -0.92718387, 0.37460664, 0, 0, 0, 1, -2.6989207, 1.9461747, 0.40051278)
+
+[node name="Wheel" type="MeshInstance3D" parent="Structure/SteeringPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.023765326, 0.026355028, 0.0018646419)
+mesh = SubResource("TorusMesh_n7vv1")
+skeleton = NodePath("")
+
+[node name="SteerTargetL" type="Node3D" parent="Structure/SteeringPivot/Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012107134, 0.025709748, 0.22499996)
+
+[node name="SteerTargetR" type="Node3D" parent="Structure/SteeringPivot/Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011694908, 0.025905848, -0.225)
+
+[node name="Dashboard" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0230827, 1.8481972, 0)
+mesh = SubResource("BoxMesh_ibd8v")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structure/Dashboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09942031, -0.14726472, 0.85020465)
+mesh = SubResource("BoxMesh_vhv61")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1398628, 3.1191466, -0.5353155)
+mesh = SubResource("CylinderMesh_f57vw")
 
 [node name="Lighting" type="Node3D" parent="."]
 
@@ -318,225 +322,228 @@ light_color = Color(0.07463672, 0.3382492, 3.3691526e-07, 1)
 omni_range = 0.8
 
 [node name="LeftHeadlight" type="SpotLight3D" parent="Lighting"]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.100776, 1.3058314, 0.90518117)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4909627, 1.3058314, 0.80339396)
 light_color = Color(0.88286704, 0.73182803, 0.5145867, 1)
-light_energy = 10.0
+light_energy = 15.0
 light_indirect_energy = 0.2
-light_volumetric_fog_energy = 10.0
+light_volumetric_fog_energy = 15.0
 spot_range = 50.0
-spot_angle = 30.0
+spot_angle = 50.0
 
 [node name="RightHeadlight" type="SpotLight3D" parent="Lighting"]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.100776, 1.3058314, -0.9638577)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5258393, 1.3058314, -0.830048)
 light_color = Color(0.88286704, 0.73182803, 0.5145867, 1)
-light_energy = 10.0
+light_energy = 15.0
 light_indirect_energy = 0.2
-light_volumetric_fog_energy = 10.0
+light_volumetric_fog_energy = 15.0
 spot_range = 50.0
-spot_angle = 30.0
+spot_angle = 50.0
 
 [node name="DoorLight" type="OmniLight3D" parent="Lighting"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7838215, 2.9332461, 0)
 light_energy = 0.1
 
 [node name="FrontLight" type="OmniLight3D" parent="Lighting"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.44863456, 2.9332461, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5789962, 2.9332461, 0)
 light_energy = 0.08
 
-[node name="Gadgets" type="Node3D" parent="."]
+[node name="Interactables" type="Node3D" parent="."]
 
-[node name="Anemometer" type="CSGBox3D" parent="Gadgets" groups=["anemometer"]]
+[node name="Anemometer" parent="Interactables" instance=ExtResource("8_h8jyc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5327386, 2.2163036, -0.8765288)
-size = Vector3(0.33706665, 0.4654541, 0.091796875)
-script = ExtResource("2_5df7p")
-storm_radius = 1000.0
 
-[node name="Label3D" type="Label3D" parent="Gadgets/Anemometer"]
-transform = Transform3D(0.5339819, 0, 0, 0, 0.50645167, 0, 0, 0, 1, 0, 0.081516504, 0.049314857)
-text = "Empty"
+[node name="Anchor" parent="Interactables" node_paths=PackedStringArray("van") instance=ExtResource("10_f57vw")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.81890076, 2.2538834, 0.79660416)
+van = NodePath("../..")
 
-[node name="Button" type="CSGCylinder3D" parent="Gadgets/Anemometer"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.10003853, 0.05016297)
-radius = 0.10546875
-height = 0.11340332
-material = SubResource("StandardMaterial3D_t65kn")
+[node name="Radio" parent="Interactables" instance=ExtResource("9_t65kn")]
+transform = Transform3D(0.36032236, 0, 0.9328277, 0, 1, 0, -0.9328277, 0, 0.36032236, -2.9597614, 1.6354208, -0.44169405)
 
-[node name="ClickArea" type="Area3D" parent="Gadgets/Anemometer"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10003853, 0.05016297)
-collision_layer = 16
-script = ExtResource("13_t65kn")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Gadgets/Anemometer/ClickArea"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.00025463104, 0.004284084)
-shape = SubResource("CylinderShape3D_dhv2i")
-
-[node name="Anchor" type="Node3D" parent="Gadgets"]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.7754798, 1.9582804, 0.79660416)
-
-[node name="Pivot" type="Node3D" parent="Gadgets/Anchor" node_paths=PackedStringArray("van")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.100526094)
-script = ExtResource("4_73gqn")
-van = NodePath("../../..")
-min_angle_deg = 20.0
-max_angle_deg = 100.0
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Gadgets/Anchor/Pivot"]
-transform = Transform3D(1, 0, 0, 0, 0.9096643, -0.41534427, 0, 0.41534427, 0.9096643, 0.03377831, 0.18602633, 0.07542062)
-mesh = SubResource("BoxMesh_41kux")
-skeleton = NodePath("../../../..")
-
-[node name="ClickArea" type="Area3D" parent="Gadgets/Anchor/Pivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.100526094)
-collision_layer = 16
-script = ExtResource("5_ewbuq")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Gadgets/Anchor/Pivot/ClickArea"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, 0.19007206, -0.03871149)
-shape = SubResource("BoxShape3D_04dlc")
-
-[node name="Pipe" type="CSGCylinder3D" parent="Gadgets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6139338, 2.6904192, -0.8818178)
-radius = 0.03125
-height = 0.6124878
-
-[node name="Pipe2" type="CSGCylinder3D" parent="Gadgets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4458009, 2.6904192, -0.8818178)
-radius = 0.03125
-height = 0.6124878
-
-[node name="Pipe3" type="CSGCylinder3D" parent="Gadgets"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5314574, 2.6904192, -0.8818178)
-radius = 0.03125
-height = 0.6124878
-
-[node name="Radio" parent="Gadgets" instance=ExtResource("9_t65kn")]
-transform = Transform3D(0.469564, 0, 0.88289845, 0, 1, 0, -0.88289845, 0, 0.469564, -2.684278, 1.9602367, -0.35161805)
-
-[node name="Radar" type="Node3D" parent="Gadgets"]
+[node name="Radar" type="Node3D" parent="Interactables"]
 transform = Transform3D(0.7660443, 0.17717622, 0.617887, 0, 0.96126145, -0.27563733, -0.6427875, 0.21115042, 0.73636913, -2.2368433, 2.5015762, -0.63212603)
 
-[node name="Radar" type="MeshInstance3D" parent="Gadgets/Radar" node_paths=PackedStringArray("radar_viewport")]
+[node name="Radar" type="MeshInstance3D" parent="Interactables/Radar" node_paths=PackedStringArray("radar_viewport")]
+transform = Transform3D(0.8736193, -0.13412786, -0.46775925, 0.1341279, 0.99039817, -0.03348568, 0.46775943, -0.033485726, 0.8832212, -0.03816712, -0.0069260597, -0.024156094)
 mesh = SubResource("QuadMesh_13hv0")
 skeleton = NodePath("../..")
 script = ExtResource("12_lmbcp")
 radar_viewport = NodePath("SubViewport")
 
-[node name="SubViewport" type="SubViewport" parent="Gadgets/Radar/Radar"]
+[node name="SubViewport" type="SubViewport" parent="Interactables/Radar/Radar"]
 
-[node name="RadarScreen" parent="Gadgets/Radar/Radar/SubViewport" instance=ExtResource("12_mqskd")]
+[node name="RadarScreen" parent="Interactables/Radar/Radar/SubViewport" instance=ExtResource("12_mqskd")]
 
-[node name="Monitor" type="MeshInstance3D" parent="Gadgets/Radar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.05088997)
+[node name="BlackScreen" type="MeshInstance3D" parent="Interactables/Radar"]
+transform = Transform3D(0.87361914, -0.13412783, -0.46775913, 0.13412791, 0.99039817, -0.03348568, 0.4677593, -0.03348568, 0.88322127, -0.037953258, -0.0059183836, -0.024709463)
+mesh = SubResource("QuadMesh_p6ryh")
+skeleton = NodePath("../..")
+
+[node name="Monitor" type="MeshInstance3D" parent="Interactables/Radar"]
+transform = Transform3D(0.8736193, -0.13412786, -0.46775925, 0.1341279, 0.99039817, -0.03348568, 0.46775943, -0.033485726, 0.8832212, -0.014362693, -0.005222082, -0.069103)
 mesh = SubResource("BoxMesh_lmbcp")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Gadgets/Radar/Monitor"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactables/Radar/Monitor"]
 transform = Transform3D(1, 0, 0, 0, 0.9486499, 0.31632796, 0, -0.31632796, 0.9486499, 0, 0.15072125, -0.107647896)
 mesh = SubResource("BoxMesh_ll6o0")
 
-[node name="FLWheel" type="VehicleWheel3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.424384, 1.0260843)
-use_as_steering = true
-wheel_rest_length = 0.2
-wheel_friction_slip = 1.5
-suspension_stiffness = 40.0
-suspension_max_force = 3000.0
-damping_compression = 1.5
-damping_relaxation = 2.5
+[node name="IgnitionButton" type="MeshInstance3D" parent="Interactables" node_paths=PackedStringArray("button_mesh", "audio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8428319, 1.8295947, 0.82795197)
+mesh = SubResource("BoxMesh_ylapi")
+script = ExtResource("15_h8jyc")
+button_mesh = NodePath("Button")
+audio = NodePath("../../Audio/successful_ignition")
 
-[node name="FRWheel" type="VehicleWheel3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.424, -1.026)
-use_as_steering = true
-wheel_rest_length = 0.2
-wheel_friction_slip = 1.5
-suspension_stiffness = 40.0
-suspension_max_force = 3000.0
-damping_compression = 1.5
-damping_relaxation = 2.5
+[node name="ClickArea" type="Area3D" parent="Interactables/IgnitionButton"]
+collision_layer = 16
+script = ExtResource("13_t65kn")
 
-[node name="BRWheel" type="VehicleWheel3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.424, -1.026)
-use_as_traction = true
-wheel_rest_length = 0.2
-wheel_friction_slip = 1.5
-suspension_stiffness = 40.0
-suspension_max_force = 3000.0
-damping_compression = 1.5
-damping_relaxation = 2.5
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/IgnitionButton/ClickArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03253174, -0.00015258789, 0.00046151876)
+shape = SubResource("BoxShape3D_pw6em")
 
-[node name="BLWheel" type="VehicleWheel3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.424384, 1.0260843)
-use_as_traction = true
-wheel_rest_length = 0.2
-wheel_friction_slip = 1.5
-suspension_stiffness = 40.0
-suspension_max_force = 3000.0
-damping_compression = 1.5
-damping_relaxation = 2.5
+[node name="Button" type="MeshInstance3D" parent="Interactables/IgnitionButton"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.031341314, 0, 0.000333786)
+mesh = SubResource("CylinderMesh_3fm63")
 
-[node name="driver_camera" type="Camera3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.7144356, 2.2091367, 0.33949423)
-script = ExtResource("4_41kux")
-is_driver_camera = true
+[node name="Shifter" parent="Interactables" node_paths=PackedStringArray("van") instance=ExtResource("16_p6ryh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.552905, 0.98689425, -0.17902327)
+van = NodePath("../..")
 
-[node name="AudioListener3D" type="AudioListener3D" parent="driver_camera"]
-
-[node name="Seat" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8319781, 0, 0)
-
-[node name="LowerBack" type="CSGBox3D" parent="Seat"]
-transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -1.9467351, 1.5447831, 0.51311934)
-size = Vector3(0.23977041, 127.477005, 0.6645996)
-
-[node name="HeadRest" type="CSGBox3D" parent="Seat"]
-transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -1.9467351, 2.3613796, 0.53477603)
-size = Vector3(0.23977041, 29.449783, 0.35218507)
-
-[node name="Bottom" type="CSGBox3D" parent="Seat"]
-transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -2.2298102, 1.135432, 0.51311934)
-size = Vector3(0.80592036, 45.003494, 0.6645996)
-
-[node name="exit_seat_point" type="Node3D" parent="Seat"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8981159, 1.9746696, -0.13003965)
-
-[node name="Terminal" type="Node3D" parent="."]
+[node name="Terminal" type="Node3D" parent="Interactables"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40523237, 0, 0)
 script = ExtResource("9_etc3w")
 
-[node name="Monitor" type="CSGBox3D" parent="Terminal"]
+[node name="Monitor" type="CSGBox3D" parent="Interactables/Terminal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15625, 2.1512833, 0.81468385)
 size = Vector3(1.3125, 1, 0.030761719)
 
-[node name="ScreenFace" type="MeshInstance3D" parent="Terminal" node_paths=PackedStringArray("screen_viewport")]
+[node name="ScreenFace" type="MeshInstance3D" parent="Interactables/Terminal" node_paths=PackedStringArray("screen_viewport")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.1550042, 2.1533303, 0.7987826)
 mesh = SubResource("QuadMesh_6shvx")
 script = ExtResource("9_fpyd8")
 screen_viewport = NodePath("SubViewport")
 
-[node name="SubViewport" type="SubViewport" parent="Terminal/ScreenFace"]
+[node name="SubViewport" type="SubViewport" parent="Interactables/Terminal/ScreenFace"]
 size = Vector2i(1024, 768)
 
-[node name="van_screen" parent="Terminal/ScreenFace/SubViewport" instance=ExtResource("9_04dlc")]
+[node name="van_screen" parent="Interactables/Terminal/ScreenFace/SubViewport" instance=ExtResource("9_04dlc")]
 offset_left = -1.0
 offset_top = 1.0
 offset_right = -1.0
 offset_bottom = 1.0
 
-[node name="Back_Monitor" type="CSGBox3D" parent="Terminal"]
+[node name="Back_Monitor" type="CSGBox3D" parent="Interactables/Terminal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15637207, 2.1494431, 0.87984776)
 size = Vector3(1.4089355, 1.0935059, 0.15771484)
 
-[node name="Keyboard" type="CSGBox3D" parent="Terminal"]
+[node name="Keyboard" type="CSGBox3D" parent="Interactables/Terminal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07407427, 1.6161776, 0.6785565)
 size = Vector3(0.65319824, 0.052734375, 0.2828064)
 
-[node name="ClickArea" type="Area3D" parent="Terminal"]
+[node name="ClickArea" type="Area3D" parent="Interactables/Terminal"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07407427, 1.6161776, 0.6785565)
 collision_layer = 16
 script = ExtResource("13_t65kn")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Terminal/ClickArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Terminal/ClickArea"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0022888184, 0.0002861023, 0.0121154785)
 shape = SubResource("BoxShape3D_6shvx")
+
+[node name="BackSlidingDoor" parent="Interactables" instance=ExtResource("19_h8jyc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9210978, 2.0916715, 0)
+
+[node name="FLWheel" type="VehicleWheel3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.424384, 1.0260843)
+use_as_traction = true
+use_as_steering = true
+wheel_rest_length = 0.4
+wheel_friction_slip = 10.0
+suspension_travel = 0.4
+suspension_stiffness = 40.0
+suspension_max_force = 15000.0
+damping_compression = 2.5
+damping_relaxation = 3.0
+
+[node name="FRWheel" type="VehicleWheel3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.424, -1.026)
+use_as_traction = true
+use_as_steering = true
+wheel_rest_length = 0.4
+wheel_friction_slip = 10.0
+suspension_travel = 0.4
+suspension_stiffness = 40.0
+suspension_max_force = 15000.0
+damping_compression = 2.5
+damping_relaxation = 3.0
+
+[node name="BRWheel" type="VehicleWheel3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.424, -1.026)
+use_as_traction = true
+wheel_rest_length = 0.4
+wheel_friction_slip = 10.0
+suspension_travel = 0.4
+suspension_stiffness = 40.0
+suspension_max_force = 15000.0
+damping_compression = 2.5
+damping_relaxation = 3.0
+
+[node name="BLWheel" type="VehicleWheel3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.424384, 1.0260843)
+use_as_traction = true
+wheel_rest_length = 0.4
+wheel_friction_slip = 10.0
+suspension_travel = 0.4
+suspension_stiffness = 40.0
+suspension_max_force = 15000.0
+damping_compression = 2.5
+damping_relaxation = 3.0
+
+[node name="driver_camera" type="Camera3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2865431, 2.3048959, 0.33949423)
+script = ExtResource("4_41kux")
+is_driver_camera = true
+
+[node name="AudioListener3D" type="AudioListener3D" parent="driver_camera"]
+
+[node name="RayCast3D" type="RayCast3D" parent="driver_camera"]
+transform = Transform3D(1, 0, 3.821371e-15, 3.821371e-15, 4.371139e-08, -1, 0, 1, 4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -2, 0)
+collision_mask = 16
+hit_from_inside = true
+collide_with_areas = true
+
+[node name="HandManager" type="Node3D" parent="driver_camera" node_paths=PackedStringArray("right_hand", "left_hand")]
+script = ExtResource("16_n7vv1")
+right_hand = NodePath("right_hand")
+left_hand = NodePath("left_hand")
+
+[node name="left_hand" type="MeshInstance3D" parent="driver_camera/HandManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, -0.5, -0.39999986)
+mesh = SubResource("SphereMesh_h8jyc")
+skeleton = NodePath("../..")
+
+[node name="right_hand" type="MeshInstance3D" parent="driver_camera/HandManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.5, -0.4000001)
+mesh = SubResource("SphereMesh_h8jyc")
+skeleton = NodePath("../..")
+
+[node name="Seat" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8319781, 0, 0)
+
+[node name="LowerBack" type="CSGBox3D" parent="Seat"]
+transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -2.8805428, 1.6248243, 0.40500563)
+size = Vector3(0.23977041, 111.35081, 0.5915772)
+
+[node name="HeadRest" type="CSGBox3D" parent="Seat"]
+transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -2.8805428, 2.3613796, 0.3995841)
+size = Vector3(0.23977041, 29.449783, 0.3333191)
+
+[node name="Bottom" type="CSGBox3D" parent="Seat"]
+transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -3.1636183, 1.2274368, 0.40256423)
+size = Vector3(0.80592036, 26.466938, 0.59646)
+
+[node name="exit_seat_point" type="Node3D" parent="Seat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8981159, 1.9746696, -0.13003965)
 
 [node name="Particles" type="Node3D" parent="."]
 
@@ -547,49 +554,6 @@ size = Vector3(2, 0.9081421, 2)
 [node name="ParticleBarrier2" type="GPUParticlesCollisionBox3D" parent="Particles"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52576923, 3.3488991, 0.011280417)
 size = Vector3(5.4823017, 5.050976, 2.269165)
-
-[node name="BackSlidingDoor" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9210978, 2.0916715, 0)
-script = ExtResource("14_dhv2i")
-
-[node name="DoorBody" type="MeshInstance3D" parent="BackSlidingDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13723087, 0)
-mesh = SubResource("BoxMesh_t65kn")
-
-[node name="InsideFace" type="MeshInstance3D" parent="BackSlidingDoor/DoorBody"]
-transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -0.059722424, 0, 0)
-mesh = SubResource("PlaneMesh_pgl5x")
-
-[node name="OutsideFace" type="MeshInstance3D" parent="BackSlidingDoor/DoorBody"]
-transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 3.821371e-15, 4.371139e-08, -1, -1, 1.3113416e-07, 1.9106855e-15, 0.061086297, 0, 0)
-mesh = SubResource("PlaneMesh_w8mf0")
-
-[node name="ClickArea" type="Area3D" parent="BackSlidingDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.253971, 0)
-collision_layer = 16
-script = ExtResource("5_ewbuq")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BackSlidingDoor/ClickArea"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08578253, 0.14471436, 0.002029419)
-shape = SubResource("BoxShape3D_spy6p")
-
-[node name="Handle" type="MeshInstance3D" parent="BackSlidingDoor"]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0905714, -1.115, 0)
-visible = false
-mesh = SubResource("CylinderMesh_dtj2d")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="BackSlidingDoor"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BackSlidingDoor/StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005898237, 0, 0)
-shape = SubResource("BoxShape3D_dtj2d")
-
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="BackSlidingDoor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80458665, 0)
-
-[node name="Floor" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6754761, 0.8320799, -0.0029907227)
-shape = SubResource("BoxShape3D_pyp5x")
 
 [node name="Right Wall" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7635416, 1.9745605, -1.0015229)
@@ -608,17 +572,25 @@ transform = Transform3D(0.7923429, 0.610076, 0, -0.610076, 0.7923429, 0, 0, 0, 1
 shape = SubResource("BoxShape3D_f5sve")
 
 [node name="Audio" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9173553, 1.6711628, 0)
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Audio"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1973307, 3.1790402, 0)
+[node name="successful_ignition" type="AudioStreamPlayer3D" parent="Audio"]
+stream = ExtResource("25_ncwiu")
 pitch_scale = 0.9
-autoplay = true
+
+[node name="engine_hum" type="AudioStreamPlayer3D" parent="Audio"]
+stream = ExtResource("26_f57vw")
+volume_db = -30.0
 
 [node name="Interior" type="Area3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interior"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6953888, 1.9135742, -0.017730713)
 shape = SubResource("BoxShape3D_mqskd")
+
+[node name="Floor" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6754761, 0.8320798, -0.0029907227)
+shape = SubResource("BoxShape3D_pyp5x")
 
 [connection signal="body_entered" from="Interior" to="." method="_on_interior_body_entered"]
 [connection signal="body_exited" from="Interior" to="." method="_on_interior_body_exited"]

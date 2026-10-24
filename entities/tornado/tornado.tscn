@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://ydc5xlsxifba"]
+[gd_scene load_steps=20 format=3 uid="uid://ydc5xlsxifba"]
 
 [ext_resource type="Script" uid="uid://b7rnaf3j1f6ai" path="res://entities/tornado/tornado_manager.gd" id="1_7jxaq"]
 [ext_resource type="PackedScene" uid="uid://yxjjftmr23my" path="res://environment/terrain/props/rural/cornstalk/cornstalk_rigidbody.tscn" id="2_mdjqp"]
@@ -11,6 +11,16 @@
 [ext_resource type="Script" uid="uid://slc4hll4346n" path="res://environment/sky/rotating_sky.gd" id="9_g5iue"]
 [ext_resource type="AudioStream" uid="uid://dlek6ydwy4sjl" path="res://entities/tornado/audio/waterfall.mp3" id="10_dchbo"]
 [ext_resource type="AudioStream" uid="uid://yuxt0hqunauw" path="res://entities/tornado/audio/jet_engine.mp3" id="11_cowwa"]
+
+[sub_resource type="Environment" id="Environment_rub1b"]
+background_mode = 1
+background_energy_multiplier = 0.0
+ambient_light_energy = 0.0
+tonemap_mode = 3
+tonemap_exposure = 0.8
+fog_enabled = true
+fog_light_color = Color(0.14464283, 0.03259899, 0.008472348, 1)
+fog_light_energy = 0.1
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_shahy"]
 height = 1000.0
@@ -31,8 +41,25 @@ top_radius = 100.0
 bottom_radius = 25.0
 height = 300.0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rub1b"]
+cull_mode = 1
+albedo_color = Color(0.099985994, 0.099985994, 0.099985994, 1)
+albedo_texture = ExtResource("8_2nqqh")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k2whf"]
+material = SubResource("StandardMaterial3D_rub1b")
+top_radius = 40.0
+bottom_radius = 40.0
+height = 150.0
+cap_bottom = false
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rub1b"]
+height = 150.0
+radius = 50.0
+
 [node name="Tornado" type="Node3D"]
 script = ExtResource("1_7jxaq")
+tornado_environment = SubResource("Environment_rub1b")
 rigidbody_corn_scene = ExtResource("2_mdjqp")
 pickup_radius = 25.0
 
@@ -94,5 +121,20 @@ autoplay = true
 max_distance = 1500.0
 bus = &"Tornado"
 
+[node name="DarknessWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
+mesh = SubResource("CylinderMesh_k2whf")
+script = ExtResource("9_g5iue")
+
+[node name="InnerWindWall" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 75, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InnerWindWall"]
+shape = SubResource("CylinderShape3D_rub1b")
+
+[connection signal="area_entered" from="Updraft" to="Updraft" method="_on_area_entered"]
+[connection signal="area_exited" from="Updraft" to="Updraft" method="_on_area_exited"]
 [connection signal="body_entered" from="Updraft" to="Updraft" method="_on_body_entered"]
 [connection signal="body_exited" from="Updraft" to="Updraft" method="_on_body_exited"]
+[connection signal="body_entered" from="InnerWindWall" to="." method="_on_inner_wind_wall_body_entered"]
+[connection signal="body_exited" from="InnerWindWall" to="." method="_on_inner_wind_wall_body_exited"]
