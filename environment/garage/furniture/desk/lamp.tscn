@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://tm4cu1ynssih"]
+
+[ext_resource type="PackedScene" uid="uid://baixcxkb4qsk8" path="res://environment/garage/furniture/desk/lamp.glb" id="1_bxa8t"]
+
+[node name="lamp" instance=ExtResource("1_bxa8t")]
+
+[node name="Support" parent="." index="1"]
+cast_shadow = 0
+
+[node name="Shade" parent="." index="2"]
+cast_shadow = 0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.119746014, 0)
+light_color = Color(0.9999986, 0.9945918, 0.70274633, 1)
+light_energy = 0.3
+shadow_enabled = true
+omni_range = 3.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2431823, 0)
+light_color = Color(0.9999986, 0.9945918, 0.70274633, 1)
+light_energy = 0.5
+shadow_enabled = true
+omni_range = 3.0

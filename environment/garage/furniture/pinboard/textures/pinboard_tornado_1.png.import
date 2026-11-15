@@ -2,20 +2,24 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://46klh37fq2dv"
-path="res://.godot/imported/shit_flashlight.png-7dffc848a5f779aacd5e99bb78708cb0.ctex"
+uid="uid://cjpawws5d737s"
+path.s3tc="res://.godot/imported/pinboard_tornado_1.png-6abe3b59a23f130264656b93b9ccc8a2.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "5020fcb09d8c30e6c6200532399cf40b"
 }
 
 [deps]
 
-source_file="res://entities/handhelds/flashlight/shit_flashlight.png"
-dest_files=["res://.godot/imported/shit_flashlight.png-7dffc848a5f779aacd5e99bb78708cb0.ctex"]
+source_file="res://environment/garage/furniture/pinboard/textures/pinboard_tornado_1.png"
+dest_files=["res://.godot/imported/pinboard_tornado_1.png-6abe3b59a23f130264656b93b9ccc8a2.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -23,7 +27,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
@@ -37,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

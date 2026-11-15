@@ -4,7 +4,8 @@ extends MeshInstance3D
 @export var audio: AudioStreamPlayer3D
 
 func _ready() -> void:
-	set_meta("left_hand", true)
+	#set_meta("left_hand", true)
+	set_meta("right_hand", true)
 
 func on_interact():
 	print("Ignition: Interact")

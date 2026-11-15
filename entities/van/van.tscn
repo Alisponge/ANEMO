@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://c3sweeeul38t5" path="res://entities/van/interactables/anemometer/anemometer.tscn" id="8_h8jyc"]
 [ext_resource type="PackedScene" uid="uid://chwaxnx0dy2gt" path="res://entities/van/screens/van_screen.tscn" id="9_04dlc"]
 [ext_resource type="Script" uid="uid://bryqqfp8j78wt" path="res://entities/van/screens/van_terminal.gd" id="9_etc3w"]
-[ext_resource type="Script" uid="uid://b4u0vh4molkic" path="res://environment/garage/monitor/monitor_screen_texture.gd" id="9_fpyd8"]
 [ext_resource type="PackedScene" uid="uid://cc1axqxd2pfrc" path="res://entities/van/interactables/radio/radio.tscn" id="9_t65kn"]
 [ext_resource type="PackedScene" uid="uid://c6bcswe15oq2y" path="res://entities/van/interactables/anchor/anchor.tscn" id="10_f57vw"]
 [ext_resource type="Script" uid="uid://c0nr4rq7y1oq1" path="res://entities/van/interactables/radar/radar_screen_mesh.gd" id="12_lmbcp"]
@@ -20,6 +19,7 @@
 [ext_resource type="Script" uid="uid://bmju88qef1tug" path="res://entities/van/interactables/ignition/ignition.gd" id="15_h8jyc"]
 [ext_resource type="Script" uid="uid://dgnncjfljte4i" path="res://entities/player/hand_manager.gd" id="16_n7vv1"]
 [ext_resource type="PackedScene" uid="uid://dnu7xreaknkeg" path="res://entities/van/interactables/shifter/shifter.tscn" id="16_p6ryh"]
+[ext_resource type="Script" uid="uid://5hip1j6dml31" path="res://entities/van/screen_face.gd" id="17_h8jyc"]
 [ext_resource type="PackedScene" uid="uid://t4a7xp15s0ba" path="res://entities/van/interactables/backdoor/back_sliding_door.tscn" id="19_h8jyc"]
 [ext_resource type="AudioStream" uid="uid://b78wfrrnn32qf" path="res://entities/van/audio/successful_ignition.mp3" id="25_ncwiu"]
 [ext_resource type="AudioStream" uid="uid://d0wks06xuen48" path="res://entities/van/audio/engine_hum_looped.mp3" id="26_f57vw"]
@@ -170,22 +170,24 @@ size = Vector3(5.4, 2, 2)
 [sub_resource type="BoxShape3D" id="BoxShape3D_pyp5x"]
 size = Vector3(5.3511963, 0.10107422, 2.1102295)
 
-[node name="Van" type="VehicleBody3D" node_paths=PackedStringArray("interior_exit_point", "electronics", "steering_wheel_mesh", "engine_hum_audio", "hand_manager", "steer_target_l", "steer_target_r") groups=["van"]]
+[node name="Van" type="VehicleBody3D" node_paths=PackedStringArray("interior_exit_point", "steer_target_l", "steer_target_r", "electronics", "steering_wheel_mesh", "engine_hum_audio", "hand_manager") groups=["van"]]
 mass = 3000.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(-0.5, -1, 0)
+can_sleep = false
+freeze_mode = 1
 continuous_cd = true
 angular_damp = 3.0
 script = ExtResource("1_5df7p")
 max_engine_force = 3000.0
 interior_exit_point = NodePath("Seat/exit_seat_point")
 steering_speed = 0.5
+steer_target_l = NodePath("Structure/SteeringPivot/Wheel/SteerTargetL")
+steer_target_r = NodePath("Structure/SteeringPivot/Wheel/SteerTargetR")
 electronics = [NodePath("Lighting/GreenLight"), NodePath("Lighting/LeftHeadlight"), NodePath("Lighting/DoorLight"), NodePath("Lighting/FrontLight"), NodePath("Lighting/RightHeadlight"), NodePath("Interactables/Radar/Radar")]
 steering_wheel_mesh = NodePath("Structure/SteeringPivot/Wheel")
 engine_hum_audio = NodePath("Audio/engine_hum")
 hand_manager = NodePath("driver_camera/HandManager")
-steer_target_l = NodePath("Structure/SteeringPivot/Wheel/SteerTargetL")
-steer_target_r = NodePath("Structure/SteeringPivot/Wheel/SteerTargetR")
 
 [node name="Structure" type="Node3D" parent="."]
 
@@ -387,7 +389,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9486499, 0.31632796, 0, -0.31632796, 0.948
 mesh = SubResource("BoxMesh_ll6o0")
 
 [node name="IgnitionButton" type="MeshInstance3D" parent="Interactables" node_paths=PackedStringArray("button_mesh", "audio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8428319, 1.8295947, 0.82795197)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8428319, 1.848839, -0.09377943)
 mesh = SubResource("BoxMesh_ylapi")
 script = ExtResource("15_h8jyc")
 button_mesh = NodePath("Button")
@@ -405,6 +407,11 @@ shape = SubResource("BoxShape3D_pw6em")
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.031341314, 0, 0.000333786)
 mesh = SubResource("CylinderMesh_3fm63")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="Interactables/IgnitionButton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026166439, -0.026705384, 0)
+light_color = Color(0.019758865, 0.4126242, 1.2513996e-06, 1)
+light_energy = 0.08
+
 [node name="Shifter" parent="Interactables" node_paths=PackedStringArray("van") instance=ExtResource("16_p6ryh")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.552905, 0.98689425, -0.17902327)
 van = NodePath("../..")
@@ -420,7 +427,7 @@ size = Vector3(1.3125, 1, 0.030761719)
 [node name="ScreenFace" type="MeshInstance3D" parent="Interactables/Terminal" node_paths=PackedStringArray("screen_viewport")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.1550042, 2.1533303, 0.7987826)
 mesh = SubResource("QuadMesh_6shvx")
-script = ExtResource("9_fpyd8")
+script = ExtResource("17_h8jyc")
 screen_viewport = NodePath("SubViewport")
 
 [node name="SubViewport" type="SubViewport" parent="Interactables/Terminal/ScreenFace"]
@@ -453,47 +460,51 @@ shape = SubResource("BoxShape3D_6shvx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9210978, 2.0916715, 0)
 
 [node name="FLWheel" type="VehicleWheel3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.424384, 1.0260843)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.64193463, 1.0260843)
 use_as_traction = true
 use_as_steering = true
+wheel_roll_influence = 1.0
 wheel_rest_length = 0.4
-wheel_friction_slip = 10.0
+wheel_friction_slip = 3.5
 suspension_travel = 0.4
-suspension_stiffness = 40.0
+suspension_stiffness = 50.0
 suspension_max_force = 15000.0
 damping_compression = 2.5
 damping_relaxation = 3.0
 
 [node name="FRWheel" type="VehicleWheel3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.424, -1.026)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.64155066, -1.026)
 use_as_traction = true
 use_as_steering = true
+wheel_roll_influence = 1.0
 wheel_rest_length = 0.4
-wheel_friction_slip = 10.0
+wheel_friction_slip = 3.5
 suspension_travel = 0.4
-suspension_stiffness = 40.0
+suspension_stiffness = 50.0
 suspension_max_force = 15000.0
 damping_compression = 2.5
 damping_relaxation = 3.0
 
 [node name="BRWheel" type="VehicleWheel3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.424, -1.026)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.64155066, -1.026)
 use_as_traction = true
+wheel_roll_influence = 1.0
 wheel_rest_length = 0.4
-wheel_friction_slip = 10.0
+wheel_friction_slip = 3.5
 suspension_travel = 0.4
-suspension_stiffness = 40.0
+suspension_stiffness = 50.0
 suspension_max_force = 15000.0
 damping_compression = 2.5
 damping_relaxation = 3.0
 
 [node name="BLWheel" type="VehicleWheel3D" parent="."]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.424384, 1.0260843)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.64193463, 1.0260843)
 use_as_traction = true
+wheel_roll_influence = 1.0
 wheel_rest_length = 0.4
-wheel_friction_slip = 10.0
+wheel_friction_slip = 3.5
 suspension_travel = 0.4
-suspension_stiffness = 40.0
+suspension_stiffness = 50.0
 suspension_max_force = 15000.0
 damping_compression = 2.5
 damping_relaxation = 3.0
@@ -502,8 +513,6 @@ damping_relaxation = 3.0
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2865431, 2.3048959, 0.33949423)
 script = ExtResource("4_41kux")
 is_driver_camera = true
-
-[node name="AudioListener3D" type="AudioListener3D" parent="driver_camera"]
 
 [node name="RayCast3D" type="RayCast3D" parent="driver_camera"]
 transform = Transform3D(1, 0, 3.821371e-15, 3.821371e-15, 4.371139e-08, -1, 0, 1, 4.371139e-08, 0, 0, 0)

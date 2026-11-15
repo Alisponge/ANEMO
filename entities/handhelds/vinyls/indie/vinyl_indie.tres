@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=5 format=3 uid="uid://djerchuxjrl3v"]
+
+[ext_resource type="Script" uid="uid://ck6u4pl08goum" path="res://entities/handhelds/item_data.gd" id="1_4khmj"]
+[ext_resource type="PackedScene" uid="uid://drpym3htcqhk7" path="res://entities/handhelds/vinyls/indie/physical_vinyl_indie.tscn" id="1_a2naa"]
+[ext_resource type="Texture2D" uid="uid://dxtjno5ir6nxr" path="res://entities/handhelds/placeholder.png" id="1_gmyuo"]
+[ext_resource type="PackedScene" uid="uid://c5dnguvvr6fwj" path="res://entities/handhelds/vinyls/indie/vinyl_indie.tscn" id="2_ly0iy"]
+
+[resource]
+script = ExtResource("1_4khmj")
+id = "vinyl_indie"
+display_name = "Vinyl (Indie)"
+description = "An indie rock vinyl which can be played on a vinyl player"
+icon = ExtResource("1_gmyuo")
+equip_scene = ExtResource("2_ly0iy")
+drop_scene = ExtResource("1_a2naa")
+metadata/_custom_type_script = "uid://ck6u4pl08goum"

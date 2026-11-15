@@ -1,21 +1,15 @@
-[gd_scene load_steps=8 format=3 uid="uid://bdywhgpl6inng"]
+[gd_scene load_steps=7 format=3 uid="uid://bdywhgpl6inng"]
 
 [ext_resource type="Script" uid="uid://l5nlwvcutc8u" path="res://environment/garage/monitor/monitor_button_interaction.gd" id="1_qb77y"]
 [ext_resource type="Texture2D" uid="uid://hj86b76kd3xx" path="res://environment/garage/terminal/map.png" id="2_2ir0e"]
 [ext_resource type="Script" uid="uid://bs3kgvjov1nx4" path="res://systems/managers/mission_manager.gd" id="2_njfae"]
 [ext_resource type="Shader" uid="uid://170an3sq8x0d" path="res://environment/garage/monitor/radar_map.gdshader" id="3_eu0jv"]
+[ext_resource type="Texture2D" uid="uid://dqayv2mi8l6a6" path="res://environment/garage/monitor/monitor_screen.tres" id="4_cbhsb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cbhsb"]
 shader = ExtResource("3_eu0jv")
 shader_parameter/pixel_grid = Vector2(192, 128)
 shader_parameter/wind_velocity = Vector2(0.001, 0.001)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_qsd7t"]
-frequency = 0.003
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_t2vwe"]
-noise = SubResource("FastNoiseLite_qsd7t")
-seamless = true
 
 [node name="MonitorScreen" type="Control"]
 layout_mode = 3
@@ -38,24 +32,34 @@ color = Color(0, 0, 0, 1)
 [node name="Map" type="TextureRect" parent="."]
 texture_filter = 1
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1096.0
+offset_top = -698.0
+offset_right = 1144.0
+offset_bottom = 676.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_2ir0e")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="Map"]
 texture_repeat = 2
 material = SubResource("ShaderMaterial_cbhsb")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 1.0
+offset_right = 5.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = SubResource("NoiseTexture2D_t2vwe")
+texture = ExtResource("4_cbhsb")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -94,7 +98,7 @@ map_texture = ExtResource("2_2ir0e")
 map_display = NodePath("../Map")
 h_container = NodePath("../MarginContainer/VBoxContainer/HBoxContainer")
 info_panel = NodePath("../InfoBox")
-time_label = NodePath("../PanelContainer/MarginContainer/TimeLabel")
+time_label = NodePath("../PanelContainers/BottomPanel/MarginContainer/TimeLabel")
 
 [node name="InfoBox" type="PanelContainer" parent="."]
 visible = false
@@ -108,21 +112,50 @@ offset_bottom = 213.0
 layout_mode = 2
 text = "NADOOOOOOO"
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainers" type="VBoxContainer" parent="."]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -51.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+[node name="LeftPanelContainer" type="HBoxContainer" parent="PanelContainers"]
 layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="LeftPanel" type="PanelContainer" parent="PanelContainers/LeftPanelContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainers/LeftPanelContainer/LeftPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="MapInfoLabel" type="Label" parent="PanelContainers/LeftPanelContainer/LeftPanel/MarginContainer"]
+layout_mode = 2
+text = "ACTIVE TORNADOS: 2"
+horizontal_alignment = 1
+
+[node name="BottomPanel" type="PanelContainer" parent="PanelContainers"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainers/BottomPanel"]
+layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 20
 
-[node name="TimeLabel" type="Label" parent="PanelContainer/MarginContainer"]
+[node name="TimeLabel" type="Label" parent="PanelContainers/BottomPanel/MarginContainer"]
 layout_mode = 2
 text = "11-JAN-64 01:05:14"
 

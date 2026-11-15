@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://bms6qnche1rvh"]
+
+[ext_resource type="PackedScene" uid="uid://c8im2o04u00o1" path="res://environment/garage/furniture/desk/crt/crt.glb" id="1_e5d1g"]
+[ext_resource type="Script" uid="uid://djrt2q4qxp8tc" path="res://environment/garage/furniture/desk/crt/crt.gd" id="1_vh07g"]
+
+[node name="Crt" type="Node3D" node_paths=PackedStringArray("mesh", "light")]
+script = ExtResource("1_vh07g")
+mesh = NodePath("crt/Monitor")
+light = NodePath("ScreenLight")
+
+[node name="crt" parent="." instance=ExtResource("1_e5d1g")]
+
+[node name="ScreenLight" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.99999994, 8.742277e-08, 0, -8.742277e-08, -0.99999994, 0, -9.283518e-09, 0.10619107)
+light_color = Color(0.5529556, 0.55295557, 0.55295557, 1)
+light_energy = 0.4
+shadow_enabled = true
+spot_range = 0.5
+spot_angle = 89.25
+
+[editable path="crt"]

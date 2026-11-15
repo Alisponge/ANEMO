@@ -46,9 +46,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_line_edit_text_submitted(new_text: String) -> void:
 	var parts = new_text.split(" ")
 	var command = parts[0].to_lower()
+
 	var wait = parts[1].to_lower
 	
-	
+	 
 	if GameManager.has_signal(command):
 		if wait:
 			await get_tree().create_timer(3).timeout

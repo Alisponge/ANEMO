@@ -1,19 +1,23 @@
 extends VehicleBody3D
 
+@export_category("Vehicle Settings")
 @export var max_engine_force: float = 300.0
 @export var max_steering_angle: float = 0.4
 @export var interior_exit_point: Node3D 
 @export var steering_speed: float = 2.5
-
-@export var electronics: Array[Node]
-@export var steering_wheel_mesh: MeshInstance3D
-
-@onready var driver_camera: Camera3D = $driver_camera
-@export var engine_hum_audio: AudioStreamPlayer3D
-
-@export var hand_manager: Node3D
 @export var steer_target_l: Node3D
 @export var steer_target_r: Node3D
+
+@export_category("Gadgets")
+@export var electronics: Array[Node]
+@export var steering_wheel_mesh: MeshInstance3D
+@onready var driver_camera: Camera3D = $driver_camera
+
+@export_category("Audio")
+@export var engine_hum_audio: AudioStreamPlayer3D
+
+@export_category("Other")
+@export var hand_manager: Node3D
 
 var current_gear: String = "Park"
 var is_being_driven: bool = false
@@ -23,15 +27,30 @@ var previous_velocity: Vector3 = Vector3.ZERO
 var fatal_crash_threshold: float = 20.0
 var pitch: float
 
+var anemometer
+var tornado
+
 func _ready() -> void:
+	
 	GameManager.disable_electronics.connect(disable_electronics)
-	GameManager.raise_elevator.emit()
 	GameManager.accepted_mission.connect(accepted_mission)
 	
 	GameManager.start_engine.connect(start_engine)
 	GameManager.stop_engine.connect(stop_engine)
 	GameManager.engine_on = false
+	
+	anemometer = get_tree().get_first_node_in_group("anemometer")
+	tornado = get_tree().get_first_node_in_group("tornado")
+	
 	disable_electronics()
+	raise_elevator()
+	
+# Delayed Elevator Raising
+
+func raise_elevator() -> void:
+	await get_tree().create_timer(5.0).timeout
+	GameManager.raise_elevator.emit()
+
 
 func start_engine():
 	enable_electronics()
@@ -66,6 +85,8 @@ func _physics_process(delta):
 	var current_velocity = linear_velocity
 	var velocity_change = (previous_velocity - current_velocity).length()
 	
+	# Death
+	
 	if velocity_change > fatal_crash_threshold:
 		if GameManager.is_inside_van:
 			GameManager.game_over.emit("Severe crash")
@@ -74,10 +95,14 @@ func _physics_process(delta):
 	
 	GameManager.van_pos = self.global_position
 	
+	# Audio Hum
+	
 	if GameManager.engine_on and engine_hum_audio.playing == false:
 		play_engine_hum()
 	if GameManager.engine_on == false and engine_hum_audio.playing == true:
 		engine_hum_audio.stop()
+	
+	# Driving Controls
 	
 	if GameManager.engine_on and is_being_driven:
 		var steer_input = Input.get_axis("move_right", "move_left")
@@ -94,7 +119,7 @@ func _physics_process(delta):
 	
 		if current_gear == "Park":
 			engine_force = 0
-			brake = 1000.0
+			brake = 40.0
 		elif current_gear == "Reverse":
 			if accel_input < 0:
 				engine_force = accel_input * max_engine_force
@@ -120,11 +145,16 @@ func _physics_process(delta):
 		var gear_curve = fmod(current_speed, 10.0)
 		
 		engine_hum_audio.pitch_scale = remap(gear_curve, 0.0, 10.0, 0.85, 1.3)
+	
+	else:
+		engine_force = 0.0
 		
+		if current_gear == "Park":
+			brake = 40.0
+		else:
+			brake = 0.0
 		
 	# Wind Forces
-	var anemometer = get_tree().get_first_node_in_group("anemometer")
-	var tornado = get_tree().get_first_node_in_group("tornado")
 	
 	if anemometer != null and tornado != null:
 		var wind_direction = (tornado.global_position - global_position).normalized()
@@ -137,9 +167,11 @@ func _physics_process(delta):
 func extract_to_garage() -> void:
 	set_physics_process(false)
 	print("ELEVATOR: Extraction")
-	FadeTransition.transition_to_scene("res://environment/garage/garage.tscn")
+	FadeTransition.transition_to_scene("res://environment/garage/garage.tscn", true)
  
 func enter_seat(player_node: Node3D):
+	
+	sleeping = false
 	
 	current_driver = player_node
 	is_being_driven = true
@@ -153,12 +185,12 @@ func enter_seat(player_node: Node3D):
 	player_node.set_physics_process(false)
 	player_node.hide()
 	
-	var player_col = player_node.find_child("*CollisionShape3D*", true, false) as CollisionShape3D
-	if player_col:
-		player_col.disabled = true
+	if "standing_shape" in player_node or "crouching_shape" in player_node:
+		player_node.standing_shape.set_deferred("disabled", true)
+		player_node.crouching_shape.set_deferred("disabled", true)
 		
 	driver_camera.make_current()
-	driver_camera.get_node("AudioListener3D").make_current()
+	#driver_camera.get_node("AudioListener3D").make_current()
 	
 	var player_listener = player_node.find_child("*AudioListener3D*", true, false)
 	if player_listener:
@@ -183,7 +215,7 @@ func exit_seat():
 	if "is_driving" in current_driver:
 		current_driver.is_driving = false
 	
-	driver_camera.get_node("AudioListener3D").clear_current()
+	#driver_camera.get_node("AudioListener3D").clear_current()
 	
 	var player_listener = current_driver.find_child("*AudioListener3D*", true, false)
 	if player_listener:
@@ -193,9 +225,9 @@ func exit_seat():
 	if player_cam:
 		player_cam.make_current()
 	
-	var player_col = current_driver.find_child("*CollisionShape3D*", true, false) as CollisionShape3D
-	if player_col:
-		player_col.disabled = false
+	if "standing_shape" in current_driver or "crouching_shape" in current_driver:
+		current_driver.standing_shape.set_deferred("disabled", false)
+		current_driver.crouching_shape.set_deferred("disabled", false)
 		
 	current_driver.set_physics_process(true)
 	current_driver = null
@@ -205,7 +237,6 @@ func _on_interior_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D:
 		GameManager.is_inside_van = true
 		print("PLAYER: Entered van")
-
 
 func _on_interior_body_exited(body: Node3D) -> void:
 	if body is CharacterBody3D:

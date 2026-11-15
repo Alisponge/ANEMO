@@ -1,4 +1,4 @@
-extends Area3D
+extends StaticBody3D
 
 var is_uprooted: bool = false
 

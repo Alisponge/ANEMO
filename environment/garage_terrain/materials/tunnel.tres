@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://cm2yf5x2ymw3l"]
+
+[ext_resource type="Texture2D" uid="uid://4v8wbfwajvey" path="res://environment/terrain/textures/farmland.png" id="1_udrty"]
+
+[resource]
+albedo_texture = ExtResource("1_udrty")
+uv1_triplanar = true
+texture_filter = 0

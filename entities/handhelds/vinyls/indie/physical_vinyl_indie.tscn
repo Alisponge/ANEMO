@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://drpym3htcqhk7"]
+
+[ext_resource type="Script" uid="uid://bwjrtwcb6q6x1" path="res://systems/relays/pickupable_item.gd" id="1_rsphs"]
+[ext_resource type="PackedScene" uid="uid://bepih3ahc6468" path="res://entities/handhelds/vinyls/indie/vinyl_indie.glb" id="2_dqg0k"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dqg0k"]
+height = 0.025
+radius = 0.17
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_am1ib"]
+height = 0.008
+radius = 0.22
+
+[node name="PhysicalVinylIndie" type="RigidBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_dqg0k")
+
+[node name="vinyl_indie" parent="." instance=ExtResource("2_dqg0k")]
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 16
+script = ExtResource("1_rsphs")
+item_id = "vinyl_indie"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("CylinderShape3D_am1ib")

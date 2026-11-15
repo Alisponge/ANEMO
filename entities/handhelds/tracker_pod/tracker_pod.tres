@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("1_132j2")
-id = "2"
+id = "tracker_pod"
 display_name = "Tracker Pod"
 icon = ExtResource("1_6qtsl")
 equip_scene = ExtResource("2_y8lav")

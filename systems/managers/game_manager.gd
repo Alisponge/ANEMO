@@ -5,6 +5,18 @@ func _ready() -> void:
 	Engine.max_fps = 90
 	game_over.connect(end_chase)
 
+# Garage Door
+
+signal open_garage_door()
+
+# Inventory
+
+signal place_item_and_remove()
+signal pickup_item_and_remove(item: ItemData)
+signal give_player(item: String)
+
+var currently_held_item: ItemData
+
 # GLOBAL SAVES!! e.g. MONEY
 
 var money_balance: float
@@ -28,11 +40,9 @@ signal game_over(reason: String)
 
 func end_chase(reason: String) -> void:
 	print("DEATH: ", reason)
-	FadeTransition.transition_to_scene("scenes/garage.tscn")
+	FadeTransition.transition_to_scene("environment/garage/garage.tscn", true)
 
 # Tornado
-
-var tornado_pos: Vector3
 
 var current_mission_information: Dictionary = {
 	"objective": "",
@@ -50,6 +60,7 @@ var current_tornado: Dictionary = {
 }
 
 var collected_packets: Array = []
+var tornado_pos: Vector3
 
 # Van
 
@@ -75,8 +86,11 @@ signal message_end()
 signal disable_electronics()
 
 # Map size
-
 var map_max: float
+
+# Monitor
+
+var locked_into_monitor: bool = false
 
 # Settings
 

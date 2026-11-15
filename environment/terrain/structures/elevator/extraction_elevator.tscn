@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://c5qap87sstv87"]
+[gd_scene load_steps=19 format=3 uid="uid://c5qap87sstv87"]
 
 [ext_resource type="Script" uid="uid://cc1d5np4hcgk7" path="res://environment/terrain/structures/elevator/extraction_elevator.gd" id="1_a3868"]
 [ext_resource type="Script" uid="uid://dmkrqnb155pap" path="res://environment/terrain/structures/elevator/call_elevator.gd" id="2_8ulx4"]
@@ -8,7 +8,7 @@
 size = Vector3(12, 2, 14)
 
 [sub_resource type="BoxMesh" id="BoxMesh_vae86"]
-size = Vector3(12, 2, 14)
+size = Vector3(12, 15, 14)
 
 [sub_resource type="BoxMesh" id="BoxMesh_a3868"]
 size = Vector3(14, 25, 1)
@@ -48,6 +48,9 @@ height = 0.2
 [sub_resource type="BoxShape3D" id="BoxShape3D_rtnj7"]
 size = Vector3(0.23901367, 0.21875, 0.20465088)
 
+[sub_resource type="BoxMesh" id="BoxMesh_2qch6"]
+size = Vector3(1, 50, 1)
+
 [node name="ExtractionElevator" type="Node3D" node_paths=PackedStringArray("body")]
 script = ExtResource("1_a3868")
 body = NodePath("AnimatableBody3D")
@@ -60,7 +63,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 shape = SubResource("BoxShape3D_vae86")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.5, 0)
 mesh = SubResource("BoxMesh_vae86")
 skeleton = NodePath("../..")
 
@@ -147,3 +150,17 @@ script = ExtResource("3_51ckt")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Button/ClickArea"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00012207031, 0.020507813, -0.10568237)
 shape = SubResource("BoxShape3D_rtnj7")
+
+[node name="Tower" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 20, 0)
+
+[node name="TowerMesh" type="MeshInstance3D" parent="Tower"]
+mesh = SubResource("BoxMesh_2qch6")
+
+[node name="MainLight" type="OmniLight3D" parent="Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.333408, 0)
+light_color = Color(0.7180219, 0.87581474, 0.9941649, 1)
+light_energy = 25.0
+light_indirect_energy = 5.0
+light_volumetric_fog_energy = 25.0
+omni_range = 50.0

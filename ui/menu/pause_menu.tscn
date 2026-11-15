@@ -1,7 +1,12 @@
-[gd_scene load_steps=5 format=3 uid="uid://dpfnbheiiiaj0"]
+[gd_scene load_steps=11 format=3 uid="uid://dpfnbheiiiaj0"]
 
 [ext_resource type="Script" uid="uid://cqdncf7plsbdx" path="res://ui/menu/pause_menu.gd" id="1_m5you"]
+[ext_resource type="Texture2D" uid="uid://cbg7cgm7fv0v1" path="res://ui/menu/main_menu/main_menu_assets/non_functional/corner_bars.png" id="2_640tw"]
 [ext_resource type="Shader" uid="uid://djhqbojmeh5dr" path="res://ui/menu/crt_shader.gdshader" id="2_bygbl"]
+[ext_resource type="StyleBox" uid="uid://k5n3ndfmknhn" path="res://ui/textbox_styles/button_pressed.tres" id="4_cyf52"]
+[ext_resource type="StyleBox" uid="uid://bet51fxy583lc" path="res://ui/textbox_styles/button_hover.tres" id="5_56tqy"]
+[ext_resource type="AudioStream" uid="uid://dw1hfswy5v6k3" path="res://ui/sound_effects/ui_hover.mp3" id="6_56tqy"]
+[ext_resource type="PackedScene" uid="uid://c8y6aagp01716" path="res://ui/menu/main_menu/settings_panel.tscn" id="6_wxnrq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wxqc1"]
 shader = ExtResource("2_bygbl")
@@ -16,9 +21,12 @@ shader_parameter/rgb_mask = false
 shader_parameter/mask_strength = 0.3
 
 [sub_resource type="LabelSettings" id="LabelSettings_bygbl"]
-font_size = 64
+font_size = 128
 
-[node name="PauseMenu" type="Control" node_paths=PackedStringArray("shader_colour_rect")]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wxnrq"]
+content_margin_left = 32.0
+
+[node name="PauseMenu" type="Control" node_paths=PackedStringArray("canvas", "shader_colour_rect", "button_containers", "settings_panel", "button_hover_stream")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -26,13 +34,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_m5you")
-shader_colour_rect = NodePath("CRT/ColorRect")
+canvas = NodePath("HUD")
+shader_colour_rect = NodePath("HUD/CRT/ColorRect")
+button_containers = [NodePath("HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer"), NodePath("HUD/ColorRect/MarginContainer/VBoxContainer/BottomContainer")]
+settings_panel = NodePath("HUD/SettingsPanel")
+button_hover_stream = NodePath("Audio/ButtonHover")
 
-[node name="CRT" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="."]
+process_mode = 3
+
+[node name="CRT" type="CanvasLayer" parent="HUD"]
 layer = 100
 
-[node name="ColorRect" type="ColorRect" parent="CRT"]
+[node name="ColorRect" type="ColorRect" parent="HUD/CRT"]
 material = SubResource("ShaderMaterial_wxqc1")
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,17 +57,28 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ColorRect" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.1
+[node name="ColorRect" type="ColorRect" parent="HUD"]
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.9
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.5921569)
+mouse_filter = 2
+color = Color(0, 0, 0, 0.29411766)
 
-[node name="MarginContainer" type="MarginContainer" parent="ColorRect"]
+[node name="CornerBars" type="TextureRect" parent="HUD/ColorRect"]
+modulate = Color(1, 1, 1, 0.29411766)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_640tw")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/ColorRect"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -63,31 +90,73 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/ColorRect/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 50
+alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer"]
+[node name="TopContainer" type="VBoxContainer" parent="HUD/ColorRect/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Label" type="Label" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer"]
+[node name="PausedLabel" type="Label" parent="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer"]
 layout_mode = 2
 text = "PAUSED"
 label_settings = SubResource("LabelSettings_bygbl")
 
-[node name="ForfeitButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer"]
+[node name="ResumeButton" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer"]
 layout_mode = 2
-text = "FORFEIT MISSION"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wxnrq")
+theme_override_styles/pressed = ExtResource("4_cyf52")
+theme_override_styles/hover = ExtResource("5_56tqy")
+text = " > > > RESUME GAME"
+alignment = 0
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer"]
+[node name="SettingsButton" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wxnrq")
+theme_override_styles/pressed = ExtResource("4_cyf52")
+theme_override_styles/hover = ExtResource("5_56tqy")
+text = " > > > SETTINGS"
+alignment = 0
+
+[node name="BottomContainer" type="VBoxContainer" parent="HUD/ColorRect/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="SettingsButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer2"]
+[node name="ExitToGarageButton" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/BottomContainer"]
 layout_mode = 2
-text = "SETTINGS"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wxnrq")
+theme_override_styles/pressed = ExtResource("4_cyf52")
+theme_override_styles/hover = ExtResource("5_56tqy")
+text = " > > > EXIT TO GARAGE"
+alignment = 0
 
-[node name="DesktopButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/VBoxContainer2"]
+[node name="ExitToMainMenu" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/BottomContainer"]
 layout_mode = 2
-text = "EXIT TO DESKTOP"
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_wxnrq")
+theme_override_styles/pressed = ExtResource("4_cyf52")
+theme_override_styles/hover = ExtResource("5_56tqy")
+text = " > > > EXIT TO MAIN MENU"
+alignment = 0
+
+[node name="SettingsPanel" parent="HUD" instance=ExtResource("6_wxnrq")]
+visible = false
+offset_left = 534.0
+offset_top = 68.0
+offset_right = 999.0
+offset_bottom = 566.0
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="ButtonHover" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("6_56tqy")
+volume_db = -25.0
+
+[connection signal="pressed" from="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="HUD/ColorRect/MarginContainer/VBoxContainer/BottomContainer/ExitToMainMenu" to="." method="_on_exit_to_main_menu_pressed"]

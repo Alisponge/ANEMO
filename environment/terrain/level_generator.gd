@@ -88,7 +88,7 @@ func get_height(vx: float, vz: float) -> float:
 		vy = original_vy - 0.5
 	if zone_check(vx, vz, extraction_zones) == true:
 		extraction_elevator_rest_height = original_vy
-		vy = -20
+		vy = -100
 		
 	return vy
 

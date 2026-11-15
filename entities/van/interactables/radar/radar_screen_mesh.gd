@@ -5,8 +5,8 @@ extends MeshInstance3D
 func _ready() -> void:
 	radar_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	
-	await get_tree().process_frame
-	await get_tree().process_frame
+	#await get_tree().process_frame
+	#await get_tree().process_frame
 	
 	var screen_mat = StandardMaterial3D.new()
 	screen_mat.albedo_texture = radar_viewport.get_texture()

@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://dxseuffts1r55"]
+
+[ext_resource type="PackedScene" uid="uid://bdywhgpl6inng" path="res://environment/garage/monitor/monitor_screen.tscn" id="1_0kf42"]
+[ext_resource type="Script" uid="uid://54dcfr0r3ubl" path="res://environment/garage/monitor/monitor_interaction.gd" id="2_8jsjp"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v0fcm"]
+size = Vector3(1.9798431, 1.9794922, 0.005)
+
+[node name="TerminalLogic" type="Node3D"]
+
+[node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(1024, 768)
+
+[node name="MonitorScreen" parent="SubViewport" instance=ExtResource("1_0kf42")]
+offset_left = -1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
+
+[node name="Area3D" type="Area3D" parent="." node_paths=PackedStringArray("viewport")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03895092)
+script = ExtResource("2_8jsjp")
+viewport = NodePath("../SubViewport")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0008544922, -0.03455758)
+shape = SubResource("BoxShape3D_v0fcm")

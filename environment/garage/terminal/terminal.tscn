@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://fs57oyerdk67"]
+
+[ext_resource type="PackedScene" uid="uid://dn4t63x3vbjgt" path="res://environment/garage/terminal/terminal.glb" id="1_eobbk"]
+[ext_resource type="Script" uid="uid://b4u0vh4molkic" path="res://environment/garage/monitor/monitor_screen_texture.gd" id="2_ss01p"]
+[ext_resource type="Material" uid="uid://c6jqdsj2ikyvj" path="res://environment/garage/terminal/screen.tres" id="2_walbq"]
+[ext_resource type="Script" uid="uid://54dcfr0r3ubl" path="res://environment/garage/monitor/monitor_interaction.gd" id="3_iaexm"]
+[ext_resource type="PackedScene" uid="uid://bdywhgpl6inng" path="res://environment/garage/monitor/monitor_screen.tscn" id="4_iaexm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iaexm"]
+size = Vector3(3, 0.001, 2)
+
+[node name="Terminal" type="Node3D"]
+
+[node name="terminal" parent="." instance=ExtResource("1_eobbk")]
+
+[node name="Screen" parent="terminal" index="1" node_paths=PackedStringArray("screen_viewport")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.06)
+material_override = ExtResource("2_walbq")
+script = ExtResource("2_ss01p")
+screen_viewport = NodePath("TerminalLogic/SubViewport")
+
+[node name="TerminalLogic" type="Node3D" parent="terminal/Screen" index="0"]
+
+[node name="SubViewport" type="SubViewport" parent="terminal/Screen/TerminalLogic"]
+size = Vector2i(1024, 768)
+
+[node name="MonitorScreen" parent="terminal/Screen/TerminalLogic/SubViewport" instance=ExtResource("4_iaexm")]
+offset_left = -1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
+
+[node name="Area3D" type="Area3D" parent="terminal/Screen/TerminalLogic" node_paths=PackedStringArray("viewport", "screen_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+script = ExtResource("3_iaexm")
+viewport = NodePath("../SubViewport")
+screen_mesh = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="terminal/Screen/TerminalLogic/Area3D"]
+shape = SubResource("BoxShape3D_iaexm")
+
+[editable path="terminal"]

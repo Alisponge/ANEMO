@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=4 uid="uid://cb6b4i545qsnv"]
+[gd_scene load_steps=53 format=4 uid="uid://cb6b4i545qsnv"]
 
 [ext_resource type="Script" uid="uid://c27v3qogl7buc" path="res://systems/managers/storm_manager.gd" id="1_8d08o"]
 [ext_resource type="PackedScene" uid="uid://ydc5xlsxifba" path="res://entities/tornado/tornado.tscn" id="2_ajy2x"]
@@ -24,7 +24,6 @@
 [ext_resource type="Script" uid="uid://cko5sj18j44ry" path="res://entities/tornado/vfx/weather_particle_manager.gd" id="21_b2kng"]
 [ext_resource type="Texture2D" uid="uid://c03nxwdcoapdw" path="res://entities/tornado/vfx/mist.png" id="22_8n56e"]
 [ext_resource type="PackedScene" uid="uid://d2qcu0qgtrxra" path="res://entities/tornado/debris/physical/branch.tscn" id="22_omxjc"]
-[ext_resource type="PackedScene" uid="uid://dpfnbheiiiaj0" path="res://ui/menu/pause_menu.tscn" id="23_ajy2x"]
 [ext_resource type="PackedScene" uid="uid://duwa1ed014tr1" path="res://entities/tornado/debris/physical/sheet_metal.tscn" id="23_cpmp1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_i44h1"]
@@ -237,7 +236,7 @@ distance_fade_min_distance = 0.1
 material = SubResource("StandardMaterial3D_gy4ma")
 size = Vector2(0.1, 0.2)
 
-[node name="Main_Room" type="Node3D"]
+[node name="MainRoom" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_c6fgr")
@@ -10627,7 +10626,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 455.70993, 3.0127535, -63.840
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.867635, 0)
 
 [node name="Player" parent="PlaySpace" node_paths=PackedStringArray("van_node") instance=ExtResource("13_6h3oi")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.786557e-09, 3.0228539, -0.049500972)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.786557e-09, 3.0115943, -0.049500972)
 van_node = NodePath("../Van")
 
 [node name="AudioListener3D" type="AudioListener3D" parent="PlaySpace/Player"]
@@ -10728,6 +10727,7 @@ draw_pass_1 = SubResource("QuadMesh_nx0o4")
 
 [node name="Mist" type="GPUParticles3D" parent="Weather Particles"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
 cast_shadow = 0
 amount = 1500
 visibility_aabb = AABB(-100, -100, -100, 200, 200, 200)
@@ -10741,5 +10741,3 @@ amount = 350
 lifetime = 2.0
 process_material = SubResource("ParticleProcessMaterial_edhfb")
 draw_pass_1 = SubResource("QuadMesh_erf3j")
-
-[node name="PauseMenu" parent="." instance=ExtResource("23_ajy2x")]

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://3mtreo6tr1j7"]
+
+[ext_resource type="PackedScene" uid="uid://cd62tvnafky35" path="res://environment/garage/walls/window.glb" id="1_3k2vd"]
+
+[node name="Window" type="Node3D"]
+
+[node name="window" parent="." instance=ExtResource("1_3k2vd")]
+
+[editable path="window"]

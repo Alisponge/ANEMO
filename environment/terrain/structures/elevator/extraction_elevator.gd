@@ -15,12 +15,16 @@ func raise_elevator() -> void:
 	print("ELEVATOR: Raise Elevator")
 	var tween = get_tree().create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	tween.tween_property(body, "global_position", rest_pos, 10)
+	tween.tween_property(body, "global_position", rest_pos, 10.0)
 
 func lower_elevator() -> void:
 	print("ELEVATOR: Lower Elevator")
 	var tween = get_tree().create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	tween.tween_property(body, "global_position", rest_pos - Vector3(0, 11, 0), 10)
-	await get_tree().create_timer(10.0).timeout
-	FadeTransition.transition_to_scene("ui/diagnosis/diagnosis_screen.tscn")
+	
+	var target_pos = rest_pos - Vector3(0, 11, 0)
+	tween.tween_property(body, "global_position", target_pos, 10.0)
+	
+	tween.tween_callback(func():
+		FadeTransition.transition_to_scene("ui/diagnosis/diagnosis_screen.tscn", true)
+	)

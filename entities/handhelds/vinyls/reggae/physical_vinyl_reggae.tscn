@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://bk4a0iij4qg7p"]
+
+[ext_resource type="Script" uid="uid://bwjrtwcb6q6x1" path="res://systems/relays/pickupable_item.gd" id="1_1joyx"]
+[ext_resource type="PackedScene" uid="uid://r8eui18xohif" path="res://entities/handhelds/vinyls/reggae/vinyl_reggae.glb" id="2_emffa"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qudfi"]
+height = 0.025
+radius = 0.17
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ubjs4"]
+height = 0.008
+radius = 0.22
+
+[node name="PhysicalVinylReggae" type="RigidBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_qudfi")
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 16
+script = ExtResource("1_1joyx")
+item_id = "vinyl_reggae"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("CylinderShape3D_ubjs4")
+
+[node name="vinyl_reggae" parent="." instance=ExtResource("2_emffa")]

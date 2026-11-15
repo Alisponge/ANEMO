@@ -62,6 +62,7 @@ func _ready() -> void:
 				t_node.add_theme_stylebox_override("hover", style)
 				t_node.add_theme_stylebox_override("pressed", style)
 				t_node.custom_minimum_size = Vector2(16, 16)
+				t_node.size = Vector2(16, 16)
 				
 				t_node.pressed.connect(_on_mission_button_pressed.bind(mission))
 				
@@ -75,10 +76,6 @@ func _ready() -> void:
 				map_display.add_child(t_node)
 				t_node.position = scaled_pos - (t_node.custom_minimum_size / 2.0)
 				
-				map_display.add_child(t_node)
-				
-				t_node.position = scaled_pos - (t_node.custom_minimum_size / 2.0)
-				
 	return
 	
 func _on_mission_button_pressed(mission) -> void:
@@ -90,6 +87,8 @@ func _on_mission_button_pressed(mission) -> void:
 	GameManager.current_mission_information["biome"] = mission.biome
 	GameManager.current_mission_information["danger_rating"] = mission.danger_rating
 	GameManager.current_mission_information["base_pay"] = mission.base_pay
+	
+	GameManager.open_garage_door.emit()
 	
 func make_missions(type: String, amount: int): # Type either "rural", "suburban", or "urban". Amount any int.
 	current_missions.clear()
@@ -183,6 +182,6 @@ func _process(delta: float) -> void:
 		time_s = 0
 		if time_m == 60:
 			time_h += 1 
-			time_h = 0
+			time_m = 0
 	
 	time_label.text = "11-JAN-64 0" + str(time_h) + ":" + str(time_m) + ":" + str(floori(time_s))

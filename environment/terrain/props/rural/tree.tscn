@@ -9,7 +9,7 @@ height = 7.495117
 [sub_resource type="SphereShape3D" id="SphereShape3D_y3e0d"]
 radius = 3.59378
 
-[node name="Tree" type="Area3D" groups=["terrain_object"]]
+[node name="Tree" type="StaticBody3D" groups=["terrain_object"]]
 script = ExtResource("1_qr7wj")
 
 [node name="tree" parent="." instance=ExtResource("1_452dw")]
