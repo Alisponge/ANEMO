@@ -1,11 +1,14 @@
 extends Node
 
 @export var map_texture: Texture2D
-@export var map_display: TextureRect
+@export var map_display: Control
 @export var h_container: HBoxContainer
-@export var rural_colour: Color =Color("#89bd63")
 @export var info_panel: PanelContainer
 @export var time_label: Label
+
+@export_category("Biome Colours")
+@export var great_plains_colour: Color =Color("#3a761e")
+@export var coastline_colour: Color =Color("#c8a533")
 
 var current_missions: Array
 var time_h: int = 1
@@ -14,70 +17,72 @@ var time_s: float = 10.0
 
 func _ready() -> void:
 	
-	
-	# (BETA) Three completely random missions
+	# Four completely random missions
 	
 	var image = map_texture.get_image()
 	var width = image.get_width()
 	var height = image.get_height()
-			
-	var missions = make_missions("r", 4)
+	
+	var missions: Array = make_missions("r", 4)
 	for mission in missions:
 		
 		# Flat button
+
+		var found = false
+		var spawn_pos = Vector2.ZERO
+		var attempts = 0
+		var biome = mission["biome"]
+		var biome_colour
 		
-		#var button_instance = Button.new()
-		#h_container.add_child(button_instance)
-		#button_instance.name = "Mission Button"
-		#button_instance.text = " --- New Mission --- \n Biome: " + str(mission.biome) + "\n Danger Rating: " + str(mission.danger_rating)
-		#button_instance.pressed.connect(_on_mission_button_pressed.bind(mission))
-		if true: # temp true
-			var found = false
-			var spawn_pos = Vector2.ZERO
-			var attempts = 0
+		match biome:
+			"Great Plains": biome_colour = great_plains_colour
+			"Coastline": biome_colour = coastline_colour
 			
-			while not found and attempts < 1000:
-				var rand_x = randi_range(0, width - 1)
-				var rand_y = randi_range(0, height - 1)
-				var pixel = image.get_pixel(rand_x, rand_y)
-				
-				if pixel.is_equal_approx(rural_colour):
-					spawn_pos = Vector2(rand_x, rand_y)
-					found = true
-				
-				attempts += 1
-				
-			if found:
-				var t_node = Button.new() 
-				var style = StyleBoxFlat.new()
-				
-				style.bg_color = Color.BLACK
-				style.corner_radius_top_left = 10
-				style.corner_radius_top_right = 10
-				style.corner_radius_bottom_right = 10
-				style.corner_radius_bottom_left = 10
-				style.anti_aliasing = false
-				
-				t_node.add_theme_stylebox_override("normal", style)
-				t_node.add_theme_stylebox_override("hover", style)
-				t_node.add_theme_stylebox_override("pressed", style)
-				t_node.custom_minimum_size = Vector2(16, 16)
-				t_node.size = Vector2(16, 16)
-				
-				t_node.pressed.connect(_on_mission_button_pressed.bind(mission))
-				
-				t_node.mouse_entered.connect(_on_tornado_hover.bind(mission, t_node))
-				t_node.mouse_exited.connect(_on_tornado_unhover)
-				
-				var scale_x = map_display.size.x / float(width)
-				var scale_y = map_display.size.y / float(height)
-				var scaled_pos = Vector2(spawn_pos.x * scale_x, spawn_pos.y * scale_y)
-				
-				map_display.add_child(t_node)
-				t_node.position = scaled_pos - (t_node.custom_minimum_size / 2.0)
-				
-	return
-	
+			
+		print("biome: " + str(biome))
+		
+		while not found and attempts < 1000:
+			var rand_x = randi_range(0, width - 1)
+			var rand_y = randi_range(0, height - 1)
+			var pixel = image.get_pixel(rand_x, rand_y)
+			
+			if Vector3(pixel.r, pixel.g, pixel.b).distance_to(Vector3(biome_colour.r, biome_colour.g, biome_colour.b)) < 0.05:
+				spawn_pos = Vector2(rand_x, rand_y)
+				found = true
+			
+			attempts += 1
+			
+		if found:
+			var t_node = Button.new() 
+			var style = StyleBoxFlat.new()
+			
+			style.bg_color = Color.BLACK
+			style.corner_radius_top_left = 10
+			style.corner_radius_top_right = 10
+			style.corner_radius_bottom_right = 10
+			style.corner_radius_bottom_left = 10
+			style.anti_aliasing = false
+			
+			t_node.add_theme_stylebox_override("normal", style)
+			t_node.add_theme_stylebox_override("hover", style)
+			t_node.add_theme_stylebox_override("pressed", style)
+			t_node.custom_minimum_size = Vector2(16, 16)
+			t_node.size = Vector2(16, 16)
+			
+			t_node.pressed.connect(_on_mission_button_pressed.bind(mission))
+			
+			t_node.mouse_entered.connect(_on_tornado_hover.bind(mission, t_node))
+			t_node.mouse_exited.connect(_on_tornado_unhover)
+			
+			var scale_x = map_display.size.x / float(width)
+			var scale_y = map_display.size.y / float(height)
+			var scaled_pos = Vector2(spawn_pos.x * scale_x, spawn_pos.y * scale_y)
+			
+			map_display.add_child(t_node)
+			t_node.position = scaled_pos - (t_node.custom_minimum_size / 2.0)
+		else:
+			print("Could not find place to put it")
+
 func _on_mission_button_pressed(mission) -> void:
 	GameManager.current_tornado["shape"] = mission.shape
 	GameManager.current_tornado["level"] = mission.level

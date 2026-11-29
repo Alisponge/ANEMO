@@ -1,8 +1,8 @@
 extends MeshInstance3D
 
 @export var screen_viewport: SubViewport
-@onready var map_ui = $TerminalLogic/SubViewport/MonitorScreen.find_child("Map", true, false)
-@onready var screen_scene = $TerminalLogic/SubViewport/MonitorScreen
+@onready var map_ui = $TerminalLogic/SubViewport/MonitorScreen.find_child("MapContainer", true, false)
+@onready var screen_scene: Control = $TerminalLogic/SubViewport/MonitorScreen
 
 var is_dragging: bool = false
 

@@ -1,35 +1,326 @@
-[gd_scene load_steps=7 format=3 uid="uid://bdywhgpl6inng"]
+[gd_scene format=3 uid="uid://bdywhgpl6inng"]
 
 [ext_resource type="Script" uid="uid://l5nlwvcutc8u" path="res://environment/garage/monitor/monitor_button_interaction.gd" id="1_qb77y"]
 [ext_resource type="Texture2D" uid="uid://hj86b76kd3xx" path="res://environment/garage/terminal/map.png" id="2_2ir0e"]
 [ext_resource type="Script" uid="uid://bs3kgvjov1nx4" path="res://systems/managers/mission_manager.gd" id="2_njfae"]
+[ext_resource type="Script" uid="uid://ckfwr07tb66ms" path="res://environment/garage/monitor/map_container.gd" id="2_nvoua"]
 [ext_resource type="Shader" uid="uid://170an3sq8x0d" path="res://environment/garage/monitor/radar_map.gdshader" id="3_eu0jv"]
 [ext_resource type="Texture2D" uid="uid://dqayv2mi8l6a6" path="res://environment/garage/monitor/monitor_screen.tres" id="4_cbhsb"]
+[ext_resource type="Texture2D" uid="uid://drbjk8cfet02" path="res://environment/garage/terminal/map/regions/great_plains.png" id="6_iotre"]
+[ext_resource type="Texture2D" uid="uid://dn30s21auc6o0" path="res://environment/garage/terminal/map/regions/coastline.png" id="7_nvoua"]
+[ext_resource type="Texture2D" uid="uid://dh17appgnws30" path="res://environment/garage/terminal/map/regions/the_giants_causeway.png" id="8_sb0to"]
+[ext_resource type="Texture2D" uid="uid://chfg4s32vk0vw" path="res://environment/garage/terminal/map/regions/sea.png" id="9_ypcsk"]
+[ext_resource type="Texture2D" uid="uid://56j83btjuuna" path="res://environment/garage/terminal/map/regions/moorlands.png" id="10_q7fu4"]
+[ext_resource type="Texture2D" uid="uid://drhrfo4gcicln" path="res://environment/garage/terminal/map/regions/the_pit.png" id="11_xdbhp"]
+[ext_resource type="Texture2D" uid="uid://coviagkqq0wk5" path="res://environment/garage/terminal/map/regions/the_tip.png" id="12_hp4t5"]
+[ext_resource type="Texture2D" uid="uid://2unhvl5oy54q" path="res://environment/garage/terminal/map/regions/the_hills.png" id="13_sfg3b"]
+[ext_resource type="Texture2D" uid="uid://bo0go5bsravha" path="res://environment/garage/terminal/map/regions/behemoths_pass.png" id="14_o8w4y"]
+[ext_resource type="Texture2D" uid="uid://cghkdaw4pl255" path="res://environment/garage/terminal/map/regions/hollowed_heights.png" id="15_jn14u"]
+[ext_resource type="Texture2D" uid="uid://oglh40cfdmxi" path="res://environment/garage/terminal/map/regions/suburbs.png" id="16_d00v2"]
+[ext_resource type="Texture2D" uid="uid://g667qge415j7" path="res://environment/garage/terminal/map/regions/inaccessable_area.png" id="17_b7nq8"]
+[ext_resource type="Texture2D" uid="uid://dg7ui2oxt8r20" path="res://environment/garage/terminal/map/regions/outlines.png" id="18_6wapj"]
+[ext_resource type="Texture2D" uid="uid://bal0df4dx1348" path="res://environment/garage/terminal/map/regions/roads.png" id="19_wnv3l"]
+[ext_resource type="Texture2D" uid="uid://cxu0twjnx36pc" path="res://environment/garage/terminal/map/map.png" id="21_sb0to"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_eewsb"]
+font_size = 100
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cbhsb"]
 shader = ExtResource("3_eu0jv")
 shader_parameter/pixel_grid = Vector2(192, 128)
 shader_parameter/wind_velocity = Vector2(0.001, 0.001)
 
-[node name="MonitorScreen" type="Control"]
+[node name="MonitorScreen" type="Control" unique_id=873341822]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -364.0
+offset_top = 4.0
+offset_right = 404.0
+offset_bottom = 436.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qb77y")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="MapContainer" type="Control" parent="." unique_id=624229804]
+custom_minimum_size = Vector2(3840, 2160)
+anchors_preset = 0
+offset_left = -1627.0
+offset_top = -3.0
+offset_right = 2213.0
+offset_bottom = 2157.0
+mouse_filter = 1
+script = ExtResource("2_nvoua")
+
+[node name="Regions" type="Control" parent="MapContainer" unique_id=1618559384]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+mouse_filter = 1
 
-[node name="Map" type="TextureRect" parent="."]
+[node name="GreatPlains" type="TextureButton" parent="MapContainer/Regions" unique_id=689293169]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("6_iotre")
+stretch_mode = 0
+
+[node name="Coastline" type="TextureButton" parent="MapContainer/Regions" unique_id=249681354]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("7_nvoua")
+stretch_mode = 0
+
+[node name="TheGiantsCauseway" type="TextureButton" parent="MapContainer/Regions" unique_id=643094110]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("8_sb0to")
+stretch_mode = 0
+
+[node name="Sea" type="TextureButton" parent="MapContainer/Regions" unique_id=2116620905]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("9_ypcsk")
+stretch_mode = 0
+
+[node name="Moorlands" type="TextureButton" parent="MapContainer/Regions" unique_id=34264986]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("10_q7fu4")
+stretch_mode = 0
+
+[node name="ThePit" type="TextureButton" parent="MapContainer/Regions" unique_id=1178109115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("11_xdbhp")
+stretch_mode = 0
+
+[node name="TheTip" type="TextureButton" parent="MapContainer/Regions" unique_id=1860841939]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("12_hp4t5")
+stretch_mode = 0
+
+[node name="TheHills" type="TextureButton" parent="MapContainer/Regions" unique_id=1414427967]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("13_sfg3b")
+stretch_mode = 0
+
+[node name="BehemothsPass" type="TextureButton" parent="MapContainer/Regions" unique_id=756146889]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("14_o8w4y")
+stretch_mode = 0
+
+[node name="HollowedHeights" type="TextureButton" parent="MapContainer/Regions" unique_id=507699727]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("15_jn14u")
+stretch_mode = 0
+
+[node name="Suburbs" type="TextureButton" parent="MapContainer/Regions" unique_id=1717323804]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("16_d00v2")
+stretch_mode = 0
+
+[node name="InaccessibleArea" type="TextureButton" parent="MapContainer/Regions" unique_id=36005675]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+texture_normal = ExtResource("17_b7nq8")
+stretch_mode = 0
+
+[node name="Outlines" type="TextureRect" parent="MapContainer" unique_id=513104272]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("18_6wapj")
+
+[node name="Roads" type="TextureRect" parent="MapContainer" unique_id=1496619900]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("19_wnv3l")
+
+[node name="Labels" type="Control" parent="MapContainer" unique_id=598213529]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GreatPlains" type="Label" parent="MapContainer/Labels" unique_id=1540817533]
+layout_mode = 0
+offset_left = 2386.0
+offset_top = 676.0
+offset_right = 3000.0
+offset_bottom = 937.0
+text = "GREAT PLAINS
+"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[node name="TheHills" type="Label" parent="MapContainer/Labels" unique_id=1505991062]
+layout_mode = 0
+offset_left = 2920.0
+offset_top = 9.0
+offset_right = 3534.0
+offset_bottom = 270.0
+text = "THE HILLS"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[node name="TheGiantsCauseway" type="Label" parent="MapContainer/Labels" unique_id=498866257]
+layout_mode = 0
+offset_left = 1784.0
+offset_top = 1870.0
+offset_right = 2584.0
+offset_bottom = 2131.0
+text = "THE GIANT'S CAUSEWAY"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[node name="Coastline" type="Label" parent="MapContainer/Labels" unique_id=1200509399]
+layout_mode = 0
+offset_left = 1119.0
+offset_top = 1768.0
+offset_right = 1733.0
+offset_bottom = 2029.0
+text = "COASTLINE"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[node name="BehemothsPass" type="Label" parent="MapContainer/Labels" unique_id=1936262794]
+layout_mode = 0
+offset_left = 972.0
+offset_top = 917.0
+offset_right = 1586.0
+offset_bottom = 1178.0
+text = "BEHEMOTH'S PASS"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[node name="Suburbs" type="Label" parent="MapContainer/Labels" unique_id=372995204]
+layout_mode = 0
+offset_left = 622.0
+offset_top = 1605.0
+offset_right = 1236.0
+offset_bottom = 1866.0
+text = "SUBURBS"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[node name="Moorlands" type="Label" parent="MapContainer/Labels" unique_id=915314407]
+layout_mode = 0
+offset_left = 3197.0
+offset_top = 1472.0
+offset_right = 3811.0
+offset_bottom = 1733.0
+text = "MOORLANDS"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[node name="ThePit" type="Label" parent="MapContainer/Labels" unique_id=820173022]
+layout_mode = 0
+offset_left = 3543.0
+offset_top = 902.0
+offset_right = 4157.0
+offset_bottom = 1163.0
+text = "THE PIT
+"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[node name="TheTip" type="Label" parent="MapContainer/Labels" unique_id=576535015]
+layout_mode = 0
+offset_left = 3456.0
+offset_top = 1886.0
+offset_right = 4070.0
+offset_bottom = 2147.0
+text = "THE TIP
+"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[node name="HollowedHeights" type="Label" parent="MapContainer/Labels" unique_id=130127965]
+custom_maximum_size = Vector2(400, -1)
+layout_mode = 0
+offset_left = 81.0
+offset_top = 1072.0
+offset_right = 631.0
+offset_bottom = 1275.0
+text = "HOLLOWED HEIGHTS"
+label_settings = SubResource("LabelSettings_eewsb")
+vertical_alignment = 3
+autowrap_mode = 2
+
+[node name="Map" type="TextureRect" parent="." unique_id=50196247]
+visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
@@ -45,7 +336,8 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_2ir0e")
 
-[node name="TextureRect" type="TextureRect" parent="Map"]
+[node name="TextureRect" type="TextureRect" parent="Map" unique_id=1645622828]
+visible = false
 texture_repeat = 2
 material = SubResource("ShaderMaterial_cbhsb")
 layout_mode = 1
@@ -61,7 +353,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("4_cbhsb")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1078105909]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -74,33 +366,33 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1978632965]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=790771087]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 40
 alignment = 1
 
-[node name="begin_button" type="Button" parent="MarginContainer/VBoxContainer"]
+[node name="begin_button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=539857236]
 visible = false
 layout_mode = 2
 text = "START SHIFT"
 
-[node name="MissionManager" type="Node" parent="." node_paths=PackedStringArray("map_display", "h_container", "info_panel", "time_label")]
+[node name="MissionManager" type="Node" parent="." unique_id=2013168201 node_paths=PackedStringArray("map_display", "h_container", "info_panel", "time_label")]
 script = ExtResource("2_njfae")
-map_texture = ExtResource("2_2ir0e")
-map_display = NodePath("../Map")
+map_texture = ExtResource("21_sb0to")
+map_display = NodePath("../MapContainer")
 h_container = NodePath("../MarginContainer/VBoxContainer/HBoxContainer")
 info_panel = NodePath("../InfoBox")
 time_label = NodePath("../PanelContainers/BottomPanel/MarginContainer/TimeLabel")
 
-[node name="InfoBox" type="PanelContainer" parent="."]
+[node name="InfoBox" type="PanelContainer" parent="." unique_id=823313825]
 visible = false
 layout_mode = 0
 offset_left = 550.0
@@ -108,11 +400,11 @@ offset_top = 173.0
 offset_right = 590.0
 offset_bottom = 213.0
 
-[node name="Label" type="Label" parent="InfoBox"]
+[node name="Label" type="Label" parent="InfoBox" unique_id=1261350957]
 layout_mode = 2
 text = "NADOOOOOOO"
 
-[node name="PanelContainers" type="VBoxContainer" parent="."]
+[node name="PanelContainers" type="VBoxContainer" parent="." unique_id=951296983]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -122,17 +414,17 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="LeftPanelContainer" type="HBoxContainer" parent="PanelContainers"]
+[node name="LeftPanelContainer" type="HBoxContainer" parent="PanelContainers" unique_id=109227741]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="LeftPanel" type="PanelContainer" parent="PanelContainers/LeftPanelContainer"]
+[node name="LeftPanel" type="PanelContainer" parent="PanelContainers/LeftPanelContainer" unique_id=928890634]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainers/LeftPanelContainer/LeftPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainers/LeftPanelContainer/LeftPanel" unique_id=395086497]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 10
@@ -140,22 +432,22 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="MapInfoLabel" type="Label" parent="PanelContainers/LeftPanelContainer/LeftPanel/MarginContainer"]
+[node name="MapInfoLabel" type="Label" parent="PanelContainers/LeftPanelContainer/LeftPanel/MarginContainer" unique_id=960990498]
 layout_mode = 2
 text = "ACTIVE TORNADOS: 2"
 horizontal_alignment = 1
 
-[node name="BottomPanel" type="PanelContainer" parent="PanelContainers"]
+[node name="BottomPanel" type="PanelContainer" parent="PanelContainers" unique_id=272495799]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainers/BottomPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainers/BottomPanel" unique_id=1701129568]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 20
 
-[node name="TimeLabel" type="Label" parent="PanelContainers/BottomPanel/MarginContainer"]
+[node name="TimeLabel" type="Label" parent="PanelContainers/BottomPanel/MarginContainer" unique_id=110343073]
 layout_mode = 2
 text = "11-JAN-64 01:05:14"
 

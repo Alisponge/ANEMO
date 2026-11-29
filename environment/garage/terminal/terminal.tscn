@@ -26,7 +26,7 @@ screen_viewport = NodePath("TerminalLogic/SubViewport")
 [node name="TerminalLogic" type="Node3D" parent="terminal/Screen" index="0" unique_id=1699519814]
 
 [node name="SubViewport" type="SubViewport" parent="terminal/Screen/TerminalLogic" unique_id=1055399345]
-size = Vector2i(1024, 768)
+size = Vector2i(1600, 1200)
 
 [node name="MonitorScreen" parent="terminal/Screen/TerminalLogic/SubViewport" unique_id=1678508492 instance=ExtResource("4_iaexm")]
 offset_left = -1.0
