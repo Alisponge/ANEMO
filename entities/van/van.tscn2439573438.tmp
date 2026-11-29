@@ -1,0 +1,638 @@
+[gd_scene load_steps=66 format=3 uid="uid://bo610oiydry06"]
+
+[ext_resource type="Script" uid="uid://b71hg5lbe24q7" path="res://entities/van/master_van.gd" id="1_5df7p"]
+[ext_resource type="Script" uid="uid://bb6eba5si2nb4" path="res://entities/van/interactables/shutter/toggle_shutter.gd" id="1_pyp5x"]
+[ext_resource type="AudioStream" uid="uid://b0gbyre0sswb4" path="res://entities/van/interactables/shutter/front_shutter_thud.mp3" id="3_pbryw"]
+[ext_resource type="Script" uid="uid://bxnml4i8feipn" path="res://entities/player/master_camera.gd" id="4_41kux"]
+[ext_resource type="AudioStream" uid="uid://bdje7u1ag46n2" path="res://entities/van/interactables/shutter/shutter_sliding.mp3" id="4_f5sve"]
+[ext_resource type="Material" uid="uid://uejhh0kcgg61" path="res://entities/van/van.tres" id="5_53tnr"]
+[ext_resource type="Texture2D" uid="uid://ddn2y0oyrvkqw" path="res://entities/van/textures/van_floor.png" id="5_dtj2d"]
+[ext_resource type="Material" uid="uid://iuxn0jxx3hxk" path="res://entities/van/textures/grey_mat.tres" id="6_vhv61"]
+[ext_resource type="PackedScene" uid="uid://c3sweeeul38t5" path="res://entities/van/interactables/anemometer/anemometer.tscn" id="8_h8jyc"]
+[ext_resource type="PackedScene" uid="uid://chwaxnx0dy2gt" path="res://entities/van/screens/van_screen.tscn" id="9_04dlc"]
+[ext_resource type="Script" uid="uid://bryqqfp8j78wt" path="res://entities/van/screens/van_terminal.gd" id="9_etc3w"]
+[ext_resource type="PackedScene" uid="uid://cc1axqxd2pfrc" path="res://entities/van/interactables/radio/radio.tscn" id="9_t65kn"]
+[ext_resource type="PackedScene" uid="uid://c6bcswe15oq2y" path="res://entities/van/interactables/anchor/anchor.tscn" id="10_f57vw"]
+[ext_resource type="Script" uid="uid://c0nr4rq7y1oq1" path="res://entities/van/interactables/radar/radar_screen_mesh.gd" id="12_lmbcp"]
+[ext_resource type="PackedScene" uid="uid://cydtyhvu4akxf" path="res://entities/van/interactables/radar/radar_screen.tscn" id="12_mqskd"]
+[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/universal_interaction_relay.gd" id="13_t65kn"]
+[ext_resource type="Script" uid="uid://bmju88qef1tug" path="res://entities/van/interactables/ignition/ignition.gd" id="15_h8jyc"]
+[ext_resource type="Script" uid="uid://dgnncjfljte4i" path="res://entities/player/hand_manager.gd" id="16_n7vv1"]
+[ext_resource type="PackedScene" uid="uid://dnu7xreaknkeg" path="res://entities/van/interactables/shifter/shifter.tscn" id="16_p6ryh"]
+[ext_resource type="Script" uid="uid://5hip1j6dml31" path="res://entities/van/screen_face.gd" id="17_h8jyc"]
+[ext_resource type="PackedScene" uid="uid://t4a7xp15s0ba" path="res://entities/van/interactables/backdoor/back_sliding_door.tscn" id="19_h8jyc"]
+[ext_resource type="Script" uid="uid://vgmmyekvo6t8" path="res://entities/van/jump_into_van.gd" id="24_p6ryh"]
+[ext_resource type="Script" uid="uid://daf8c0ucg3ljs" path="res://entities/van/toggle_drive.gd" id="25_f57vw"]
+[ext_resource type="AudioStream" uid="uid://b78wfrrnn32qf" path="res://entities/van/audio/successful_ignition.mp3" id="25_ncwiu"]
+[ext_resource type="AudioStream" uid="uid://d0wks06xuen48" path="res://entities/van/audio/engine_hum_looped.mp3" id="26_f57vw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pgl5x"]
+albedo_texture = ExtResource("5_dtj2d")
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_pnw6c"]
+material = SubResource("StandardMaterial3D_pgl5x")
+size = Vector3(5.34, 2, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n7vv1"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.3, 1, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h8jyc"]
+material = ExtResource("6_vhv61")
+size = Vector3(4.317, 0.1, 2.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p6ryh"]
+material = ExtResource("5_53tnr")
+size = Vector3(4, 2.168, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ncwiu"]
+material = ExtResource("5_53tnr")
+size = Vector3(4, 2.168, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f57vw"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.1, 0.7, 2.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o3kli"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.1, 0.3, 2.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0fkk3"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.1, 1.2, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xj4sg"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.1, 1.2, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q0m7k"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.1, 0.6, 2.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pp06v"]
+material = ExtResource("6_vhv61")
+size = Vector3(1.5, 1.2, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oa1vu"]
+material = ExtResource("6_vhv61")
+size = Vector3(1.5, 1.2, 0.1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vhv61"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.4
+
+[sub_resource type="TorusMesh" id="TorusMesh_n7vv1"]
+inner_radius = 0.25
+outer_radius = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_ibd8v"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.4, 0.1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vhv61"]
+material = ExtResource("6_vhv61")
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_f57vw"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ll6o0"]
+resource_local_to_scene = true
+shading_mode = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_13hv0"]
+material = SubResource("StandardMaterial3D_ll6o0")
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h8jyc"]
+albedo_color = Color(0.15127608, 0.15127608, 0.15127608, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_p6ryh"]
+material = SubResource("StandardMaterial3D_h8jyc")
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lmbcp"]
+size = Vector3(0.5, 0.5, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ll6o0"]
+size = Vector3(0.1, 0.6, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ylapi"]
+size = Vector3(0.05, 0.05, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pw6em"]
+size = Vector3(0.022827148, 0.04547119, 0.04891205)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3fm63"]
+material = ExtResource("6_vhv61")
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.02
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_04dlc"]
+viewport_path = NodePath("Terminal/ScreenFace/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fpyd8"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_04dlc")
+emission_enabled = true
+emission_energy_multiplier = 2.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_6shvx"]
+material = SubResource("StandardMaterial3D_fpyd8")
+size = Vector2(1.3, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6shvx"]
+size = Vector3(0.6605835, 0.060295105, 0.31622314)
+
+[sub_resource type="SphereMesh" id="SphereMesh_h8jyc"]
+radius = 0.075
+height = 0.15
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_73gqn"]
+size = Vector3(5.256363, 2.1524658, 0.15539551)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ewbuq"]
+size = Vector3(5.256363, 2.1524658, 0.15539551)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pbryw"]
+size = Vector3(4.278572, 0.121276855, 1.8603668)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f5sve"]
+size = Vector3(0.12939453, 1.7829132, 1.8513184)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mqskd"]
+size = Vector3(5.4, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pyp5x"]
+size = Vector3(5.3511963, 0.10107422, 2.1102295)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h8jyc"]
+size = Vector3(0.38464355, 1.7893829, 1.8253784)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p6ryh"]
+size = Vector3(1.1661377, 2.0459595, 1.3862305)
+
+[node name="Van" type="VehicleBody3D" node_paths=PackedStringArray("interior_exit_point", "steer_target_l", "steer_target_r", "electronics", "steering_wheel_mesh", "engine_hum_audio", "hand_manager") groups=["van"]]
+mass = 3000.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(-0.5, -1, 0)
+can_sleep = false
+freeze_mode = 1
+continuous_cd = true
+angular_damp = 3.0
+script = ExtResource("1_5df7p")
+max_engine_force = 3000.0
+interior_exit_point = NodePath("Seat/exit_seat_point")
+steering_speed = 0.5
+steer_target_l = NodePath("Structure/SteeringPivot/Wheel/SteerTargetL")
+steer_target_r = NodePath("Structure/SteeringPivot/Wheel/SteerTargetR")
+electronics = [NodePath("Lighting/GreenLight"), NodePath("Lighting/LeftHeadlight"), NodePath("Lighting/DoorLight"), NodePath("Lighting/FrontLight"), NodePath("Lighting/RightHeadlight"), NodePath("Interactables/Radar/Radar")]
+steering_wheel_mesh = NodePath("Structure/SteeringPivot/Wheel")
+engine_hum_audio = NodePath("Audio/engine_hum")
+hand_manager = NodePath("driver_camera/HandManager")
+
+[node name="Structure" type="Node3D" parent="."]
+
+[node name="Shutters" type="Node3D" parent="Structure"]
+visible = false
+
+[node name="right_shutter" type="CSGBox3D" parent="Structure/Shutters" node_paths=PackedStringArray("shutter_thud_sound", "shutter_slide_sound")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.555, 0.915, -1.042)
+size = Vector3(1.3862686, 1.7173665, 0.05128479)
+script = ExtResource("1_pyp5x")
+side_y_offset = 1.2
+fall_time = 0.2
+shutter_thud_sound = NodePath("../front_shutter/shutter_thud_sound")
+shutter_slide_sound = NodePath("../front_shutter/shutter_slide_sound")
+
+[node name="left_shutter" type="CSGBox3D" parent="Structure/Shutters" node_paths=PackedStringArray("shutter_thud_sound", "shutter_slide_sound")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.555, 0.91461325, 1.042)
+size = Vector3(1.386, 1.717, 0.051)
+script = ExtResource("1_pyp5x")
+side_y_offset = 1.2
+fall_time = 0.2
+shutter_thud_sound = NodePath("../front_shutter/shutter_thud_sound")
+shutter_slide_sound = NodePath("../front_shutter/shutter_slide_sound")
+
+[node name="front_shutter" type="CSGBox3D" parent="Structure/Shutters" node_paths=PackedStringArray("shutter_thud_sound", "shutter_slide_sound")]
+transform = Transform3D(-4.3684906e-08, 0.6157301, -0.78795695, -1.521693e-09, 0.78795695, 0.6157301, 1.0000002, 2.8097134e-08, -3.3484863e-08, -1.908, 3.819, 0)
+size = Vector3(2.0048313, 2.0315347, 0.05128479)
+script = ExtResource("1_pyp5x")
+side_y_offset = -1.2
+fall_time = 0.2
+raise_time = 3.0
+is_front = true
+shutter_thud_sound = NodePath("shutter_thud_sound")
+shutter_slide_sound = NodePath("shutter_slide_sound")
+
+[node name="shutter_thud_sound" type="AudioStreamPlayer3D" parent="Structure/Shutters/front_shutter"]
+transform = Transform3D(-4.368489e-08, -1.521695e-09, 0.9999998, 0.6157303, 0.78795725, 2.8097144e-08, -0.78795725, 0.6157303, -3.3484877e-08, 5.9473244e-08, -2.2780278, -0.13536835)
+stream = ExtResource("3_pbryw")
+
+[node name="shutter_slide_sound" type="AudioStreamPlayer3D" parent="Structure/Shutters/front_shutter"]
+transform = Transform3D(-4.368489e-08, -1.521695e-09, 0.9999998, 0.6157303, 0.78795725, 2.8097144e-08, -0.78795725, 0.6157303, -3.3484877e-08, 5.9473244e-08, -2.2780278, -0.13536835)
+stream = ExtResource("4_f5sve")
+
+[node name="Base" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 0.099633574, 0, 0, 0, 1, -0.6656862, 0.8284671, -0.0010741949)
+mesh = SubResource("BoxMesh_pnw6c")
+skeleton = NodePath("")
+
+[node name="Terminal" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.92213887, -0.14081061, -0.36032245, 0.15095027, 0.98854136, 0, 0.35619363, -0.05439077, 0.93282783, -2.990843, 1.3827802, -0.44854596)
+mesh = SubResource("BoxMesh_n7vv1")
+skeleton = NodePath("")
+
+[node name="Roof" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.259, 3.017, 0)
+mesh = SubResource("BoxMesh_h8jyc")
+skeleton = NodePath("")
+
+[node name="RightWall" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.959, -1)
+mesh = SubResource("BoxMesh_p6ryh")
+skeleton = NodePath("")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.959, 1)
+mesh = SubResource("BoxMesh_ncwiu")
+skeleton = NodePath("")
+
+[node name="BonnetMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.93106854, 0.36484426, 0, -0.36484426, 0.93106854, 0, 0, 0, 1, -3.3205225, 1.5890373, 0.0004054606)
+mesh = SubResource("BoxMesh_f57vw")
+
+[node name="TopMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.6745987, 0.7381846, 0, -0.7381846, 0.6745987, 0, 0, 0, 1, -2.5019376, 2.9284244, 0)
+mesh = SubResource("BoxMesh_o3kli")
+
+[node name="RightBar" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.8438318, 0.5366075, 0, -0.5366075, 0.8438318, 0, 0, 0, 1, -2.8808217, 2.3993607, -0.94724226)
+mesh = SubResource("BoxMesh_0fkk3")
+
+[node name="LeftBar" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.8438318, 0.5366075, 0, -0.5366075, 0.8438318, 0, 0, 0, 1, -2.881, 2.399, 0.947)
+mesh = SubResource("BoxMesh_xj4sg")
+
+[node name="LowerBonnetMesh" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4444165, 0.982522, 0.007616192)
+mesh = SubResource("BoxMesh_q0m7k")
+
+[node name="LeftDoor" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6457076, 1.3256642, 1.0032227)
+mesh = SubResource("BoxMesh_pp06v")
+
+[node name="RightDoor" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.646, 1.326, -1)
+mesh = SubResource("BoxMesh_oa1vu")
+
+[node name="Column" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(0.37539944, 0.92686313, 0, -0.92686313, 0.37539944, 0, 0, 0, 1, -2.8192248, 1.8726466, 0.40237743)
+mesh = SubResource("CylinderMesh_vhv61")
+skeleton = NodePath("")
+
+[node name="SteeringPivot" type="Node3D" parent="Structure"]
+transform = Transform3D(0.37460664, 0.92718387, 0, -0.92718387, 0.37460664, 0, 0, 0, 1, -2.6989207, 1.9461747, 0.40051278)
+
+[node name="Wheel" type="MeshInstance3D" parent="Structure/SteeringPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.023765326, 0.026355028, 0.0018646419)
+mesh = SubResource("TorusMesh_n7vv1")
+skeleton = NodePath("")
+
+[node name="SteerTargetL" type="Node3D" parent="Structure/SteeringPivot/Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012107134, 0.025709748, 0.22499996)
+
+[node name="SteerTargetR" type="Node3D" parent="Structure/SteeringPivot/Wheel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011694908, 0.025905848, -0.225)
+
+[node name="Dashboard" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0230827, 1.8481972, 0)
+mesh = SubResource("BoxMesh_ibd8v")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structure/Dashboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09942031, -0.14726472, 0.85020465)
+mesh = SubResource("BoxMesh_vhv61")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structure"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1398628, 3.1191466, -0.5353155)
+mesh = SubResource("CylinderMesh_f57vw")
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="GreenLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5903215, 2.535693, 0.53838444)
+light_color = Color(0.07463672, 0.3382492, 3.3691526e-07, 1)
+omni_range = 0.8
+
+[node name="LeftHeadlight" type="SpotLight3D" parent="Lighting"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4909627, 1.3058314, 0.80339396)
+light_color = Color(0.88286704, 0.73182803, 0.5145867, 1)
+light_energy = 15.0
+light_indirect_energy = 0.2
+light_volumetric_fog_energy = 15.0
+spot_range = 50.0
+spot_angle = 50.0
+
+[node name="RightHeadlight" type="SpotLight3D" parent="Lighting"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5258393, 1.3058314, -0.830048)
+light_color = Color(0.88286704, 0.73182803, 0.5145867, 1)
+light_energy = 15.0
+light_indirect_energy = 0.2
+light_volumetric_fog_energy = 15.0
+spot_range = 50.0
+spot_angle = 50.0
+
+[node name="DoorLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7838215, 2.9332461, 0)
+light_energy = 0.1
+
+[node name="FrontLight" type="OmniLight3D" parent="Lighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5789962, 2.9332461, 0)
+light_energy = 0.08
+
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="Anemometer" parent="Interactables" instance=ExtResource("8_h8jyc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5327386, 2.2163036, -0.8765288)
+
+[node name="Anchor" parent="Interactables" node_paths=PackedStringArray("van") instance=ExtResource("10_f57vw")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.81890076, 2.2538834, 0.79660416)
+van = NodePath("../..")
+
+[node name="Radio" parent="Interactables" instance=ExtResource("9_t65kn")]
+transform = Transform3D(0.36032236, 0, 0.9328277, 0, 1, 0, -0.9328277, 0, 0.36032236, -2.9597614, 1.6354208, -0.44169405)
+
+[node name="Radar" type="Node3D" parent="Interactables"]
+transform = Transform3D(0.7660443, 0.17717622, 0.617887, 0, 0.96126145, -0.27563733, -0.6427875, 0.21115042, 0.73636913, -2.2368433, 2.5015762, -0.63212603)
+
+[node name="Radar" type="MeshInstance3D" parent="Interactables/Radar" node_paths=PackedStringArray("radar_viewport")]
+transform = Transform3D(0.8736193, -0.13412786, -0.46775925, 0.1341279, 0.99039817, -0.03348568, 0.46775943, -0.033485726, 0.8832212, -0.03816712, -0.0069260597, -0.024156094)
+mesh = SubResource("QuadMesh_13hv0")
+skeleton = NodePath("../..")
+script = ExtResource("12_lmbcp")
+radar_viewport = NodePath("SubViewport")
+
+[node name="SubViewport" type="SubViewport" parent="Interactables/Radar/Radar"]
+
+[node name="RadarScreen" parent="Interactables/Radar/Radar/SubViewport" instance=ExtResource("12_mqskd")]
+
+[node name="BlackScreen" type="MeshInstance3D" parent="Interactables/Radar"]
+transform = Transform3D(0.87361914, -0.13412783, -0.46775913, 0.13412791, 0.99039817, -0.03348568, 0.4677593, -0.03348568, 0.88322127, -0.037953258, -0.0059183836, -0.024709463)
+mesh = SubResource("QuadMesh_p6ryh")
+skeleton = NodePath("../..")
+
+[node name="Monitor" type="MeshInstance3D" parent="Interactables/Radar"]
+transform = Transform3D(0.8736193, -0.13412786, -0.46775925, 0.1341279, 0.99039817, -0.03348568, 0.46775943, -0.033485726, 0.8832212, -0.014362693, -0.005222082, -0.069103)
+mesh = SubResource("BoxMesh_lmbcp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interactables/Radar/Monitor"]
+transform = Transform3D(1, 0, 0, 0, 0.9486499, 0.31632796, 0, -0.31632796, 0.9486499, 0, 0.15072125, -0.107647896)
+mesh = SubResource("BoxMesh_ll6o0")
+
+[node name="IgnitionButton" type="MeshInstance3D" parent="Interactables" node_paths=PackedStringArray("button_mesh", "audio")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8428319, 1.848839, -0.09377943)
+mesh = SubResource("BoxMesh_ylapi")
+script = ExtResource("15_h8jyc")
+button_mesh = NodePath("Button")
+audio = NodePath("../../Audio/successful_ignition")
+
+[node name="ClickArea" type="Area3D" parent="Interactables/IgnitionButton"]
+collision_layer = 16
+script = ExtResource("13_t65kn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/IgnitionButton/ClickArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03253174, -0.00015258789, 0.00046151876)
+shape = SubResource("BoxShape3D_pw6em")
+
+[node name="Button" type="MeshInstance3D" parent="Interactables/IgnitionButton"]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.031341314, 0, 0.000333786)
+mesh = SubResource("CylinderMesh_3fm63")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Interactables/IgnitionButton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026166439, -0.026705384, 0)
+light_color = Color(0.019758865, 0.4126242, 1.2513996e-06, 1)
+light_energy = 0.08
+
+[node name="Shifter" parent="Interactables" node_paths=PackedStringArray("van") instance=ExtResource("16_p6ryh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.552905, 0.98689425, -0.17902327)
+van = NodePath("../..")
+
+[node name="Terminal" type="Node3D" parent="Interactables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40523237, 0, 0)
+script = ExtResource("9_etc3w")
+
+[node name="Monitor" type="CSGBox3D" parent="Interactables/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15625, 2.1512833, 0.81468385)
+size = Vector3(1.3125, 1, 0.030761719)
+
+[node name="ScreenFace" type="MeshInstance3D" parent="Interactables/Terminal" node_paths=PackedStringArray("screen_viewport")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.1550042, 2.1533303, 0.7987826)
+mesh = SubResource("QuadMesh_6shvx")
+script = ExtResource("17_h8jyc")
+screen_viewport = NodePath("SubViewport")
+
+[node name="SubViewport" type="SubViewport" parent="Interactables/Terminal/ScreenFace"]
+size = Vector2i(1024, 768)
+
+[node name="van_screen" parent="Interactables/Terminal/ScreenFace/SubViewport" instance=ExtResource("9_04dlc")]
+offset_left = -1.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = 1.0
+
+[node name="Back_Monitor" type="CSGBox3D" parent="Interactables/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15637207, 2.1494431, 0.87984776)
+size = Vector3(1.4089355, 1.0935059, 0.15771484)
+
+[node name="Keyboard" type="CSGBox3D" parent="Interactables/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07407427, 1.6161776, 0.6785565)
+size = Vector3(0.65319824, 0.052734375, 0.2828064)
+
+[node name="ClickArea" type="Area3D" parent="Interactables/Terminal"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07407427, 1.6161776, 0.6785565)
+collision_layer = 16
+script = ExtResource("13_t65kn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Terminal/ClickArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0022888184, 0.0002861023, 0.0121154785)
+shape = SubResource("BoxShape3D_6shvx")
+
+[node name="BackSlidingDoor" parent="Interactables" instance=ExtResource("19_h8jyc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9210978, 2.0916715, 0)
+
+[node name="FLWheel" type="VehicleWheel3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.64193463, 1.0260843)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 1.0
+wheel_rest_length = 0.4
+wheel_friction_slip = 3.5
+suspension_travel = 0.4
+suspension_stiffness = 50.0
+suspension_max_force = 15000.0
+damping_compression = 2.5
+damping_relaxation = 3.0
+
+[node name="FRWheel" type="VehicleWheel3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.64155066, -1.026)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 1.0
+wheel_rest_length = 0.4
+wheel_friction_slip = 3.5
+suspension_travel = 0.4
+suspension_stiffness = 50.0
+suspension_max_force = 15000.0
+damping_compression = 2.5
+damping_relaxation = 3.0
+
+[node name="BRWheel" type="VehicleWheel3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.64155066, -1.026)
+use_as_traction = true
+wheel_roll_influence = 1.0
+wheel_rest_length = 0.4
+wheel_friction_slip = 3.5
+suspension_travel = 0.4
+suspension_stiffness = 50.0
+suspension_max_force = 15000.0
+damping_compression = 2.5
+damping_relaxation = 3.0
+
+[node name="BLWheel" type="VehicleWheel3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.64193463, 1.0260843)
+use_as_traction = true
+wheel_roll_influence = 1.0
+wheel_rest_length = 0.4
+wheel_friction_slip = 3.5
+suspension_travel = 0.4
+suspension_stiffness = 50.0
+suspension_max_force = 15000.0
+damping_compression = 2.5
+damping_relaxation = 3.0
+
+[node name="driver_camera" type="Camera3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2865431, 2.3048959, 0.33949423)
+script = ExtResource("4_41kux")
+is_driver_camera = true
+
+[node name="RayCast3D" type="RayCast3D" parent="driver_camera"]
+transform = Transform3D(1, 0, 3.821371e-15, 3.821371e-15, 4.371139e-08, -1, 0, 1, 4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -2, 0)
+collision_mask = 16
+hit_from_inside = true
+collide_with_areas = true
+
+[node name="HandManager" type="Node3D" parent="driver_camera" node_paths=PackedStringArray("right_hand", "left_hand")]
+script = ExtResource("16_n7vv1")
+right_hand = NodePath("right_hand")
+left_hand = NodePath("left_hand")
+
+[node name="left_hand" type="MeshInstance3D" parent="driver_camera/HandManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, -0.5, -0.39999986)
+mesh = SubResource("SphereMesh_h8jyc")
+skeleton = NodePath("../..")
+
+[node name="right_hand" type="MeshInstance3D" parent="driver_camera/HandManager"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.5, -0.4000001)
+mesh = SubResource("SphereMesh_h8jyc")
+skeleton = NodePath("../..")
+
+[node name="Seat" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8319781, 0, 0)
+
+[node name="LowerBack" type="CSGBox3D" parent="Seat"]
+transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -2.8805428, 1.6248243, 0.40500563)
+size = Vector3(0.23977041, 111.35081, 0.5915772)
+
+[node name="HeadRest" type="CSGBox3D" parent="Seat"]
+transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -2.8805428, 2.3613796, 0.3995841)
+size = Vector3(0.23977041, 29.449783, 0.3333191)
+
+[node name="Bottom" type="CSGBox3D" parent="Seat"]
+transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -3.1636183, 1.2274368, 0.40256423)
+size = Vector3(0.80592036, 26.466938, 0.59646)
+
+[node name="exit_seat_point" type="Node3D" parent="Seat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8981159, 1.9746696, -0.13003965)
+
+[node name="Particles" type="Node3D" parent="."]
+
+[node name="ParticleBarrier" type="GPUParticlesCollisionBox3D" parent="Particles"]
+transform = Transform3D(0.6260188, -0.7798081, 0, 0.7798081, 0.6260188, 0, 0, 0, 1, -3.1882453, 2.427362, 0)
+size = Vector3(2, 0.9081421, 2)
+
+[node name="ParticleBarrier2" type="GPUParticlesCollisionBox3D" parent="Particles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52576923, 3.3488991, 0.011280417)
+size = Vector3(5.4823017, 5.050976, 2.269165)
+
+[node name="Right Wall" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7635416, 1.9745605, -1.0015229)
+shape = SubResource("BoxShape3D_73gqn")
+
+[node name="Left Wall" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7609329, 1.9745605, 0.98483133)
+shape = SubResource("BoxShape3D_ewbuq")
+
+[node name="Roof" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2720375, 2.996966, -0.0024352074)
+shape = SubResource("BoxShape3D_pbryw")
+
+[node name="Front" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.7923429, 0.610076, 0, -0.610076, 0.7923429, 0, 0, 0, 1, -2.9362433, 2.2625828, 0.0025634766)
+shape = SubResource("BoxShape3D_f5sve")
+
+[node name="Audio" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9173553, 1.6711628, 0)
+
+[node name="successful_ignition" type="AudioStreamPlayer3D" parent="Audio"]
+stream = ExtResource("25_ncwiu")
+pitch_scale = 0.9
+
+[node name="engine_hum" type="AudioStreamPlayer3D" parent="Audio"]
+stream = ExtResource("26_f57vw")
+volume_db = -30.0
+
+[node name="InteriorArea3D" type="Area3D" parent="."]
+collision_layer = 32
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteriorArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6953888, 1.9135742, -0.017730713)
+shape = SubResource("BoxShape3D_mqskd")
+
+[node name="Floor" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6754761, 0.8320798, -0.0029907227)
+shape = SubResource("BoxShape3D_pyp5x")
+
+[node name="DoorArea3D" type="Area3D" parent="." node_paths=PackedStringArray("van_area3d", "pos_node") groups=["interactive_objects"]]
+collision_layer = 16
+script = ExtResource("24_p6ryh")
+van_area3d = NodePath("../InteriorArea3D")
+pos_node = NodePath("PosNode")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6407012, 2.0432968, -0.012420654)
+shape = SubResource("BoxShape3D_h8jyc")
+
+[node name="PosNode" type="Node3D" parent="DoorArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4192878, 1.8948637, 0)
+
+[node name="DriveArea3D" type="Area3D" parent="." node_paths=PackedStringArray("van_area3d") groups=["interactive_objects"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.476565, 1.4092753, 0.43477666)
+collision_layer = 16
+script = ExtResource("25_f57vw")
+van_area3d = NodePath("../InteriorArea3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DriveArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08306885, 0.52297974, -0.19311523)
+shape = SubResource("BoxShape3D_p6ryh")
+
+[connection signal="body_entered" from="InteriorArea3D" to="." method="_on_interior_body_entered"]
+[connection signal="body_exited" from="InteriorArea3D" to="." method="_on_interior_body_exited"]

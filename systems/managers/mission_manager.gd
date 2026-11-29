@@ -21,7 +21,7 @@ func _ready() -> void:
 	var width = image.get_width()
 	var height = image.get_height()
 			
-	var missions = make_missions("r", 2)
+	var missions = make_missions("r", 4)
 	for mission in missions:
 		
 		# Flat button
@@ -135,16 +135,17 @@ func make_missions(type: String, amount: int): # Type either "rural", "suburban"
 			width += randf_range(-10, 10) if level != 0 else randf_range(-4, 4)
 			
 			# Biome
-			biome_int = randi_range(0, 0)
-			if biome_int == 0:
-				biome = "Rural"
+			biome_int = randi_range(0, 1)
+			match biome_int:
+				0: biome = "Great Plains"
+				1: biome = "Coastline"
 			
 			# Danger Level
 			
 			danger_rating = 0
 			danger_rating += level * 15
 			danger_rating += roundi(centre_wind_speed / 15)
-			danger_rating += 5 if biome == "Rural" else 10
+			danger_rating += 5 if biome == "Great Plains" else 10
 			
 			# Base Pay
 			

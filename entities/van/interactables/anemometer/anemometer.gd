@@ -3,7 +3,6 @@ extends CSGBox3D
 @export var gauge_label: Label3D
 @export var record_label: Label3D
 
-@onready var button_mesh = $Button
 @export var storm_radius: float = 50.0
 @export var max_wind_speed: float = 150.0
 @export var ambient_wind_speed: float = 10.0
@@ -17,6 +16,8 @@ extends CSGBox3D
 @export var l_mesh1: MeshInstance3D
 @export var l_mesh2: MeshInstance3D
 @export var l_mesh3: MeshInstance3D
+
+@export var beep_sound: AudioStreamPlayer3D
 
 var m1
 var m2
@@ -99,10 +100,10 @@ func _process(delta):
 	elif cycles > 1 and cycles < 2:
 		set_lights(1)
 		set_height(1)
-	elif cycles > 2 and cycles < 3:
+	elif cycles > 2 and cycles < 2.75:
 		set_lights(2)
 		set_height(2)
-	elif cycles == 3:
+	elif cycles > 2.75:
 		set_lights(3)
 		set_height(3)
 	
@@ -131,6 +132,8 @@ func flash_record_label():
 
 func record_packet():
 	
+	beep_sound.play()
+	
 	var tornado = get_tree().get_nodes_in_group("tornado")
 	
 	if tornado.size() > 0:
@@ -150,7 +153,6 @@ func record_packet():
 	
 	if anemometer != null:
 		append_packet("wind_speed", str(snapped(anemometer.current_wind_speed, 0.01)))
-		print(GameManager.collected_packets)
 		
 	flash_record_label()
 

@@ -3,6 +3,7 @@ extends Control
 @export var van_speed_label: Label
 @export var wind_speed_label: Label
 @export var van_position_label: Label
+@export var fps_label: Label
 @export var line_edit: LineEdit
 
 var console_active: bool = false
@@ -23,6 +24,8 @@ func _process(_delta: float) -> void:
 		van_position_label.text = "Van Position: " + str(van.global_position.round())
 	if anemometer != null:
 		wind_speed_label.text = "Wind Speed: " + str(anemometer.current_wind_speed) + " m/s"
+	
+	fps_label.text = "FPS: " + str(GameManager.current_fps)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("open_console"):

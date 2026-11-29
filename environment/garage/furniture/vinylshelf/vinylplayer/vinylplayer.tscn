@@ -30,7 +30,7 @@ script = ExtResource("4_nss2a")
 play_button = NodePath("../PlayButton")
 vinyl_mesh = NodePath("VinylMesh")
 
-[node name="ClickArea" type="Area3D" parent="Platter" index="0"]
+[node name="ClickArea" type="Area3D" parent="Platter" index="0" groups=["grippable_objects"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030267552, -0.030348172, -0.038199354)
 collision_layer = 16
 script = ExtResource("4_46lek")
@@ -49,7 +49,7 @@ spindle = NodePath("../Spindle")
 platter = NodePath("../Platter")
 audio_player = NodePath("../Speakers/AudioStreamPlayer3D")
 
-[node name="ClickArea" type="Area3D" parent="PlayButton" index="0"]
+[node name="ClickArea" type="Area3D" parent="PlayButton" index="0" groups=["grippable_objects"]]
 collision_layer = 16
 script = ExtResource("4_46lek")
 

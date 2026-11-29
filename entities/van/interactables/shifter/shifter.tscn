@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dnu7xreaknkeg"]
+[gd_scene format=3 uid="uid://dnu7xreaknkeg"]
 
 [ext_resource type="Script" uid="uid://1x4tg5341e86" path="res://entities/van/interactables/shifter/gear_shift.gd" id="1_oiia2"]
 [ext_resource type="Material" uid="uid://iuxn0jxx3hxk" path="res://entities/van/textures/grey_mat.tres" id="2_n0ncs"]
@@ -15,35 +15,34 @@ size = Vector3(0.1, 0.3, 0.1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_otdp0"]
 size = Vector3(0.116, 0.32320556, 0.128)
 
-[node name="Shifter" type="Node3D" node_paths=PackedStringArray("stick_node")]
+[node name="Shifter" type="Node3D" unique_id=1012338894 node_paths=PackedStringArray("stick_node")]
 script = ExtResource("1_oiia2")
 stick_node = NodePath("Stick")
 
-[node name="Base" type="MeshInstance3D" parent="."]
+[node name="Base" type="MeshInstance3D" parent="." unique_id=1786855343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.070070684, 0, 0)
 mesh = SubResource("BoxMesh_6qet7")
 
-[node name="Label3D" type="Label3D" parent="Base"]
+[node name="Label3D" type="Label3D" parent="Base" unique_id=543219200]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.058921546, 0.102000475, 0)
 text = "P
-
 R
-
 D"
 font_size = 12
+line_spacing = 20.0
 
-[node name="Stick" type="MeshInstance3D" parent="."]
+[node name="Stick" type="MeshInstance3D" parent="." unique_id=1571922887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25246003, 0)
 mesh = SubResource("BoxMesh_j40ux")
 
-[node name="LinearDragComponent" type="Node3D" parent="Stick"]
+[node name="LinearDragComponent" type="Node3D" parent="Stick" unique_id=873094628]
 script = ExtResource("3_oiia2")
 is_vertical = false
 
-[node name="ClickArea" type="Area3D" parent="Stick/LinearDragComponent"]
+[node name="ClickArea" type="Area3D" parent="Stick/LinearDragComponent" unique_id=638066896 groups=["grippable_objects"]]
 collision_layer = 16
 script = ExtResource("4_n0ncs")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stick/LinearDragComponent/ClickArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stick/LinearDragComponent/ClickArea" unique_id=1432908786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9591064e-05, 0.0002014041, 0.0022888184)
 shape = SubResource("BoxShape3D_otdp0")

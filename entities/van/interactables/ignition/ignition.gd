@@ -6,7 +6,14 @@ extends MeshInstance3D
 func _ready() -> void:
 	#set_meta("left_hand", true)
 	set_meta("right_hand", true)
-
+	
+	await get_tree().create_timer(0.1).timeout
+	
+	if GameManager.van_initial_ignition_state:
+		GameManager.engine_on = true
+	elif GameManager.van_initial_ignition_state == false:
+		GameManager.engine_on = false
+		
 func on_interact():
 	print("Ignition: Interact")
 	

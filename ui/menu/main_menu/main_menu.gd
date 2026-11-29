@@ -57,6 +57,8 @@ func _on_start_button_pressed() -> void:
 	transition()
 	await stop_audio()
 	
+	GameManager.garage_entry_state = "from_menu"
+	
 	FadeTransition.transition_to_scene("res://environment/garage/garage.tscn", false)
 
 func _on_exit_button_pressed() -> void:

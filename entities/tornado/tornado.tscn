@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://ydc5xlsxifba"]
+[gd_scene format=3 uid="uid://ydc5xlsxifba"]
 
 [ext_resource type="Script" uid="uid://b7rnaf3j1f6ai" path="res://entities/tornado/tornado_manager.gd" id="1_7jxaq"]
 [ext_resource type="PackedScene" uid="uid://yxjjftmr23my" path="res://environment/terrain/props/rural/cornstalk/cornstalk_rigidbody.tscn" id="2_mdjqp"]
@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://dfqdqy01u2yqs" path="res://entities/tornado/lightning/lightning_lighting.tscn" id="4_vctls"]
 [ext_resource type="AudioStream" uid="uid://cermubpyr54dm" path="res://entities/tornado/audio/wall_wind.mp3" id="6_yxxy5"]
 [ext_resource type="Texture2D" uid="uid://dsql8w2tugo06" path="res://entities/tornado/smoke.jpg" id="8_2nqqh"]
-[ext_resource type="Script" uid="uid://slc4hll4346n" path="res://environment/sky/rotating_sky.gd" id="9_g5iue"]
 [ext_resource type="AudioStream" uid="uid://dlek6ydwy4sjl" path="res://entities/tornado/audio/waterfall.mp3" id="10_dchbo"]
 [ext_resource type="AudioStream" uid="uid://yuxt0hqunauw" path="res://entities/tornado/audio/jet_engine.mp3" id="11_cowwa"]
 
@@ -57,62 +56,63 @@ cap_bottom = false
 height = 150.0
 radius = 50.0
 
-[node name="Tornado" type="Node3D"]
+[node name="Tornado" type="Node3D" unique_id=1854484624 node_paths=PackedStringArray("main_audio_node")]
 script = ExtResource("1_7jxaq")
 tornado_environment = SubResource("Environment_rub1b")
+main_audio_node = NodePath("Audio")
 rigidbody_corn_scene = ExtResource("2_mdjqp")
 pickup_radius = 25.0
 
-[node name="VortexParticles" parent="." instance=ExtResource("2_shahy")]
+[node name="VortexParticles" parent="." unique_id=1787405 instance=ExtResource("2_shahy")]
 
-[node name="Updraft" type="Area3D" parent="."]
+[node name="Updraft" type="Area3D" parent="." unique_id=1271348028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32.961807, 0)
+collision_mask = 255
 gravity_point_unit_distance = 1000.0
 script = ExtResource("3_3gxx4")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Updraft"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Updraft" unique_id=1425163604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 500, 0)
 shape = SubResource("CylinderShape3D_shahy")
 
-[node name="lightning_spawner" type="Node3D" parent="."]
+[node name="lightning_spawner" type="Node3D" parent="." unique_id=784849363]
 script = ExtResource("4_2nlrq")
 lightning_scene = ExtResource("4_vctls")
 
-[node name="WallCloudFiller" type="MeshInstance3D" parent="."]
+[node name="WallCloudFiller" type="MeshInstance3D" parent="." unique_id=127942484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 288.10248, 0)
 mesh = SubResource("CylinderMesh_c1uv1")
-script = ExtResource("9_g5iue")
 
-[node name="FunnelFiller" type="MeshInstance3D" parent="."]
+[node name="FunnelFiller" type="MeshInstance3D" parent="." unique_id=1744440865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 154.86865, 0)
 visible = false
 mesh = SubResource("CylinderMesh_ido5e")
-script = ExtResource("9_g5iue")
 
-[node name="Audio" type="Node3D" parent="."]
+[node name="Audio" type="Node3D" parent="." unique_id=1367238559]
 
-[node name="Wall" type="Node3D" parent="Audio"]
+[node name="Wall" type="Node3D" parent="Audio" unique_id=1271026958]
 
-[node name="WallWind" type="AudioStreamPlayer3D" parent="Audio/Wall"]
+[node name="WallWind" type="AudioStreamPlayer3D" parent="Audio/Wall" unique_id=354733825]
 stream = ExtResource("6_yxxy5")
 volume_db = 5.0
-unit_size = 50.0
+unit_size = 60.0
 max_db = 6.0
 autoplay = true
 max_distance = 1500.0
 bus = &"Tornado"
 
-[node name="Waterfall" type="AudioStreamPlayer3D" parent="Audio/Wall"]
+[node name="Waterfall" type="AudioStreamPlayer3D" parent="Audio/Wall" unique_id=795475187]
 stream = ExtResource("10_dchbo")
 volume_db = 5.0
-unit_size = 50.0
+unit_size = 60.0
 max_db = 6.0
 autoplay = true
 max_distance = 1500.0
 bus = &"Tornado"
 
-[node name="Inner" type="Node3D" parent="Audio"]
+[node name="Inner" type="Node3D" parent="Audio" unique_id=954759017]
 
-[node name="JetEngine" type="AudioStreamPlayer3D" parent="Audio/Inner"]
+[node name="JetEngine" type="AudioStreamPlayer3D" parent="Audio/Inner" unique_id=532645890]
 stream = ExtResource("11_cowwa")
 volume_db = 4.0
 unit_size = 50.0
@@ -121,15 +121,14 @@ autoplay = true
 max_distance = 1500.0
 bus = &"Tornado"
 
-[node name="DarknessWall" type="MeshInstance3D" parent="."]
+[node name="DarknessWall" type="MeshInstance3D" parent="." unique_id=984601238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, 0)
 mesh = SubResource("CylinderMesh_k2whf")
-script = ExtResource("9_g5iue")
 
-[node name="InnerWindWall" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 75, 0)
+[node name="InnerWindWall" type="Area3D" parent="." unique_id=754748817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 36.560028, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="InnerWindWall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InnerWindWall" unique_id=507858081]
 shape = SubResource("CylinderShape3D_rub1b")
 
 [connection signal="area_entered" from="Updraft" to="Updraft" method="_on_area_entered"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://br4eipneryxkk"]
+[gd_scene format=3 uid="uid://br4eipneryxkk"]
 
 [ext_resource type="AudioStream" uid="uid://bbany7wphdd14" path="res://entities/tornado/lightning/lightning.mp3" id="1_e4vbs"]
 [ext_resource type="Script" uid="uid://6qt5qi02flpg" path="res://entities/tornado/lightning/lightning.gd" id="1_o17i0"]
@@ -18,7 +18,7 @@ radius = 50.0
 
 [sub_resource type="ImmediateMesh" id="ImmediateMesh_o17i0"]
 
-[node name="LightningStrike" type="Node3D" node_paths=PackedStringArray("mesh_instance", "audio", "light")]
+[node name="LightningStrike" type="Node3D" unique_id=259770761 node_paths=PackedStringArray("mesh_instance", "audio", "light")]
 script = ExtResource("1_o17i0")
 mesh_instance = NodePath("Strike")
 lightning_material = SubResource("StandardMaterial3D_x6wmr")
@@ -26,24 +26,27 @@ audio = NodePath("AudioStreamPlayer3D")
 height = 600
 light = NodePath("OmniLight3D")
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=455713768]
 stream = ExtResource("1_e4vbs")
-volume_db = 12.0
+volume_db = 20.0
+unit_size = 18.0
+bus = &"Tornado"
 
-[node name="EMPRange" type="Area3D" parent="."]
+[node name="EMPRange" type="Area3D" parent="." unique_id=691586002]
 script = ExtResource("3_x6wmr")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="EMPRange"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EMPRange" unique_id=1566750339]
 shape = SubResource("CylinderShape3D_wm1w6")
 
-[node name="Strike" type="MeshInstance3D" parent="."]
+[node name="Strike" type="MeshInstance3D" parent="." unique_id=689757262]
 mesh = SubResource("ImmediateMesh_o17i0")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="."]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1269677260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 150, 0)
 light_color = Color(0.77254903, 1, 1, 1)
 light_energy = 75.0
 light_volumetric_fog_energy = 150.0
 omni_range = 2000.0
+omni_shadow_mode = 0
 
 [connection signal="body_entered" from="EMPRange" to="EMPRange" method="_on_body_entered"]

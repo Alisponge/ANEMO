@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://pxoheeu0ed8f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_58pah"]
+albedo_color = Color(2.256129e-07, 0.1331796, 0.13317958, 1)
+metallic = 0.14
+metallic_specular = 1.0
+roughness = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_eewsb"]
+material = SubResource("StandardMaterial3D_58pah")
+
+[node name="SeaMesh" type="MeshInstance3D" unique_id=252685878]
+mesh = SubResource("BoxMesh_eewsb")

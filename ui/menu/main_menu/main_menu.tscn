@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://n771snm3217"]
+[gd_scene format=3 uid="uid://n771snm3217"]
 
 [ext_resource type="Script" uid="uid://n58npc6vn5jq" path="res://ui/menu/main_menu/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Shader" uid="uid://djhqbojmeh5dr" path="res://ui/menu/crt_shader.gdshader" id="2_or6mk"]
@@ -40,7 +40,7 @@ content_margin_left = 32.0
 content_margin_left = 32.0
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uunqu"]
-sky_top_color = Color(0, 0, 0, 1)
+sky_top_color = Color(0, 0.023529412, 0.08235294, 1)
 sky_horizon_color = Color(0.005609612, 0.07180574, 0.12077113, 1)
 sky_curve = 0.09
 sky_energy_multiplier = 0.8
@@ -94,7 +94,7 @@ billboard_mode = 2
 material = SubResource("StandardMaterial3D_4fet3")
 size = Vector2(0.01, 0.1)
 
-[node name="MainMenu" type="Node3D" node_paths=PackedStringArray("button_hover_stream", "button_container", "transition_panel", "settings_panel", "shader", "menu_hum")]
+[node name="MainMenu" type="Node3D" unique_id=272186585 node_paths=PackedStringArray("button_hover_stream", "button_container", "transition_panel", "settings_panel", "shader", "menu_hum")]
 script = ExtResource("1_l6cm7")
 lightning_strike = ExtResource("2_uunqu")
 button_hover_stream = NodePath("HUD/Audio/ButtonHover")
@@ -104,9 +104,9 @@ settings_panel = NodePath("HUD/SettingsPanel")
 shader = NodePath("HUD/Shader/ColorRect")
 menu_hum = NodePath("HUD/Audio/MenuHum")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1777092924]
 
-[node name="CornerBars" type="TextureRect" parent="HUD"]
+[node name="CornerBars" type="TextureRect" parent="HUD" unique_id=954824094]
 modulate = Color(1, 1, 1, 0.29411766)
 anchors_preset = 15
 anchor_right = 1.0
@@ -116,10 +116,10 @@ grow_vertical = 2
 texture = ExtResource("3_yc8k7")
 expand_mode = 1
 
-[node name="Shader" type="CanvasLayer" parent="HUD"]
+[node name="Shader" type="CanvasLayer" parent="HUD" unique_id=629868772]
 layer = 100
 
-[node name="ColorRect" type="ColorRect" parent="HUD/Shader"]
+[node name="ColorRect" type="ColorRect" parent="HUD/Shader" unique_id=1680813784]
 material = SubResource("ShaderMaterial_gvx18")
 anchors_preset = 15
 anchor_right = 1.0
@@ -128,7 +128,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="BlackBackground" type="ColorRect" parent="HUD"]
+[node name="BlackBackground" type="ColorRect" parent="HUD" unique_id=720459760]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -137,7 +137,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD"]
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=832764819]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -148,12 +148,12 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="TitleAndButtonContainer" type="VBoxContainer" parent="HUD/MarginContainer"]
+[node name="TitleAndButtonContainer" type="VBoxContainer" parent="HUD/MarginContainer" unique_id=230192393]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="Title" type="Label" parent="HUD/MarginContainer/TitleAndButtonContainer"]
+[node name="Title" type="Label" parent="HUD/MarginContainer/TitleAndButtonContainer" unique_id=1092535530]
 layout_mode = 2
 theme_override_constants/line_spacing = 3
 theme_override_constants/paragraph_spacing = 10
@@ -161,7 +161,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_4aijq")
 text = "ANEMO"
 label_settings = SubResource("LabelSettings_uunqu")
 
-[node name="StartButton" type="Button" parent="HUD/MarginContainer/TitleAndButtonContainer"]
+[node name="StartButton" type="Button" parent="HUD/MarginContainer/TitleAndButtonContainer" unique_id=1679078892]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxEmpty_or6mk")
@@ -170,7 +170,7 @@ theme_override_styles/hover = ExtResource("3_gvx18")
 text = " > > > START "
 alignment = 0
 
-[node name="SettingsButton" type="Button" parent="HUD/MarginContainer/TitleAndButtonContainer"]
+[node name="SettingsButton" type="Button" parent="HUD/MarginContainer/TitleAndButtonContainer" unique_id=679165475]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxEmpty_yc8k7")
@@ -179,7 +179,7 @@ theme_override_styles/hover = ExtResource("3_gvx18")
 text = " > > > SETTINGS"
 alignment = 0
 
-[node name="ExitButton" type="Button" parent="HUD/MarginContainer/TitleAndButtonContainer"]
+[node name="ExitButton" type="Button" parent="HUD/MarginContainer/TitleAndButtonContainer" unique_id=2066003938]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxEmpty_4gkdq")
@@ -188,29 +188,29 @@ theme_override_styles/hover = ExtResource("3_gvx18")
 text = "> > > EXIT"
 alignment = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer" unique_id=1587981424]
 layout_mode = 2
 mouse_filter = 2
 alignment = 2
 
-[node name="Label" type="Label" parent="HUD/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="HUD/MarginContainer/VBoxContainer" unique_id=323839491]
 layout_mode = 2
 text = "Version 0.0-prealpha"
 
-[node name="Audio" type="Node" parent="HUD"]
+[node name="Audio" type="Node" parent="HUD" unique_id=943898066]
 
-[node name="ButtonHover" type="AudioStreamPlayer" parent="HUD/Audio"]
+[node name="ButtonHover" type="AudioStreamPlayer" parent="HUD/Audio" unique_id=1323799742]
 stream = ExtResource("7_4fet3")
 volume_db = -25.0
 
-[node name="MenuHum" type="AudioStreamPlayer" parent="HUD/Audio"]
+[node name="MenuHum" type="AudioStreamPlayer" parent="HUD/Audio" unique_id=1395605015]
 stream = ExtResource("8_wbe2a")
 volume_db = -15.0
 autoplay = true
 
-[node name="SettingsPanel" parent="HUD" instance=ExtResource("9_8tkfl")]
+[node name="SettingsPanel" parent="HUD" unique_id=2020213667 instance=ExtResource("9_8tkfl")]
 
-[node name="TransitionPanel" type="ColorRect" parent="HUD"]
+[node name="TransitionPanel" type="ColorRect" parent="HUD" unique_id=985722862]
 z_index = 4096
 offset_left = -2877.0
 offset_top = -478.0
@@ -218,13 +218,13 @@ offset_right = -1.0
 offset_bottom = 1231.0
 color = Color(0.101960786, 0.101960786, 0.101960786, 1)
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1036617605]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=828473049]
 environment = SubResource("Environment_yc8k7")
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="."]
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1684597168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91865623, 1.5329456)
 amount = 2000
 lifetime = 5.0

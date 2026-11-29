@@ -36,7 +36,7 @@ skeleton = NodePath("../../../..")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19162096, 0.1310615)
 script = ExtResource("2_pp0il")
 
-[node name="ClickArea" type="Area3D" parent="Pivot/LinearDragComponent"]
+[node name="ClickArea" type="Area3D" parent="Pivot/LinearDragComponent" groups=["grippable_objects"]]
 collision_layer = 16
 script = ExtResource("3_odbkt")
 

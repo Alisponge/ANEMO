@@ -1,10 +1,10 @@
-[gd_scene load_steps=16 format=3 uid="uid://du6vlcqvmyj7i"]
+[gd_scene format=3 uid="uid://du6vlcqvmyj7i"]
 
 [ext_resource type="Script" uid="uid://dr30mf45otv5d" path="res://entities/vortex/vortex_manager.gd" id="1_42ety"]
 [ext_resource type="PackedScene" uid="uid://d0pb67illka70" path="res://entities/tornado/vfx/vortex_particles.tscn" id="3_fxdoh"]
 [ext_resource type="Script" uid="uid://djc44lwb1jlnd" path="res://entities/tornado/storm_updraft.gd" id="4_e5d8x"]
 [ext_resource type="Texture2D" uid="uid://dsql8w2tugo06" path="res://entities/tornado/smoke.jpg" id="7_bx881"]
-[ext_resource type="Script" uid="uid://slc4hll4346n" path="res://environment/sky/rotating_sky.gd" id="8_ii0ko"]
+[ext_resource type="Script" uid="uid://slc4hll4346n" path="res://environment/sky/border.gd" id="8_ii0ko"]
 [ext_resource type="AudioStream" uid="uid://cermubpyr54dm" path="res://entities/tornado/audio/wall_wind.mp3" id="9_gbtkf"]
 [ext_resource type="AudioStream" uid="uid://dlek6ydwy4sjl" path="res://entities/tornado/audio/waterfall.mp3" id="10_u0uln"]
 [ext_resource type="AudioStream" uid="uid://yuxt0hqunauw" path="res://entities/tornado/audio/jet_engine.mp3" id="11_xtupq"]

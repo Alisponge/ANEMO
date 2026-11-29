@@ -14,7 +14,9 @@ extends VehicleBody3D
 @onready var driver_camera: Camera3D = $driver_camera
 
 @export_category("Audio")
+@export var listener: AudioListener3D
 @export var engine_hum_audio: AudioStreamPlayer3D
+@export var roof_rain_audio: AudioStreamPlayer3D
 
 @export_category("Other")
 @export var hand_manager: Node3D
@@ -32,6 +34,13 @@ var tornado
 
 func _ready() -> void:
 	
+	if get_tree().current_scene.name != "MainRoom":
+		roof_rain_audio.queue_free() # Delete the rain
+	else:
+		roof_rain_audio.play()
+	
+	GameManager.death_reason = ""
+	
 	GameManager.disable_electronics.connect(disable_electronics)
 	GameManager.accepted_mission.connect(accepted_mission)
 	
@@ -42,15 +51,34 @@ func _ready() -> void:
 	anemometer = get_tree().get_first_node_in_group("anemometer")
 	tornado = get_tree().get_first_node_in_group("tornado")
 	
-	disable_electronics()
+	if GameManager.garage_entry_state != "default":
+		match GameManager.garage_entry_state:
+			"from_menu":
+				GameManager.van_initial_ignition_state = false
+			"from_mission_failure":
+				GameManager.van_initial_ignition_state = true
+			"from_mission_success":
+				GameManager.van_initial_ignition_state = true
+			_:
+				print("VAN: No entry state set")
+	elif get_tree().current_scene.name == "MainRoom":
+		GameManager.van_initial_ignition_state = true
+	
+	
+	if GameManager.van_initial_ignition_state:
+		start_engine()
+	else:
+		disable_electronics()
+		
 	raise_elevator()
+	
+	
 	
 # Delayed Elevator Raising
 
 func raise_elevator() -> void:
 	await get_tree().create_timer(5.0).timeout
 	GameManager.raise_elevator.emit()
-
 
 func start_engine():
 	enable_electronics()
@@ -62,20 +90,28 @@ func accepted_mission() -> void:
 	brake = 0.0
 	sleeping = false
 
-func enable_electronics() -> void:
-	await get_tree().create_timer(randf_range(1, 2)).timeout
-	for light in electronics:
-		await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
-		light.visible = true
+func enable_electronics(is_flickering: bool = true) -> void:
+	if is_flickering:
+		await get_tree().create_timer(randf_range(1, 2)).timeout
+		for light in electronics:
+			await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
+			light.visible = true
+	else:
+		for light in electronics:
+			light.visible = true
 
-func disable_electronics() -> void:
-	for light in electronics:
-		light.visible = false
-		await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
-		light.visible = true
-		await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
-		light.visible = false
-
+func disable_electronics(is_flickering: bool = true) -> void:
+	if is_flickering:
+		for light in electronics:
+			light.visible = false
+			await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
+			light.visible = true
+			await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
+			light.visible = false
+	else:
+		for light in electronics:
+			light.visible = false
+		
 func play_engine_hum() -> void:
 	await get_tree().create_timer(randf_range(0.7, 1)).timeout
 	engine_hum_audio.play()
@@ -88,8 +124,9 @@ func _physics_process(delta):
 	# Death
 	
 	if velocity_change > fatal_crash_threshold:
-		if GameManager.is_inside_van:
-			GameManager.game_over.emit("Severe crash")
+		if GameManager.is_inside_van and GameManager.death_reason == "":
+			GameManager.death_reason = "severe crash"
+			GameManager.game_over.emit("severe crash")
 	
 	previous_velocity = current_velocity
 	
@@ -141,7 +178,7 @@ func _physics_process(delta):
 				engine_force = 0.0
 				brake = 0.0
 			
-		var current_speed = linear_velocity.length()
+		var current_speed = Vector2(linear_velocity.x, linear_velocity.z).length()
 		var gear_curve = fmod(current_speed, 10.0)
 		
 		engine_hum_audio.pitch_scale = remap(gear_curve, 0.0, 10.0, 0.85, 1.3)
@@ -171,6 +208,17 @@ func extract_to_garage() -> void:
  
 func enter_seat(player_node: Node3D):
 	
+	GameManager.is_inside_van = true
+	listener.make_current()
+	
+	# Set driver camera properties
+	
+	if player_node.camera and driver_camera:
+		driver_camera.crosshair_dot = player_node.camera.crosshair_dot
+		driver_camera.crosshair_hand = player_node.camera.crosshair_hand
+		driver_camera.crosshair_closed_hand = player_node.camera.crosshair_closed_hand
+		driver_camera.interaction_label = player_node.camera.interaction_label
+	
 	sleeping = false
 	
 	current_driver = player_node
@@ -190,11 +238,8 @@ func enter_seat(player_node: Node3D):
 		player_node.crouching_shape.set_deferred("disabled", true)
 		
 	driver_camera.make_current()
-	#driver_camera.get_node("AudioListener3D").make_current()
+	driver_camera.get_node("AudioListener3D").make_current()
 	
-	var player_listener = player_node.find_child("*AudioListener3D*", true, false)
-	if player_listener:
-		player_listener.clear_current()
 
 func exit_seat():
 	if not current_driver:
@@ -240,5 +285,7 @@ func _on_interior_body_entered(body: Node3D) -> void:
 
 func _on_interior_body_exited(body: Node3D) -> void:
 	if body is CharacterBody3D:
+		if is_being_driven and body == current_driver:
+			return
 		GameManager.is_inside_van = false
 		print("PLAYER: Exited van")

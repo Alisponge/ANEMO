@@ -1,5 +1,6 @@
 extends Node3D
 
+@export_category("Factors")
 @export var tornado_speed: float = 5
 @export var tornado_speed_variance: float = 2
 @export var radius: int = 500
@@ -10,7 +11,17 @@ var targetPosition: Vector3
 var standard_environment: Environment
 @export var tornado_environment: Environment
 
+@export_category("Audio")
+@export var main_audio_node: Node3D
+
+@export_category("Pickups")
+@export var rigidbody_corn_scene: PackedScene
+@export var pickup_radius: float = 50
+
 func _ready() -> void:
+	
+	if get_tree().current_scene.name == "player_hub":
+		main_audio_node.queue_free()
 	
 	add_to_group("tornado")
 	targetPosition = _get_target_position()
@@ -49,8 +60,6 @@ func _physics_process(delta: float) -> void:
 
 # Debris
 
-@export var rigidbody_corn_scene: PackedScene
-@export var pickup_radius: float = 50
 
 func pickup_corn() -> void:
 	var crop_nodes = get_tree().get_nodes_in_group("crops")

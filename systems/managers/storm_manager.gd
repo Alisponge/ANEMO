@@ -10,9 +10,12 @@ var cloud_filler: MeshInstance3D
 var funnel_filler: MeshInstance3D
 
 var lightning_timer: float = 0.0
+var lightning_timer_2: float = 0.0
 
 func _ready() -> void:
 	GameManager.spawn_nearby_lightning.connect(spawn_nearby_lightning)
+	
+	await get_tree().process_frame
 	spawn_tornado()
 
 func spawn_tornado() -> void:
@@ -29,6 +32,18 @@ func spawn_tornado() -> void:
 	shape_tornado("stovepipe")
 	
 	add_child(tornado)
+	
+	var biome = GameManager.current_mission_information["biome"]
+	match biome:
+		"Great Plains":
+			tornado.global_position = Vector3(0, 0, 0)
+		"Coastline":
+			var half_map = GameManager.map_max * 0.5
+			tornado.global_position = Vector3(
+				randf_range(-half_map, half_map),
+				0.0,
+				randf_range(half_map * 0.5, half_map)
+			)
 
 func shape_tornado(_type: String) -> void:
 	if GameManager.current_tornado["shape"] == "stovepipe":
@@ -46,10 +61,14 @@ func shape_tornado(_type: String) -> void:
 
 func _process(delta: float) -> void:
 	lightning_timer -= delta
+	lightning_timer_2 -= delta
 	
 	if lightning_timer <= 0.0:
 		lightning()
-		lightning_timer = randf_range(0.5, 5.0)
+		lightning_timer = randf_range(0.2, 6.0)
+	if lightning_timer_2 <= 0.0:
+		lightning()
+		lightning_timer_2 = randf_range(0.2, 6.0)
 
 func lightning() -> void:
 	var map_max = GameManager.map_max

@@ -28,49 +28,50 @@ func _ready() -> void:
 	add_child(parent)
 	set_editor_owner(parent)
 	
-	for x in range(h_debris_amount):
-		var size = GameManager.map_max/2
-		var random_pos: Vector2 = Vector2(randf_range(-size, size), randf_range(-size, size))
-		var chosen_debris: DebrisType
-		
-		for debris_type in h_debris:
-			if debris_type.chance >= randi_range(0, 100):
-				chosen_debris = debris_type
-				break
-		
-		if chosen_debris == null:
-			chosen_debris = h_debris[0]
-		
-		var instance = chosen_debris.scene.instantiate()
-		instance.position = Vector3(random_pos.x, 10, random_pos.y)
-		instance.mass = chosen_debris.mass
-		instance.area_mult = chosen_debris.area_mult
-		
-		parent.add_child(instance)
-		set_editor_owner(instance)
-		active_debris.append(instance)
-		
-	for x in range(l_debris_amount):
-		var size = GameManager.map_max/2
-		var random_pos: Vector2 = Vector2(randf_range(-size, size), randf_range(-size, size))
-		var chosen_debris: DebrisType
-		
-		for debris_type in l_debris:
-			if debris_type.chance >= randi_range(0, 100):
-				chosen_debris = debris_type
-				break
-		
-		if chosen_debris == null:
-			chosen_debris = l_debris[0]
-		
-		var instance = chosen_debris.scene.instantiate()
-		instance.position = Vector3(random_pos.x, 10, random_pos.y)
-		instance.mass = chosen_debris.mass
-		instance.area_mult = chosen_debris.area_mult
-		
-		parent.add_child(instance)
-		set_editor_owner(instance)
-		active_debris.append(instance)
+	if GameManager.current_mission_information["biome"] == "Great Plains":
+		for x in range(h_debris_amount):
+			var size = GameManager.map_max/2
+			var random_pos: Vector2 = Vector2(randf_range(-size, size), randf_range(-size, size))
+			var chosen_debris: DebrisType
+			
+			for debris_type in h_debris:
+				if debris_type.chance >= randi_range(0, 100):
+					chosen_debris = debris_type
+					break
+			
+			if chosen_debris == null:
+				chosen_debris = h_debris[0]
+			
+			var instance = chosen_debris.scene.instantiate()
+			instance.position = Vector3(random_pos.x, 10, random_pos.y)
+			instance.mass = chosen_debris.mass
+			instance.area_mult = chosen_debris.area_mult
+			
+			parent.add_child(instance)
+			set_editor_owner(instance)
+			active_debris.append(instance)
+			
+		for x in range(l_debris_amount):
+			var size = GameManager.map_max/2
+			var random_pos: Vector2 = Vector2(randf_range(-size, size), randf_range(-size, size))
+			var chosen_debris: DebrisType
+			
+			for debris_type in l_debris:
+				if debris_type.chance >= randi_range(0, 100):
+					chosen_debris = debris_type
+					break
+			
+			if chosen_debris == null:
+				chosen_debris = l_debris[0]
+			
+			var instance = chosen_debris.scene.instantiate()
+			instance.position = Vector3(random_pos.x, 10, random_pos.y)
+			instance.mass = chosen_debris.mass
+			instance.area_mult = chosen_debris.area_mult
+			
+			parent.add_child(instance)
+			set_editor_owner(instance)
+			active_debris.append(instance)
 		
 func _physics_process(delta: float) -> void:
 	if GameManager.tornado_pos == Vector3(0, 0, 0):

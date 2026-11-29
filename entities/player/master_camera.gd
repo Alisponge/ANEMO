@@ -9,28 +9,66 @@ extends Camera3D
 @export var raycast: RayCast3D
 
 @export_category("UI")
+@export_group("Crosshair")
+@export var crosshair_dot: ColorRect
+@export var crosshair_hand: TextureRect
+@export var crosshair_closed_hand: TextureRect
 @export_group("Interact Labels")
 @export var interaction_label: Label
+
 
 var noise: FastNoiseLite = FastNoiseLite.new()
 var time: float = 0.0
 var tornado: Node3D
 
 func _ready() -> void:
+	GameManager.camera_shake_pulse.connect(camera_shake)
+	
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	noise.frequency = 0.5
 
 func _process(delta: float) -> void:
 	
+	if not current: return
+	
 	# Interaction UI
+	
+	var is_hovering_interactive = false
 	
 	if raycast and raycast.is_colliding():
 		var collider = raycast.get_collider()
+		
 		if collider and collider.is_in_group("interactive_objects"):
-			interaction_label.show()
-	else:
-		if interaction_label: interaction_label.hide()
+			if collider.has_method("can_interact"):
+				if collider.can_interact():
+					is_hovering_interactive = true
+			else:
+				is_hovering_interactive = true
+				
+	if interaction_label:
+		interaction_label.visible = is_hovering_interactive
 	
+	# Crosshair hand
+	
+	var is_hovering_pickupable = false
+	var is_hovering_grippable = false
+	
+	if raycast and raycast.is_colliding():
+		var p_collider = raycast.get_collider()
+		
+		if p_collider and p_collider.is_in_group("pickupable_objects"):
+			is_hovering_pickupable = true
+		elif p_collider and p_collider.is_in_group("grippable_objects"):
+			is_hovering_grippable = true
+		else:
+			is_hovering_pickupable = false
+			is_hovering_grippable = false
+	
+	if crosshair_dot and crosshair_hand and crosshair_closed_hand:
+		crosshair_dot.visible = not (is_hovering_pickupable or is_hovering_grippable)
+		crosshair_hand.visible = is_hovering_pickupable
+		crosshair_closed_hand.visible = is_hovering_grippable
+		
 	# Camera shake
 	
 	if not is_instance_valid(tornado):
@@ -87,7 +125,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	# "E" Interaction
 	
 	if event.is_action_pressed("interact"):
-		if raycast.is_colliding():
+		
+		# If driving, ignore
+		
+		var player = get_tree().get_first_node_in_group("player")
+		
+		if player and player.is_driving:
+			player.toggle_drive()
+			get_viewport().set_input_as_handled()
+			return
+			
+		if raycast and raycast.is_colliding():
 			
 			print("RAYCAST: Interacted with 'e' ")
 			var collider = raycast.get_collider()
@@ -119,4 +167,27 @@ func point_towards(target_pos: Vector3) -> void:
 		rotation.x = clamp(rotation.x, deg_to_rad(-80), deg_to_rad(80))
 		rotation.y = 0.0
 		rotation.z = 0.0
+
+# Door Thud Shake
+
+var shake_tween: Tween
+
+func camera_shake(strength: float) -> void:
+	if shake_tween and shake_tween.is_valid():
+		shake_tween.kill()
+
+	shake_tween = create_tween()
+	var steps := 6 # Amount of shakes
+	var duration: float = 0.3
+	var step_time := duration / steps
+	
+	for i in steps:
+		var decay := 1.0 - (float(i) / steps)
+		var target_h := randf_range(-strength, strength) * decay
+		var target_v := randf_range(-strength, strength) * decay
 		
+		shake_tween.tween_property(self, "h_offset", target_h, step_time)
+		shake_tween.parallel().tween_property(self, "v_offset", target_v, step_time)
+		
+	shake_tween.tween_property(self, "h_offset", 0.0, step_time)
+	shake_tween.parallel().tween_property(self, "v_offset", 0.0, step_time)

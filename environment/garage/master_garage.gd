@@ -15,15 +15,56 @@ extends Node3D
 @export var mid_wind_audio: AudioStreamPlayer
 @export var gust_wind_audio: AudioStreamPlayer3D
 
+@export_category("Lights")
+@export var lights: Array[Light3D] = []
+
+var base_energies: Dictionary = {}
 var base_low_wind_audio: float
 var base_mid_wind_audio: float
 var base_gust_wind_audio: float
 var player_camera: Camera3D
 
+func _process(delta: float) -> void:
+	if randi_range(0, 2000) == 0 and lights_dimmed == false: dim_lights() # 1 in 2000 chance to dim lights
+
+var lights_dimmed: bool = false
+
+func dim_lights() -> void:
+	lights_dimmed = true
+	
+	var dim_multiplier = randf_range(0.5, 1)
+	
+	for light in lights:
+		light.light_energy = base_energies[light] * dim_multiplier
+		
+	await get_tree().create_timer(randf_range(0.2, 0.5)).timeout
+	
+	for light in lights:
+		if light != null:
+			light.light_energy = base_energies[light]
+		
+	await get_tree().create_timer(randf_range(0.1, 0.6)).timeout
+	
+	for light in lights:
+		light.light_energy = base_energies[light] * dim_multiplier
+	
+	await get_tree().create_timer(randf_range(0.2, 0.5)).timeout
+	
+	for light in lights:
+		if light != null:
+			light.light_energy = base_energies[light]
+	
+	lights_dimmed = false
 
 func _ready() -> void:
 	
 	GameManager.open_garage_door.connect(open_garage_door)
+	
+	# Light luminosity caching
+	
+	for light in lights:
+		if light != null:
+			base_energies[light] = light.light_energy
 	
 	# Audio
 	
@@ -35,26 +76,66 @@ func _ready() -> void:
 	
 	player_camera = player.get_node("Camera3D")
 	
-	player.set_process_unhandled_input(false)
-	player.set_physics_process(false)
+	# Check garage entry state to determine what happens
 	
-	player.hide_ui()
-	
-	_start_pullback()
-	
+	match GameManager.garage_entry_state:
+		"from_menu":
+			player.set_process_unhandled_input(false)
+			player.set_physics_process(false)
+			
+			player.hide_ui()
+			
+			_start_pullback()
+		"from_mission_failure":
+			open_garage_door(true)
+			close_garage_door(false)
+			
+			GameManager.print_mission_results.emit()
+			
+			player.toggle_drive()
+		"from_mission_success":
+			open_garage_door(true)
+			close_garage_door(false)
+			
+			GameManager.print_mission_results.emit()
+			
+			player.toggle_drive()
+		_:
+			print("GARAGE: No entry state set")
+		
+	GameManager.garage_entry_state = "default"
 
-func open_garage_door() -> void:
+func open_garage_door(is_instant: bool = false) -> void:
 	
-	print("Open door")
+	print("GARAGE: Open door")
 	
-	var tween = create_tween()
+	if is_instant:
+		garage_door.global_position.y = garage_door.global_position.y + 4
+	else:
+		var tween = create_tween()
+		
+		tween.set_trans(Tween.TRANS_SINE)
+		tween.set_ease(Tween.EASE_IN_OUT)
+		
+		var drift_time: float = 4
+		
+		tween.tween_property(garage_door, "global_position:y", garage_door.global_position.y + 4, drift_time)
 	
-	tween.set_trans(Tween.TRANS_SINE)
-	tween.set_ease(Tween.EASE_IN_OUT)
+func close_garage_door(is_instant: bool = false) -> void:
 	
-	var drift_time: float = 4
+	print("GARAGE: Close door")
 	
-	tween.tween_property(garage_door, "global_position:y", garage_door.global_position.y + 4, drift_time)
+	if is_instant:
+		garage_door.global_position.y = garage_door.global_position.y - 4
+	else:
+		var tween = create_tween()
+		
+		tween.set_trans(Tween.TRANS_SINE)
+		tween.set_ease(Tween.EASE_IN_OUT)
+		
+		var drift_time: float = 4
+		
+		tween.tween_property(garage_door, "global_position:y", garage_door.global_position.y - 4, drift_time)
 	
 func _start_pullback() -> void:
 	
@@ -88,7 +169,6 @@ func give_player_control() -> void:
 	menu_camera.queue_free()
 	
 	GameManager.give_player.emit("flashlight")
-
 
 func _on_tunnel_zone_body_entered(body: Node3D) -> void:
 	print(body)

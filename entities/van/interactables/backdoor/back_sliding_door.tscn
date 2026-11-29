@@ -1,9 +1,11 @@
-[gd_scene load_steps=16 format=3 uid="uid://t4a7xp15s0ba"]
+[gd_scene load_steps=18 format=3 uid="uid://t4a7xp15s0ba"]
 
 [ext_resource type="Script" uid="uid://dovh8q0p2bv8v" path="res://entities/van/interactables/backdoor/sliding_back_door.gd" id="1_b2wnb"]
 [ext_resource type="Texture2D" uid="uid://bumit2jpxkjnq" path="res://entities/van/interactables/shutter/back_shutter.png" id="2_hh2do"]
 [ext_resource type="Texture2D" uid="uid://bb0tt80q30h2i" path="res://entities/van/interactables/shutter/back_shutter_outside.png" id="3_jwbxm"]
 [ext_resource type="Script" uid="uid://dmfp3yndnjg5m" path="res://systems/relays/linear_drag_component.gd" id="4_hh2do"]
+[ext_resource type="AudioStream" uid="uid://di1tf00jo2lye" path="res://entities/van/audio/shutter_falling.wav" id="5_jwbxm"]
+[ext_resource type="AudioStream" uid="uid://b521wx51ahdn" path="res://entities/van/audio/door_thud.wav" id="6_tnicw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53tnr"]
 albedo_color = Color(0.19076231, 0.19076234, 0.19076231, 1)
@@ -28,6 +30,11 @@ texture_filter = 0
 [sub_resource type="PlaneMesh" id="PlaneMesh_w8mf0"]
 material = SubResource("StandardMaterial3D_pnw6c")
 size = Vector2(1.9, 2.2)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jwbxm"]
+random_pitch = 1.05
+streams_count = 1
+stream_0/stream = ExtResource("5_jwbxm")
 
 [sub_resource type="GDScript" id="GDScript_ncwiu"]
 script/source = "extends Area3D
@@ -59,24 +66,21 @@ func process_drag(mouse_delta: Vector2):
 "
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_spy6p"]
-size = Vector3(0.24650955, 0.095825195, 0.4078064)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qkf8l"]
-albedo_color = Color(0.68100274, 0.67877924, 0, 1)
-metallic = 0.25
-metallic_specular = 0.25
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_dtj2d"]
-material = SubResource("StandardMaterial3D_qkf8l")
-top_radius = 0.05
-bottom_radius = 0.05
-height = 0.4
+size = Vector3(0.25704384, 0.18951416, 1.8969479)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dtj2d"]
 size = Vector3(0.1, 2.2, 1.9)
 
-[node name="BackSlidingDoor" type="Node3D"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tnicw"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("6_tnicw")
+
+[node name="BackSlidingDoor" type="Node3D" node_paths=PackedStringArray("door_thud", "door_falling")]
 script = ExtResource("1_b2wnb")
+door_thud = NodePath("DoorThud")
+door_falling = NodePath("DoorBody/DoorFalling")
+num_door_slide_noises = 5.0
 
 [node name="DoorBody" type="MeshInstance3D" parent="."]
 mesh = SubResource("BoxMesh_t65kn")
@@ -89,24 +93,27 @@ mesh = SubResource("PlaneMesh_pgl5x")
 transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 3.821371e-15, 4.371139e-08, -1, -1, 1.3113416e-07, 1.9106855e-15, 0.061086297, 0, 0)
 mesh = SubResource("PlaneMesh_w8mf0")
 
+[node name="DoorFalling" type="AudioStreamPlayer3D" parent="DoorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1007272, 0)
+stream = SubResource("AudioStreamRandomizer_jwbxm")
+volume_db = -12.0
+pitch_scale = 0.7
+max_polyphony = 4
+bus = &"SFX"
+
 [node name="LinearDragComponent" type="Node3D" parent="."]
 script = ExtResource("4_hh2do")
 drag_sensitivity = 0.002
 invert_drag = true
 
-[node name="ClickArea" type="Area3D" parent="LinearDragComponent"]
+[node name="ClickArea" type="Area3D" parent="LinearDragComponent" groups=["grippable_objects"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1286929, 0)
 collision_layer = 16
 script = SubResource("GDScript_ncwiu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LinearDragComponent/ClickArea"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008841991, 0.14471436, 0.002029419)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035748482, 0.09786987, -0.001326561)
 shape = SubResource("BoxShape3D_spy6p")
-
-[node name="Handle" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.0905714, -1.115, 0)
-visible = false
-mesh = SubResource("CylinderMesh_dtj2d")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 
@@ -114,5 +121,7 @@ mesh = SubResource("CylinderMesh_dtj2d")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005898237, 0, 0)
 shape = SubResource("BoxShape3D_dtj2d")
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80458665, 0)
+[node name="DoorThud" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0757579, 0)
+stream = SubResource("AudioStreamRandomizer_tnicw")
+volume_db = -5.0

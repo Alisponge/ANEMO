@@ -1,44 +1,77 @@
 @tool 
 extends MeshInstance3D 
 
-@export var map_size: int = 64
-@export var spacing: float = 1.0 
-@export var height_scale: float = 12.0 
+@export_category("Map Sizing")
+@export var map_size: int = 750
+@export var spacing: float = 2.0
+@export var height_scale: float = 20.0
 @export var noise: FastNoiseLite = FastNoiseLite.new() 
 
+@export_category("Great Plains Properties")
 @export var road_width: float = 8.0
 @export var verge_width: float = 6.0
-
 @export var transmission_tower_scene: PackedScene
 @export var transmission_tower_distance: int = 15
-
 @export var tree_scene: PackedScene
 @export var number_of_trees: int = 20
-
 @export var corn_scene: PackedScene
 @export var corn_spacing: float = 2.0 
 
-@export var terrain_material: Material
+@export_category("Coastline Properties")
+@export var sea_mesh_scene: PackedScene
 
+@export_category("General Properties")
+@export var terrain_material: Material
+@export var environment: WorldEnvironment
 @export var elevator: PackedScene
 @export var play_zone: Node3D
+@export var death_camera: PackedScene
 
 @export var generate_new_map: bool = false:
 	set(value):
 		generate_new_map = false
 		if is_inside_tree():
-			generate_terrain()
+			generate_terrain("Coastline")
 
 var extraction_zones: Array[Rect2]
 var extraction_elevator_rest_height: float
 
+# Great Plains Zones
 var farm_zones: Array[Rect2]
 var road_zones: Array[Rect2]
 var dirt_path_zones: Array[Rect2]
+# Coastline Zones
+var sea_zones: Array[Rect2]
+
+var biome
+
+# Death
+
+func end_chase(reason: String) -> void:
+	var instance = death_camera.instantiate()
+	get_tree().current_scene.add_child(instance)
+	instance.make_current()
+
 
 func _ready() -> void:
+	
+	GameManager.game_over.connect(end_chase)
+	
 	if not Engine.is_editor_hint():
-		generate_terrain()
+		biome = GameManager.current_mission_information["biome"]
+		match biome:
+			"Great Plains":
+				environment.environment.volumetric_fog_density = 0.006
+				map_size = 1500
+				spacing = 1.0
+				height_scale = 20.0
+			"Coastline":
+				environment.environment.volumetric_fog_density = 0.004
+				
+				map_size = 500
+				spacing = 2.0
+				height_scale = 5.0
+		generate_terrain(biome)
 
 func set_editor_owner(node: Node) -> void:
 	if Engine.is_editor_hint() and is_inside_tree():
@@ -78,10 +111,15 @@ func get_height(vx: float, vz: float) -> float:
 			vy = road_center_height
 		else:
 			var verge_dist: float = dist_to_closest_road - half_road
-			var blend_factor: float = verge_dist / verge_width
+			var t: float = verge_dist / verge_width
 			
-			blend_factor = blend_factor * blend_factor * (3.0 - 2.0 * blend_factor)
-			vy = lerp(road_center_height, original_vy, blend_factor)
+			var smooth_t: float = t * t * (3.0 - 2.0 * t)
+			var base_vy: float = lerp(road_center_height, original_vy, smooth_t)
+			
+			var ditch_depth: float = 0.8 # Depth
+			var ditch_profile: float = sin(t * PI) * ditch_depth
+			
+			vy = base_vy - ditch_profile
 	
 	# Other zones
 	if zone_check(vx, vz, dirt_path_zones) == true:
@@ -89,6 +127,8 @@ func get_height(vx: float, vz: float) -> float:
 	if zone_check(vx, vz, extraction_zones) == true:
 		extraction_elevator_rest_height = original_vy
 		vy = -100
+	if zone_check(vx, vz, sea_zones) == true:
+		vy = original_vy - ((vz - (0.5 * map_size * spacing)) * 0.08)
 		
 	return vy
 
@@ -114,25 +154,34 @@ func get_curved_road_distance(vx: float, vz: float) -> float:
 	
 	return min(dist_to_ns_road, dist_to_ew_road)
 
-func generate_terrain() -> void:
+func generate_terrain(biome: String) -> void:
 	
 	if not Engine.is_editor_hint():
 		GameManager.map_max = float(map_size) * float(spacing)
 	
 	for child in get_children():
 		child.queue_free()
+	
+	var physical_size: float = float(map_size) * float(spacing)
+	self.position = Vector3(-physical_size / 2.0, 0, -physical_size / 2.0)
 		
 	# Zone generation
 	
-	road_zones.clear()
-	road_zones = road_generation(8)
-	
-	farm_zones.clear()
-	farm_zones = farmland_generation()
-	
-	dirt_path_zones.clear()
-	dirt_path_zones = generate_dirt_paths()
-	
+	match biome:
+		"Great Plains":
+			road_zones.clear()
+			road_zones = road_generation(8)
+			
+			farm_zones.clear()
+			farm_zones = farmland_generation()
+			
+			dirt_path_zones.clear()
+			dirt_path_zones = generate_dirt_paths()
+			
+		"Coastline":
+			sea_zones.clear()
+			sea_zones = sea_generation()
+		
 	extraction_zones.clear()
 	extraction_zones = extraction_generation()
 
@@ -164,7 +213,11 @@ func generate_terrain() -> void:
 			var noise_normalized: float = (color_noise + 1.0) / 2.0
 			var brightness: float = lerp(0.3, 1.0, noise_normalized)
 			
-			var texture_id: float = 0.0
+			var texture_id
+			match biome:
+				"Great Plains": texture_id = 0
+				"Coastline": texture_id = 4
+			
 			var road_dist = get_curved_road_distance(vx, vz)
 			
 			if road_dist <= road_width / 2.0:
@@ -201,15 +254,25 @@ func generate_terrain() -> void:
 	mesh = st.commit()
 	
 	generate_collision(height_data)
-	random_walk(transmission_tower_scene, transmission_tower_distance, "TransmissionTowers")
 	
-	random_placement(tree_scene, number_of_trees, "Dotted Trees")
-	random_cluster_placement(tree_scene, 6, "Clustered Trees", 200)
+	match biome:
+		"Great Plains":
+			random_walk(transmission_tower_scene, transmission_tower_distance, "TransmissionTowers")
+			
+			random_placement(tree_scene, number_of_trees, "Dotted Trees")
+			random_cluster_placement(tree_scene, 6, "Clustered Trees", 200)
+			
+			generate_farm_objects(farm_zones, corn_spacing)
+		"Coastline":
+			water_generation()
 	
-	generate_farm_objects(farm_zones, corn_spacing)
 	elevator_generation(extraction_zones)
 	
 	setup_player_van()
+	
+	GameManager.map_created.emit()
+	
+	print("LEVEL GENERATOR: Map created")
 
 func generate_collision(height_data: PackedFloat32Array) -> void:
 	var static_body = StaticBody3D.new()
@@ -341,7 +404,7 @@ func road_generation(original_width: int) -> Array:
 	
 	return road_zones
 
-# Farm
+# Great Plains
 func farmland_generation() -> Array[Rect2]:
 	var valid_farms: int = 0
 	var attempts: int = 0
@@ -465,43 +528,100 @@ func generate_farm_objects(farm_zones: Array[Rect2], step_size: float):
 	for i in range(transforms.size()):
 		multimesh.set_instance_transform(i, transforms[i])
 
-# Extraction
+# Coastline
 
-func extraction_generation() -> Array[Rect2]:
-	var valid_extraction = false
+func sea_generation():
+	var valid_sea: bool = false
 	var attempts: int = 0
 	var max_size = float(map_size * float(spacing))
 	
-	while attempts < 500 and valid_extraction == false:
+	while valid_sea == false and attempts < 500:
 		attempts += 1
 		
-		var random_corner: Vector2 = Vector2(randf_range(0, max_size), randf_range(0, max_size))
+		var corner_1: Vector2 = Vector2(-20.0, (0.5 * max_size))
+		
+		var sea_zone: Rect2 = Rect2(corner_1, Vector2(max_size + 40, max_size))
+		
+		
+		sea_zones.append(sea_zone)
+		valid_sea = true
+		
+	return sea_zones
 
-		var size: Vector2 = Vector2(10, 12)
-		
-		var extraction_rect: Rect2 = Rect2(random_corner, size)
-		
-		var margin = max_size * 0.25
-		var centre_exclusion_zone = Rect2(margin, margin, max_size - (margin * 2), max_size - (margin * 2))
-		
-		var does_intersect: bool = false
-		if extraction_rect.intersects(centre_exclusion_zone):
-			does_intersect = true
+func water_generation():
+	var sea = sea_mesh_scene.instantiate()
+	sea.name = "SeaMesh"
+	add_child(sea)
+	set_editor_owner(sea)
+	
+	var sea_mesh: MeshInstance3D = sea
+	sea_mesh.scale.x = map_size * spacing
+	sea_mesh.scale.z = 1000
+	sea_mesh.global_position = Vector3(0, -3, 0)
+	
+# Extraction Elevator
 
-		for road in road_zones:
-			if extraction_rect.intersects(road):
-				does_intersect = true
-				break
-		for farm in farm_zones:
-			if extraction_rect.intersects(farm):
-				does_intersect = true
-				break
-		
-		if does_intersect:
-			continue
-		
-		extraction_zones.append(extraction_rect)
-		valid_extraction = true
+func extraction_generation() -> Array[Rect2]:
+	
+	var valid_extraction = false
+	var attempts: int = 0
+	var max_size = float(map_size * float(spacing))
+	var map_center: Vector2 = Vector2(max_size * 0.5, max_size * 0.5)
+	var max_radius: float = (max_size * 0.5) - 20.0
+	var extraction_rect: Rect2
+	
+	var margin: float = max_size * 0.25
+	var centre_exclusion_zone: Rect2 = Rect2(margin, margin, max_size - (margin * 2.0), max_size - (margin * 2.0))
+	var size: Vector2 = Vector2(10, 12)
+	
+	match biome:
+		"Great Plains":
+			while attempts < 500 and valid_extraction == false:
+				attempts += 1
+				
+				var random_corner: Vector2 = Vector2(randf_range(0, max_size), randf_range(0, max_size))
+				extraction_rect = Rect2(random_corner, size)
+				
+				if extraction_rect.get_center().distance_to(map_center) > max_radius:
+					print("LEVEL GENERATOR: Extraction generated outside of circle")
+					continue
+				if extraction_rect.intersects(centre_exclusion_zone):
+					continue
+				var does_intersect: bool = false
+				for road in road_zones:
+					if extraction_rect.intersects(road):
+						does_intersect = true
+						break
+				for farm in farm_zones:
+					if extraction_rect.intersects(farm):
+						does_intersect = true
+						break
+				if does_intersect:
+					continue
+				
+				
+				extraction_zones.append(extraction_rect)
+				valid_extraction = true
+		"Coastline":
+			while attempts < 500 and valid_extraction == false:
+				attempts += 1
+				
+				var random_corner: Vector2 = Vector2(randf_range(0, max_size), randf_range(0, (max_size * 0.5) - 12))
+				extraction_rect = Rect2(random_corner, size)
+				
+				if extraction_rect.get_center().distance_to(map_center) > max_radius:
+					print("LEVEL GENERATOR: Extraction generated outside of circle")
+					continue
+				
+				if extraction_rect.intersects(centre_exclusion_zone):
+					continue
+				
+				extraction_zones.append(extraction_rect)
+				valid_extraction = true
+				
+	if not valid_extraction:
+		var fallback_pos: Vector2 = Vector2(map_center.x - (size.x * 0.5), map_center.y - (max_radius * 0.7))
+		extraction_zones.append(Rect2(fallback_pos, size))
 		
 	return extraction_zones
 

@@ -2,11 +2,14 @@ extends Node
 # This script is an Autoload which contains the variables, signals, and functions needed across scenes.
 
 func _ready() -> void:
-	Engine.max_fps = 90
 	game_over.connect(end_chase)
 
-# Garage Door
+func _process(delta: float) -> void:
+	current_fps = Engine.get_frames_per_second()
 
+# Garage
+
+var garage_entry_state: String = "from_menu"
 signal open_garage_door()
 
 # Inventory
@@ -33,14 +36,18 @@ signal accepted_mission()
 
 var player_pos: Vector3
 var is_inside_van: bool
+signal camera_shake_pulse(strength: float)
+var right_hand_out: bool
+var left_hand_out: bool
 
 # # Death
 
 signal game_over(reason: String)
+var death_reason: String
 
 func end_chase(reason: String) -> void:
 	print("DEATH: ", reason)
-	FadeTransition.transition_to_scene("environment/garage/garage.tscn", true)
+	GameManager.garage_entry_state = "from_mission_failure"
 
 # Tornado
 
@@ -61,6 +68,7 @@ var current_tornado: Dictionary = {
 
 var collected_packets: Array = []
 var tornado_pos: Vector3
+signal print_mission_results
 
 # Van
 
@@ -68,6 +76,7 @@ var van_pos: Vector3
 var engine_on: bool
 signal start_engine
 signal stop_engine
+var van_initial_ignition_state: bool = false
 
 # # Extraction
 
@@ -86,6 +95,8 @@ signal message_end()
 signal disable_electronics()
 
 # Map size
+
+signal map_created
 var map_max: float
 
 # Monitor
@@ -95,6 +106,8 @@ var locked_into_monitor: bool = false
 # Settings
 
 # Debug
+
+var current_fps: float
 
 # # Weather
 

@@ -26,4 +26,4 @@ func _ready() -> void:
 
 
 func _on_continue_button_pressed() -> void:
-	FadeTransition.transition_to_scene("environment/garage/garage.tscn")
+	FadeTransition.transition_to_scene("environment/garage/garage.tscn", true)

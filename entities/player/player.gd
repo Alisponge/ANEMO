@@ -17,6 +17,9 @@ const FOOTSTEP_DELAY = 0.5 # Time between footsteps
 @export var crouching_height: Vector3
 @export var noclip_speed: float = 15.0
 
+@export_category("UI")
+@export var inv_ui: MarginContainer
+
 @export_category("Colliders")
 @export var standing_shape: CollisionShape3D
 @export var crouching_shape: CollisionShape3D
@@ -29,6 +32,10 @@ const FOOTSTEP_DELAY = 0.5 # Time between footsteps
 @export_category("View Bobbing")
 @export var bob_frequency: float = 2.0
 @export var bob_amplitude: float = 0.06
+
+
+@export_category("Other")
+@export var fatal_crash_threshold: float = 20.0
 
 var t_bob: float = 0.0
 var active_raycast: RayCast3D
@@ -44,12 +51,13 @@ var footstep_timer: float = 0.0
 var crouching: bool = false
 
 var is_noclip: bool = false
+var previous_velocity: Vector3 = Vector3.ZERO
 
 # Inventory
 
 var inventory: Array[ItemData] = [null, null, null]
 
-var current_slot: int = 1
+var current_slot: int = 0
 var current_item_instance
 
 @export_category("UI")
@@ -87,13 +95,18 @@ func update_hotbar() -> void:
 	slot_2_img.texture = inventory[1].icon if inventory[1] != null else null
 	slot_3_img.texture = inventory[2].icon if inventory[2] != null else null
 
+func update_slot_colors() -> void:
+	slot_1.color = Color(0, 0, 0, 0.5 if current_slot == 1 else 0.16)
+	slot_2.color = Color(0, 0, 0, 0.5 if current_slot == 2 else 0.16)
+	slot_3.color = Color(0, 0, 0, 0.5 if current_slot == 3 else 0.16)
+
 func place_item_and_remove() -> void:
-	GameManager.currently_held_item = null
-	
+	if current_slot <= 0 or current_slot > inventory.size():
+		return
+		
+	var slot_index = current_slot - 1
 	unequip_item()
-	
-	inventory[current_slot - 1] = null
-	
+	inventory[slot_index] = null
 	update_hotbar()
 	
 
@@ -108,17 +121,21 @@ func pickup_item_and_remove(item: ItemData):
 
 func hold_item(slot: int) -> void:
 	unequip_item()
+	current_slot = slot
+	update_slot_colors()
 	
 	if inventory[slot - 1] != null:
 		GameManager.currently_held_item = inventory[slot - 1]
 		current_item_instance = inventory[slot - 1].equip_scene.instantiate()
 		camera.add_child(current_item_instance)
 
-func unequip_item() -> void:
+func unequip_item() -> void:	
 	if current_item_instance:
 		current_item_instance.queue_free()
 		current_item_instance = null
-		GameManager.currently_held_item = null
+	current_slot = 0
+	GameManager.currently_held_item = null
+	update_slot_colors()
 
 # UI
 
@@ -128,9 +145,18 @@ func show_ui() -> void:
 func hide_ui() -> void:
 	hud.hide()
 
+func show_inv() -> void:
+	inv_ui.show()
+
+func hide_inv() -> void:
+	inv_ui.hide()
+
 # INV - Dropping
 
 func drop_item(slot: int) -> void:
+	if slot <= 0 or slot > inventory.size():
+		return
+		
 	var item_data = inventory[slot - 1]
 	if item_data == null:
 		return
@@ -139,9 +165,7 @@ func drop_item(slot: int) -> void:
 	
 	if item_data.drop_scene:
 		var physical_drop = item_data.drop_scene.instantiate()
-		
 		get_tree().current_scene.add_child(physical_drop)
-		
 		physical_drop.global_position = camera.global_position - camera.global_transform.basis.z * 1.5
 	
 	inventory[slot - 1] = null
@@ -158,6 +182,20 @@ func _physics_process(delta: float) -> void:
 	if is_noclip:
 		handle_noclip(delta)
 		return
+	
+	# Death
+	
+	var current_velocity = velocity
+	var velocity_change = (previous_velocity - current_velocity).length()
+	
+	# Death
+	
+	if velocity_change > fatal_crash_threshold:
+		if GameManager.death_reason == "":
+			GameManager.death_reason = "blunt force trauma"
+			GameManager.game_over.emit("blunt force trauma")
+	
+	previous_velocity = current_velocity
 	
 	# WASD movement
 	
@@ -229,6 +267,10 @@ func trigger_footstep():
 func play_footstep_sound(surface: String):
 	if surface == "concrete": concrete_footstep.play()
 
+func end_chase(reason: String) -> void:
+	set_physics_process(false)
+	set_process_unhandled_input(false)
+
 func _ready():
 	message_label.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -237,6 +279,7 @@ func _ready():
 	GameManager.place_item_and_remove.connect(place_item_and_remove)
 	GameManager.pickup_item_and_remove.connect(pickup_item_and_remove)
 	GameManager.give_player.connect(give_player)
+	GameManager.game_over.connect(end_chase)
 	
 	crouching_shape.set_deferred("disabled", true)
 	
@@ -247,28 +290,22 @@ func _ready():
 	active_hand_manager = hand_manager
 	
 	if get_tree().current_scene != null and get_tree().current_scene.name == "MainRoom":
-		is_driving = true
-		van_node.enter_seat(self)
+		give_player("flashlight")
+		toggle_drive()
 		
 		van_node.sleeping = false
-		get_viewport().set_input_as_handled()
-		
-		active_raycast = van_node.get_node("driver_camera/RayCast3D")
-		active_hand_manager = van_node.get_node("driver_camera/HandManager")
-		
-		active_left_hand = van_node.get_node("driver_camera/left_hand")
-		active_right_hand = van_node.get_node("driver_camera/right_hand")
-
+	
+	give_player("tracker_pod")
+	
 func give_player(item: String) -> void:
 	pickup_item(item)
 
-func _unhandled_input(event):
-	
-	# Drive
-	
-	if event.is_action_pressed("drive"):
-		if van_node and van_node.has_method("enter_seat"):
+func toggle_drive() -> void:
+	if van_node and van_node.has_method("enter_seat"):
 			if not van_node.is_being_driven:
+				unequip_item()
+				hide_inv()
+				
 				is_driving = true
 				van_node.enter_seat(self)
 				get_viewport().set_input_as_handled()
@@ -276,62 +313,46 @@ func _unhandled_input(event):
 				active_raycast = van_node.get_node("driver_camera/RayCast3D")
 				active_hand_manager = van_node.get_node("driver_camera/HandManager")
 				
-				active_left_hand = van_node.get_node("driver_camera/left_hand")
-				active_right_hand = van_node.get_node("driver_camera/right_hand")
+				active_left_hand = van_node.get_node("driver_camera/HandManager/left_hand")
+				active_right_hand = van_node.get_node("driver_camera/HandManager/right_hand")
 				
 				
 			elif van_node.is_being_driven:
+				show_inv()
+				
 				is_driving = false
 				van_node.exit_seat()
 	
 				active_raycast = player_raycast
 				active_hand_manager = hand_manager
+
+func _unhandled_input(event):
 	
 	# Inventory
 	
 	if event.is_action_pressed("inv_1"):
+		if GameManager.right_hand_out or is_driving: return
 		if current_slot == 1:
-			current_slot = 0
-			slot_1.color = Color(0, 0, 0, 0.16)
 			unequip_item()
 		else:
-			current_slot = 1
-			slot_1.color = Color(0, 0, 0, 0.5)
-			
-			slot_2.color = Color(0, 0, 0, 0.16)
-			slot_3.color = Color(0, 0, 0, 0.16)
-			
 			hold_item(1)
 		
 	if event.is_action_pressed("inv_2"):
+		if GameManager.right_hand_out or is_driving: return
 		if current_slot == 2:
-			current_slot = 0
-			slot_2.color = Color(0, 0, 0, 0.16)
 			unequip_item()
 		else:
-			current_slot = 2
-			slot_2.color = Color(0, 0, 0, 0.5)
-			
-			slot_1.color = Color(0, 0, 0, 0.16)
-			slot_3.color = Color(0, 0, 0, 0.16)
-			
 			hold_item(2)
 			
 	if event.is_action_pressed("inv_3"):
+		if GameManager.right_hand_out or is_driving: return
 		if current_slot == 3:
-			current_slot = 0
-			slot_3.color = Color(0, 0, 0, 0.16)
 			unequip_item()
 		else:
-			current_slot = 3
-			slot_3.color = Color(0, 0, 0, 0.5)
-			
-			slot_1.color = Color(0, 0, 0, 0.16)
-			slot_2.color = Color(0, 0, 0, 0.16)
-			
 			hold_item(3)
 	
 	if event.is_action_pressed("drop_item"):
+		if GameManager.right_hand_out or is_driving: return
 		drop_item(current_slot)
 	
 	# Noclip

@@ -29,7 +29,12 @@ func _ready() -> void:
 	
 	draw_lightning(generate_strike())
 	
-	var travel_time = GameManager.player_pos.distance_to(global_position) / 343.0
+	var cam = get_viewport().get_camera_3d()
+	var listener_pos = cam.global_position if cam else GameManager.player_pos
+	
+	var flat_dist = Vector2(listener_pos.x, listener_pos.z).distance_to(Vector2(global_position.x, global_position.z))
+	
+	var travel_time = clamp(flat_dist / 850.0, 0.0, 1.5) # Clamps max sound delay at 1.5 seconds
 	
 	get_tree().create_timer(travel_time).timeout.connect(play_thunder)
 	

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://d0pb67illka70"]
+[gd_scene format=3 uid="uid://d0pb67illka70"]
 
 [sub_resource type="Curve" id="Curve_wdsaw"]
 _data = [Vector2(0.02364865, 0), 0.0, 0.0, 0, 0, Vector2(0.14527026, 1), 0.0, 0.0, 0, 0, Vector2(0.7567567, 1), 0.0, 0.0, 0, 0, Vector2(0.9729729, 0), 0.0, 0.0, 0, 0]
@@ -30,15 +30,11 @@ initial_velocity_max = 110.0
 tangential_accel_min = 44.999996
 tangential_accel_max = 59.999996
 alpha_curve = SubResource("CurveTexture_ou35r")
-turbulence_enabled = true
 turbulence_noise_strength = 10.0
 turbulence_noise_scale = 1.5
 turbulence_influence_over_life = SubResource("CurveTexture_kj4nf")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8wxo7"]
-transparency = 2
-alpha_scissor_threshold = 0.542
-alpha_antialiasing_mode = 0
 cull_mode = 2
 shading_mode = 0
 albedo_color = Color(0.076389916, 0.025219062, 1.504086e-08, 1)
@@ -101,18 +97,19 @@ particles_anim_loop = false
 [sub_resource type="QuadMesh" id="QuadMesh_bbgmk"]
 material = SubResource("StandardMaterial3D_q7qir")
 
-[node name="tornado_particles" type="Node3D"]
+[node name="tornado_particles" type="Node3D" unique_id=862924633]
 
-[node name="vortex_particles" type="GPUParticles3D" parent="."]
+[node name="vortex_particles" type="GPUParticles3D" parent="." unique_id=453024363]
 cast_shadow = 0
-amount = 2500
+amount = 3500
 lifetime = 15.0
+preprocess = 5.0
 visibility_aabb = AABB(-1000, -500, -1000, 2000, 2000, 2000)
 draw_order = 3
 process_material = SubResource("ParticleProcessMaterial_4y0ck")
 draw_pass_1 = SubResource("QuadMesh_xt2ba")
 
-[node name="debris" type="GPUParticles3D" parent="."]
+[node name="debris" type="GPUParticles3D" parent="." unique_id=1290279137]
 cast_shadow = 0
 amount = 1000
 lifetime = 10.0

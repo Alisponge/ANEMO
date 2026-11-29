@@ -1,16 +1,22 @@
-[gd_scene load_steps=19 format=3 uid="uid://c5qap87sstv87"]
+[gd_scene format=3 uid="uid://c5qap87sstv87"]
 
 [ext_resource type="Script" uid="uid://cc1d5np4hcgk7" path="res://environment/terrain/structures/elevator/extraction_elevator.gd" id="1_a3868"]
 [ext_resource type="Script" uid="uid://dmkrqnb155pap" path="res://environment/terrain/structures/elevator/call_elevator.gd" id="2_8ulx4"]
+[ext_resource type="Material" uid="uid://uejhh0kcgg61" path="res://entities/van/van.tres" id="2_rshjg"]
 [ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/universal_interaction_relay.gd" id="3_51ckt"]
+[ext_resource type="AudioStream" uid="uid://b4nr0eyim21oc" path="res://environment/terrain/structures/elevator/elevator_moving.mp3" id="3_hakj1"]
+[ext_resource type="Material" uid="uid://cuwjge1nbgy6a" path="res://environment/garage/materials/garage_floor.tres" id="3_xbecn"]
+[ext_resource type="Material" uid="uid://iuxn0jxx3hxk" path="res://entities/van/textures/grey_mat.tres" id="5_xbecn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vae86"]
 size = Vector3(12, 2, 14)
 
 [sub_resource type="BoxMesh" id="BoxMesh_vae86"]
+material = ExtResource("2_rshjg")
 size = Vector3(12, 15, 14)
 
 [sub_resource type="BoxMesh" id="BoxMesh_a3868"]
+material = ExtResource("3_xbecn")
 size = Vector3(14, 25, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8ulx4"]
@@ -20,6 +26,7 @@ size = Vector3(14, 25, 1)
 size = Vector3(14, 25, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_xdqtr"]
+material = ExtResource("3_xbecn")
 size = Vector3(1, 25, 15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4ngrr"]
@@ -29,6 +36,7 @@ size = Vector3(1, 25, 15)
 size = Vector3(1, 25, 15)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8ulx4"]
+material = ExtResource("3_xbecn")
 size = Vector3(14, 1, 10)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3cbs0"]
@@ -38,9 +46,11 @@ size = Vector3(14, 1, 10)
 size = Vector3(14, 1, 10)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4ngrr"]
+material = ExtResource("3_xbecn")
 size = Vector3(1, 2, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_7ww3v"]
+material = ExtResource("5_xbecn")
 top_radius = 0.1
 bottom_radius = 0.1
 height = 0.2
@@ -49,118 +59,126 @@ height = 0.2
 size = Vector3(0.23901367, 0.21875, 0.20465088)
 
 [sub_resource type="BoxMesh" id="BoxMesh_2qch6"]
-size = Vector3(1, 50, 1)
+material = ExtResource("2_rshjg")
+size = Vector3(0.3, 20, 0.3)
 
-[node name="ExtractionElevator" type="Node3D" node_paths=PackedStringArray("body")]
+[node name="ExtractionElevator" type="Node3D" unique_id=786023105 node_paths=PackedStringArray("body", "audio")]
 script = ExtResource("1_a3868")
 body = NodePath("AnimatableBody3D")
+audio = NodePath("AnimatableBody3D/MeshInstance3D/ElevatorAudio")
 
-[node name="AnimatableBody3D" type="AnimatableBody3D" parent="."]
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="." unique_id=1139294417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=1176077154]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 shape = SubResource("BoxShape3D_vae86")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D" unique_id=69419565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.5, 0)
 mesh = SubResource("BoxMesh_vae86")
 skeleton = NodePath("../..")
 
-[node name="Walls" type="Node3D" parent="."]
+[node name="ElevatorAudio" type="AudioStreamPlayer3D" parent="AnimatableBody3D/MeshInstance3D" unique_id=1491063151]
+stream = ExtResource("3_hakj1")
+bus = &"SFX"
+
+[node name="Walls" type="Node3D" parent="." unique_id=1513729354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -22, 0)
 
-[node name="W1" type="MeshInstance3D" parent="Walls"]
+[node name="W1" type="MeshInstance3D" parent="Walls" unique_id=1181837344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -7.5)
 mesh = SubResource("BoxMesh_a3868")
 skeleton = NodePath("../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W1"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W1" unique_id=323467430]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W1/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W1/StaticBody3D" unique_id=1482651767]
 shape = SubResource("BoxShape3D_8ulx4")
 
-[node name="W2" type="MeshInstance3D" parent="Walls"]
+[node name="W2" type="MeshInstance3D" parent="Walls" unique_id=1283912775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 7.5)
 mesh = SubResource("BoxMesh_a3868")
 skeleton = NodePath("../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W2"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W2" unique_id=751932352]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W2/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W2/StaticBody3D" unique_id=1163681915]
 shape = SubResource("BoxShape3D_51ckt")
 
-[node name="W3" type="MeshInstance3D" parent="Walls"]
+[node name="W3" type="MeshInstance3D" parent="Walls" unique_id=1999042967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 10, 0)
 mesh = SubResource("BoxMesh_xdqtr")
 skeleton = NodePath("../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W3"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W3" unique_id=1005607]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W3/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W3/StaticBody3D" unique_id=82911518]
 shape = SubResource("BoxShape3D_4ngrr")
 
-[node name="W4" type="MeshInstance3D" parent="Walls"]
+[node name="W4" type="MeshInstance3D" parent="Walls" unique_id=2006344151]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 10, 0)
 mesh = SubResource("BoxMesh_xdqtr")
 skeleton = NodePath("../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W4"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Walls/W4" unique_id=1560779847]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W4/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/W4/StaticBody3D" unique_id=1072781277]
 shape = SubResource("BoxShape3D_7ww3v")
 
-[node name="Ramps" type="Node3D" parent="."]
+[node name="Ramps" type="Node3D" parent="." unique_id=1513955979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -22, 0)
 
-[node name="R1" type="MeshInstance3D" parent="Ramps"]
+[node name="R1" type="MeshInstance3D" parent="Ramps" unique_id=887125663]
 transform = Transform3D(1, 0, 0, 0, 0.9775522, 0.21069357, 0, -0.21069357, 0.9775522, 0, 20.95434, -12.801097)
 mesh = SubResource("BoxMesh_8ulx4")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Ramps/R1"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramps/R1" unique_id=1980959983]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramps/R1/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramps/R1/StaticBody3D" unique_id=1307678227]
 shape = SubResource("BoxShape3D_3cbs0")
 
-[node name="R2" type="MeshInstance3D" parent="Ramps"]
+[node name="R2" type="MeshInstance3D" parent="Ramps" unique_id=1118039387]
 transform = Transform3D(-1, 1.84746e-08, -8.544841e-08, 0, 0.9774159, 0.2113248, 8.742278e-08, 0.2113248, -0.9774159, 0, 20.954, 12.801)
 mesh = SubResource("BoxMesh_8ulx4")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Ramps/R2"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Ramps/R2" unique_id=326825929]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramps/R2/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ramps/R2/StaticBody3D" unique_id=877404361]
 shape = SubResource("BoxShape3D_6n1ot")
 
-[node name="Button" type="Node3D" parent="."]
+[node name="Button" type="Node3D" parent="." unique_id=368338302]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4754686, 0.74682856, 7.5184083)
 script = ExtResource("2_8ulx4")
 
-[node name="Stand" type="MeshInstance3D" parent="Button"]
+[node name="Stand" type="MeshInstance3D" parent="Button" unique_id=596907080]
 mesh = SubResource("BoxMesh_4ngrr")
 
-[node name="ButtonMesh" type="MeshInstance3D" parent="Button"]
+[node name="ButtonMesh" type="MeshInstance3D" parent="Button" unique_id=30946428]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.4658636, 0.5886677)
 mesh = SubResource("CylinderMesh_7ww3v")
 
-[node name="ClickArea" type="Area3D" parent="Button"]
+[node name="ClickArea" type="Area3D" parent="Button" unique_id=2001164775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4485606, 0.70559144)
 collision_layer = 16
 script = ExtResource("3_51ckt")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Button/ClickArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Button/ClickArea" unique_id=950921403 groups=["grippable_objects"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00012207031, 0.020507813, -0.10568237)
 shape = SubResource("BoxShape3D_rtnj7")
 
-[node name="Tower" type="Node3D" parent="."]
+[node name="Tower" type="Node3D" parent="." unique_id=2071806268]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 20, 0)
 
-[node name="TowerMesh" type="MeshInstance3D" parent="Tower"]
+[node name="TowerMesh" type="MeshInstance3D" parent="Tower" unique_id=1228151832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76293373, -10.633046, 0)
+cast_shadow = 0
 mesh = SubResource("BoxMesh_2qch6")
 
-[node name="MainLight" type="OmniLight3D" parent="Tower"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22.333408, 0)
-light_color = Color(0.7180219, 0.87581474, 0.9941649, 1)
-light_energy = 25.0
-light_indirect_energy = 5.0
-light_volumetric_fog_energy = 25.0
-omni_range = 50.0
+[node name="MainLight" type="SpotLight3D" parent="Tower" unique_id=240838799]
+transform = Transform3D(-0.0024241623, -0.67426324, 0.73848706, -1.4551915e-11, 0.7384893, 0.6742652, -0.9999971, 0.0016345284, -0.001790218, 0.6366019, -2.1857188, -0.18720278)
+light_color = Color(0.24039626, 0.6774373, 0.99718446, 1)
+light_energy = 10.0
+light_volumetric_fog_energy = 3.0
+shadow_enabled = true
+spot_range = 32.498753

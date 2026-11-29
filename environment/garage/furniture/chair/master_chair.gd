@@ -23,6 +23,8 @@ func interact(player: CharacterBody3D) -> void:
 
 func sit_down() -> void:
 	
+	player_node.unequip_item()
+	
 	is_transitioning = true
 	is_seated = true
 	GameManager.locked_into_monitor = true

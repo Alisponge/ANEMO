@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://y7u8qttwkst2"]
+
+[ext_resource type="Texture2D" uid="uid://by8fk6mkquxbi" path="res://ui/startup/logo.png" id="1_hwwmw"]
+[ext_resource type="Script" uid="uid://dkdxvqmvkjjov" path="res://ui/startup/startup_screen.gd" id="1_y773p"]
+[ext_resource type="Shader" uid="uid://djhqbojmeh5dr" path="res://ui/menu/crt_shader.gdshader" id="3_gom5w"]
+[ext_resource type="Texture2D" uid="uid://cbg7cgm7fv0v1" path="res://ui/menu/main_menu/main_menu_assets/non_functional/corner_bars.png" id="4_cpv3m"]
+[ext_resource type="AudioStream" uid="uid://bj580d2ixx8b2" path="res://ui/startup/startup.wav" id="5_cpv3m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gom5w"]
+font_color = Color(0.601223, 0.601223, 0.60122293, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_cpv3m"]
+spacing_glyph = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_y773p"]
+font_size = 100
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v7vjt"]
+shader = ExtResource("3_gom5w")
+shader_parameter/curvature = 0.1
+shader_parameter/corner_radius = 0.06
+shader_parameter/border_color = Color(0, 0, 0, 1)
+shader_parameter/scanlines = 0.35
+shader_parameter/scanline_size = 3.0
+shader_parameter/vignette = 0.35
+shader_parameter/brightness = 1.1
+shader_parameter/rgb_mask = false
+shader_parameter/mask_strength = 0.3
+
+[node name="StartupScreen" type="Control" unique_id=269581856 node_paths=PackedStringArray("bootup_sound")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y773p")
+bootup_sound = NodePath("BootupSound")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1611597240]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.024839088, 0.0839965, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1349987672]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1918089604]
+layout_mode = 2
+
+[node name="DevelopedByLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1258608124]
+layout_mode = 2
+text = "Developed by"
+label_settings = SubResource("LabelSettings_gom5w")
+
+[node name="NameLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1843420452]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_cpv3m")
+text = "ALISPONGE"
+label_settings = SubResource("LabelSettings_y773p")
+
+[node name="Logo" type="TextureRect" parent="CenterContainer/VBoxContainer" unique_id=2117175304]
+layout_mode = 2
+texture = ExtResource("1_hwwmw")
+stretch_mode = 5
+
+[node name="Shader" type="CanvasLayer" parent="." unique_id=121308721]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="Shader" unique_id=6096315]
+material = SubResource("ShaderMaterial_v7vjt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CornerBars" type="TextureRect" parent="." unique_id=166616530]
+visible = false
+modulate = Color(1, 1, 1, 0.29411766)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_cpv3m")
+expand_mode = 1
+
+[node name="BootupSound" type="AudioStreamPlayer" parent="." unique_id=1898058907]
+stream = ExtResource("5_cpv3m")
+volume_db = -5.37

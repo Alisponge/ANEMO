@@ -1,4 +1,4 @@
-[gd_scene load_steps=3 format=3 uid="uid://chwaxnx0dy2gt"]
+[gd_scene format=3 uid="uid://chwaxnx0dy2gt"]
 
 [ext_resource type="Shader" uid="uid://b53w1swvpo0dh" path="res://entities/van/screens/van_screen.gdshader" id="1_cvce7"]
 
@@ -8,7 +8,7 @@ shader_parameter/scanline_intensity = 0.04
 shader_parameter/scanline_count = 800.0
 shader_parameter/vignette_intensity = 0.25
 
-[node name="van_screen" type="Control"]
+[node name="van_screen" type="Control" unique_id=2099419023]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,7 +16,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1646675035]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,7 +25,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=126017040]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,24 +41,24 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1683433082]
 layout_mode = 2
 alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1919701920]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=1173402945]
 custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 fit_content = true
 
-[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer"]
+[node name="LineEdit" type="LineEdit" parent="MarginContainer/VBoxContainer" unique_id=208801213]
 layout_mode = 2
 placeholder_text = "testttt"
 
-[node name="Shader Overlay" type="ColorRect" parent="."]
+[node name="Shader Overlay" type="ColorRect" parent="." unique_id=1264336767]
 material = SubResource("ShaderMaterial_5xh7w")
 layout_mode = 1
 anchors_preset = 15
