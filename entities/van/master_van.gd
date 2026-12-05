@@ -51,7 +51,9 @@ func _ready() -> void:
 	anemometer = get_tree().get_first_node_in_group("anemometer")
 	tornado = get_tree().get_first_node_in_group("tornado")
 	
-	if GameManager.garage_entry_state != "default":
+	if get_tree().current_scene.name == "MainRoom":
+		GameManager.van_initial_ignition_state = true
+	elif GameManager.garage_entry_state != "default":
 		match GameManager.garage_entry_state:
 			"from_menu":
 				GameManager.van_initial_ignition_state = false
@@ -61,9 +63,8 @@ func _ready() -> void:
 				GameManager.van_initial_ignition_state = true
 			_:
 				print("VAN: No entry state set")
-	elif get_tree().current_scene.name == "MainRoom":
-		GameManager.van_initial_ignition_state = true
-	
+		
+		print(GameManager.garage_entry_state)
 	
 	if GameManager.van_initial_ignition_state:
 		start_engine()
@@ -72,8 +73,6 @@ func _ready() -> void:
 		
 	raise_elevator()
 	
-	
-	
 # Delayed Elevator Raising
 
 func raise_elevator() -> void:
@@ -81,9 +80,11 @@ func raise_elevator() -> void:
 	GameManager.raise_elevator.emit()
 
 func start_engine():
+	GameManager.engine_on = true
 	enable_electronics()
 
 func stop_engine():
+	GameManager.engine_on = false
 	disable_electronics()
 
 func accepted_mission() -> void:

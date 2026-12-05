@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://d2qcu0qgtrxra" path="res://entities/tornado/debris/physical/branch.tscn" id="22_omxjc"]
 [ext_resource type="PackedScene" uid="uid://duwa1ed014tr1" path="res://entities/tornado/debris/physical/sheet_metal.tscn" id="23_cpmp1"]
 [ext_resource type="PackedScene" uid="uid://2jfjlffrd1bb" path="res://environment/weather/rain/rain.tscn" id="26_lgd2l"]
+[ext_resource type="PackedScene" uid="uid://crc8yhpvhsfc7" path="res://environment/sky/sky_particles.tscn" id="28_sxkcy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_i44h1"]
 sky_top_color = Color(0.06666667, 0.07058824, 0.078431375, 1)
@@ -321,7 +322,7 @@ visible = false
 mesh = SubResource("BoxMesh_phake")
 
 [node name="SkyDome" type="MeshInstance3D" parent="Border" unique_id=1242783780]
-transform = Transform3D(0.9999991, 0.0011266441, 0.0007158228, -0.0011263959, 0.9999993, -0.00034592918, -0.00071621337, 0.00034511992, 0.99999964, -0.025110992, -36.73152, -0.0015651267)
+transform = Transform3D(0.9999991, 0.0011266441, 0.0007158228, -0.0011263959, 0.9999993, -0.00034592918, -0.00071621337, 0.00034511992, 0.99999964, -0.04418829, -36.73152, 0.091830105)
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("SphereMesh_q8it2")
@@ -369,3 +370,7 @@ amount = 350
 lifetime = 2.0
 process_material = SubResource("ParticleProcessMaterial_edhfb")
 draw_pass_1 = SubResource("QuadMesh_erf3j")
+
+[node name="SkyParticles" parent="." unique_id=404976526 instance=ExtResource("28_sxkcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 300, 0)
+amount = 500

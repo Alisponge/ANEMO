@@ -10,6 +10,9 @@ extends Node
 @export var great_plains_colour: Color =Color("#3a761e")
 @export var coastline_colour: Color =Color("#c8a533")
 
+@export_category("Labels")
+@export var csml: Label # Curret selected mission label / Map info
+
 var current_missions: Array
 var time_h: int = 1
 var time_m: int =  15
@@ -95,6 +98,14 @@ func _on_mission_button_pressed(mission) -> void:
 	
 	GameManager.open_garage_door.emit()
 	
+	update_current_mission_label()
+
+func update_current_mission_label() -> void:
+	var b = GameManager.current_mission_information["biome"]
+	var dr = GameManager.current_mission_information["danger_rating"]
+	var bp = GameManager.current_mission_information["base_pay"]
+	csml.text = ("CURRENT MISSION:\n" + "BIOME: " + str(b) + "\n DANGER RATING: " + str(dr) + "\n BASE PAY: " + str(bp))
+
 func make_missions(type: String, amount: int): # Type either "rural", "suburban", or "urban". Amount any int.
 	current_missions.clear()
 	

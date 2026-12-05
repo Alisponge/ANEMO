@@ -23,6 +23,8 @@ func interact(player: CharacterBody3D) -> void:
 
 func sit_down() -> void:
 	
+	player_node.can_use_inventory = false
+	
 	player_node.unequip_item()
 	
 	is_transitioning = true
@@ -64,6 +66,7 @@ func stand_up() -> void:
 	player_node.show_ui()
 	GameManager.locked_into_monitor = false
 	
+	player_node.can_use_inventory = true
 	
 	is_transitioning = false
 	

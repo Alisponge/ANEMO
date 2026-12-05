@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dtuu2sxfbmv46"]
+
+[ext_resource type="Script" uid="uid://cdegw0s3ctvh1" path="res://entities/handhelds/camera/camera.gd" id="1_3a83o"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_eewsb"]
+size = Vector3(0.2, 0.2, 0.07563476)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_es50d"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eewsb"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_es50d")
+
+[sub_resource type="QuadMesh" id="QuadMesh_eewsb"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_eewsb")
+size = Vector2(0.17, 0.16)
+
+[node name="Camera" type="Node3D" unique_id=871273314 node_paths=PackedStringArray("viewport", "screen_mesh", "time_label")]
+script = ExtResource("1_3a83o")
+viewport = NodePath("SubViewport")
+screen_mesh = NodePath("Screen")
+time_label = NodePath("Screen/TimeLabel")
+
+[node name="CameraMesh" type="MeshInstance3D" parent="." unique_id=1327527770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24355894)
+mesh = SubResource("BoxMesh_eewsb")
+
+[node name="Screen" type="MeshInstance3D" parent="." unique_id=1207254577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.20437822)
+mesh = SubResource("QuadMesh_eewsb")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Screen" unique_id=50174351]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+light_energy = 0.2
+spot_range = 0.25
+spot_angle = 79.41
+
+[node name="TimeLabel" type="Label3D" parent="Screen" unique_id=1438503324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.052257027, -0.06301116, 0.007496327)
+pixel_size = 0.001
+text = "0:00"
+outline_size = 0
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1026840842]
+size = Vector2i(256, 256)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" unique_id=1041284903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2737311)
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="." unique_id=2126815065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2737311)
+remote_path = NodePath("../SubViewport/Camera3D")

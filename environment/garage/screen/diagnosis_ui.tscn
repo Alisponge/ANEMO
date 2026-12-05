@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://ber3h8i2eqdd7"]
+
+[ext_resource type="Script" uid="uid://dawu15rk1i4yk" path="res://environment/garage/screen/diagnosis_ui.gd" id="1_uco74"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_eewsb"]
+font_size = 64
+
+[node name="DiagnosisUi" type="Control" unique_id=990937758 node_paths=PackedStringArray("average_speed", "core_speed", "shape", "verdict", "submit", "submit_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 468.0
+offset_bottom = 432.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uco74")
+average_speed = NodePath("ColorRect/PanelContainer/MarginContainer/VBoxContainer/AvgSpeed")
+core_speed = NodePath("ColorRect/PanelContainer/MarginContainer/VBoxContainer/CoreSpeed")
+shape = NodePath("ColorRect/PanelContainer/MarginContainer/VBoxContainer/Shape")
+verdict = NodePath("ColorRect/PanelContainer/MarginContainer/VBoxContainer/Verdict")
+submit = NodePath("ColorRect/PanelContainer/MarginContainer/VBoxContainer/SubmitButton")
+submit_label = NodePath("ColorRect/SubmitLabel")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1175039664]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.61339027, 0.61339027, 0.61339027, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="ColorRect" unique_id=250849675]
+layout_mode = 0
+offset_left = 690.0
+offset_top = 477.0
+offset_right = 945.0
+offset_bottom = 654.0
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/PanelContainer" unique_id=1459021158]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/PanelContainer/MarginContainer" unique_id=663799231]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AvgSpeed" type="LineEdit" parent="ColorRect/PanelContainer/MarginContainer/VBoxContainer" unique_id=805048257]
+layout_mode = 2
+placeholder_text = "ESTIMATED AVERAGE WIND SPEED (100M)"
+
+[node name="CoreSpeed" type="LineEdit" parent="ColorRect/PanelContainer/MarginContainer/VBoxContainer" unique_id=7662438]
+layout_mode = 2
+placeholder_text = "ESTIMATED CORE WIND SPEED"
+
+[node name="Shape" type="OptionButton" parent="ColorRect/PanelContainer/MarginContainer/VBoxContainer" unique_id=296329811]
+layout_mode = 2
+selected = 0
+item_count = 6
+popup/item_0/text = "SHAPE"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+popup/item_0/separator = true
+popup/item_1/text = "STOVEPIPE"
+popup/item_1/id = 1
+popup/item_2/text = "ROPE"
+popup/item_2/id = 2
+popup/item_3/text = "WEDGE"
+popup/item_3/id = 3
+popup/item_4/text = "WATERSPOUT"
+popup/item_4/id = 4
+popup/item_5/text = "FIRENADO"
+popup/item_5/id = 5
+
+[node name="Verdict" type="OptionButton" parent="ColorRect/PanelContainer/MarginContainer/VBoxContainer" unique_id=477842324]
+layout_mode = 2
+selected = 0
+item_count = 6
+popup/item_0/text = "FINAL LEVEL VERDICT"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+popup/item_0/separator = true
+popup/item_1/text = "L1"
+popup/item_1/id = 1
+popup/item_2/text = "L2"
+popup/item_2/id = 2
+popup/item_3/text = "L3"
+popup/item_3/id = 3
+popup/item_4/text = "L4"
+popup/item_4/id = 4
+popup/item_5/text = "L5"
+popup/item_5/id = 5
+
+[node name="SubmitButton" type="Button" parent="ColorRect/PanelContainer/MarginContainer/VBoxContainer" unique_id=1016787007]
+layout_mode = 2
+text = "SUBMIT FORM"
+
+[node name="SubmitLabel" type="Label" parent="ColorRect" unique_id=1356658864]
+layout_mode = 0
+offset_left = 416.0
+offset_top = 361.0
+offset_right = 1260.0
+offset_bottom = 426.0
+text = "(ACCURACY), (LEVEL), (FINAL PAY)"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[connection signal="pressed" from="ColorRect/PanelContainer/MarginContainer/VBoxContainer/SubmitButton" to="." method="_on_submit_button_pressed"]

@@ -132,6 +132,8 @@ func flash_record_label():
 
 func record_packet():
 	
+	GameManager.toggle_task_state.emit(true, "RECORD WIND SPEEDS")
+	
 	beep_sound.play()
 	
 	var tornado = get_tree().get_nodes_in_group("tornado")

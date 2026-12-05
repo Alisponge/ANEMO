@@ -193,7 +193,7 @@ center_of_mass = Vector3(-0.5, -1, 0)
 can_sleep = false
 freeze_mode = 1
 continuous_cd = true
-angular_damp = 3.0
+angular_damp = 2.0
 script = ExtResource("1_5df7p")
 max_engine_force = 3000.0
 interior_exit_point = NodePath("Seat/exit_seat_point")
@@ -441,6 +441,7 @@ van = NodePath("../..")
 
 [node name="Terminal" type="Node3D" parent="Interactables" unique_id=1532090027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40523237, 0, 0)
+visible = false
 script = ExtResource("9_etc3w")
 
 [node name="Monitor" type="CSGBox3D" parent="Interactables/Terminal" unique_id=379554314]
@@ -489,11 +490,11 @@ use_as_steering = true
 wheel_roll_influence = 1.0
 wheel_rest_length = 0.4
 wheel_friction_slip = 3.5
-suspension_travel = 0.4
-suspension_stiffness = 50.0
+suspension_travel = 0.25
+suspension_stiffness = 60.0
 suspension_max_force = 15000.0
-damping_compression = 2.5
-damping_relaxation = 3.0
+damping_compression = 0.5
+damping_relaxation = 0.8
 
 [node name="FRWheel" type="VehicleWheel3D" parent="." unique_id=623757071]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.64155066, -1.026)
@@ -502,11 +503,11 @@ use_as_steering = true
 wheel_roll_influence = 1.0
 wheel_rest_length = 0.4
 wheel_friction_slip = 3.5
-suspension_travel = 0.4
-suspension_stiffness = 50.0
+suspension_travel = 0.25
+suspension_stiffness = 60.0
 suspension_max_force = 15000.0
-damping_compression = 2.5
-damping_relaxation = 3.0
+damping_compression = 0.5
+damping_relaxation = 0.8
 
 [node name="BRWheel" type="VehicleWheel3D" parent="." unique_id=1952387294]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.64155066, -1.026)
@@ -514,11 +515,11 @@ use_as_traction = true
 wheel_roll_influence = 1.0
 wheel_rest_length = 0.4
 wheel_friction_slip = 3.5
-suspension_travel = 0.4
-suspension_stiffness = 50.0
+suspension_travel = 0.25
+suspension_stiffness = 60.0
 suspension_max_force = 15000.0
-damping_compression = 2.5
-damping_relaxation = 3.0
+damping_compression = 0.5
+damping_relaxation = 0.8
 
 [node name="BLWheel" type="VehicleWheel3D" parent="." unique_id=893523208]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.64193463, 1.0260843)
@@ -526,11 +527,11 @@ use_as_traction = true
 wheel_roll_influence = 1.0
 wheel_rest_length = 0.4
 wheel_friction_slip = 3.5
-suspension_travel = 0.4
-suspension_stiffness = 50.0
+suspension_travel = 0.25
+suspension_stiffness = 60.0
 suspension_max_force = 15000.0
-damping_compression = 2.5
-damping_relaxation = 3.0
+damping_compression = 0.5
+damping_relaxation = 0.8
 
 [node name="driver_camera" type="Camera3D" parent="." unique_id=2145093388 node_paths=PackedStringArray("raycast")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2865431, 2.3048959, 0.33949423)

@@ -44,6 +44,12 @@ var dirt_path_zones: Array[Rect2]
 var sea_zones: Array[Rect2]
 
 var biome
+var ns_center_x: float
+var ew_center_z: float
+var last_road_dist: float
+var half_road: float
+var road_and_verge: float
+var half_physical_size: float
 
 # Death
 
@@ -62,15 +68,15 @@ func _ready() -> void:
 		match biome:
 			"Great Plains":
 				environment.environment.volumetric_fog_density = 0.006
-				map_size = 1500
-				spacing = 1.0
+				map_size = 750
+				spacing = 2.0
 				height_scale = 20.0
 			"Coastline":
 				environment.environment.volumetric_fog_density = 0.004
-				
 				map_size = 500
 				spacing = 2.0
 				height_scale = 5.0
+				
 		generate_terrain(biome)
 
 func set_editor_owner(node: Node) -> void:
@@ -79,7 +85,7 @@ func set_editor_owner(node: Node) -> void:
 		if root:
 			node.owner = root
 
-func get_height(vx: float, vz: float) -> float:
+func get_height(vx: float, vz: float, precalc_ns_x: float = NAN, precalc_ew_z: float = NAN) -> float:
 	if noise == null:
 		return 0.0
 		
@@ -87,25 +93,28 @@ func get_height(vx: float, vz: float) -> float:
 	var vy: float = original_vy
 	
 	# Road zone
-	var dist_to_closest_road = get_curved_road_distance(vx, vz)
-	var half_road: float = road_width / 2.0
+	var ns_road_x: float
+	var ew_road_z: float
+	var dist_to_ns: float
+	var dist_to_ew: float
+	var dist_to_closest_road: float = 99999.0
 	
-	if dist_to_closest_road <= (half_road + verge_width):
-		var ns_center_x: float = road_zones[0].get_center().x
-		var ew_center_z: float = road_zones[1].get_center().y
+	if road_zones.size() >= 2:
+		ns_road_x = precalc_ns_x if not is_nan(precalc_ns_x) else (ns_center_x + sin(vz * 0.02) * 15.0)
+		ew_road_z = precalc_ew_z if not is_nan(precalc_ew_z) else (ew_center_z + sin(vx * 0.02) * 15.0)
+		dist_to_ns = abs(vx - ns_road_x)
+		dist_to_ew = abs(vz - ew_road_z)
+		dist_to_closest_road = min(dist_to_ns, dist_to_ew)
 		
-		var ns_curve = sin(vz * 0.02) * 15.0
-		var ew_curve = sin(vx * 0.02) * 15.0
-		
-		var dist_to_ns = abs(vx - (ns_center_x + ns_curve))
-		var dist_to_ew = abs(vz - (ew_center_z + ew_curve))
-		
+	last_road_dist = dist_to_closest_road
+	
+	if dist_to_closest_road <= road_and_verge:
 		var road_center_height: float = 0.0
 		
 		if dist_to_ns < dist_to_ew:
-			road_center_height = float(noise.get_noise_2d(ns_center_x + ns_curve, vz)) * float(height_scale)
+			road_center_height = float(noise.get_noise_2d(ns_road_x, vz)) * float(height_scale)
 		else:
-			road_center_height = float(noise.get_noise_2d(vx, ew_center_z + ew_curve)) * float(height_scale)
+			road_center_height = float(noise.get_noise_2d(vx, ew_road_z)) * float(height_scale)
 			
 		if dist_to_closest_road <= half_road:
 			vy = road_center_height
@@ -128,23 +137,19 @@ func get_height(vx: float, vz: float) -> float:
 		extraction_elevator_rest_height = original_vy
 		vy = -100
 	if zone_check(vx, vz, sea_zones) == true:
-		vy = original_vy - ((vz - (0.5 * map_size * spacing)) * 0.08)
+		vy = original_vy - ((vz - half_physical_size) * 0.08)
 		
 	return vy
 
 func zone_check(x: float, z: float, zones: Array[Rect2]) -> bool:
-	var point = Vector2(x, z)
 	for zone in zones:
-		if zone.has_point(point):
+		if x >= zone.position.x and x <= zone.end.x and z >= zone.position.y and z <= zone.end.y:
 			return true
 	return false
 
 func get_curved_road_distance(vx: float, vz: float) -> float:
 	if road_zones.size() < 2:
 		return 99999.0
-	
-	var ns_center_x: float = road_zones[0].get_center().x
-	var ew_center_z: float = road_zones[1].get_center().y
 	
 	var ns_curve = sin(vz * 0.02) * 15.0
 	var ew_curve = sin(vx * 0.02) * 15.0 
@@ -164,6 +169,10 @@ func generate_terrain(biome: String) -> void:
 	
 	var physical_size: float = float(map_size) * float(spacing)
 	self.position = Vector3(-physical_size / 2.0, 0, -physical_size / 2.0)
+	
+	half_road = road_width * 0.5
+	road_and_verge = half_road + verge_width
+	half_physical_size = physical_size * 0.5
 		
 	# Zone generation
 	
@@ -171,6 +180,9 @@ func generate_terrain(biome: String) -> void:
 		"Great Plains":
 			road_zones.clear()
 			road_zones = road_generation(8)
+			
+			ns_center_x = road_zones[0].get_center().x
+			ew_center_z = road_zones[1].get_center().y
 			
 			farm_zones.clear()
 			farm_zones = farmland_generation()
@@ -198,29 +210,33 @@ func generate_terrain(biome: String) -> void:
 	noise.seed = randi()
 	var height_data = PackedFloat32Array()
 	
+	var base_texture_id: float = 0.0 if biome == "Great Plains" else 4.0
+	var ew_road_z_table := PackedFloat32Array()
+	ew_road_z_table.resize(map_size + 1)
+	for x in range(map_size + 1):
+		ew_road_z_table[x] = ew_center_z + sin((float(x) * float(spacing)) * 0.02) * 15.0
+	
 	for z in range(map_size + 1):
+		var vz: float = float(z) * float(spacing)
+		var v: float = float(z)
+		var ns_road_x: float = ns_center_x + sin(vz * 0.02) * 15.0
+		var color_noise_z: float = (vz - 500.0) * 10.0
+		
 		for x in range(map_size + 1):
 			var vx: float = float(x) * float(spacing)
-			var vz: float = float(z) * float(spacing)
 			
-			var vy: float = get_height(vx, vz)
+			var vy: float = get_height(vx, vz, ns_road_x, ew_road_z_table[x])
 
 			var u: float = float(x)
-			var v: float = float(z)
 			st.set_uv(Vector2(u, v))
 			
-			var color_noise: float = noise.get_noise_2d((vx + 500.0) * 10, (vz - 500.0) * 10)
-			var noise_normalized: float = (color_noise + 1.0) / 2.0
+			var color_noise: float = noise.get_noise_2d((vx + 500.0) * 10.0, color_noise_z)
+			var noise_normalized: float = (color_noise + 1.0) * 0.5
 			var brightness: float = lerp(0.3, 1.0, noise_normalized)
 			
-			var texture_id
-			match biome:
-				"Great Plains": texture_id = 0
-				"Coastline": texture_id = 4
+			var texture_id: float = base_texture_id
 			
-			var road_dist = get_curved_road_distance(vx, vz)
-			
-			if road_dist <= road_width / 2.0:
+			if last_road_dist <= half_road:
 				texture_id = 3.0
 			elif zone_check(vx, vz, farm_zones) == true:
 				texture_id = 1.0
@@ -249,7 +265,7 @@ func generate_terrain(biome: String) -> void:
 			st.add_index(bl)
 	
 	st.generate_normals()
-	st.generate_tangents()
+	#st.generate_tangents() Removed for optimisation
 	
 	mesh = st.commit()
 	
@@ -260,7 +276,7 @@ func generate_terrain(biome: String) -> void:
 			random_walk(transmission_tower_scene, transmission_tower_distance, "TransmissionTowers")
 			
 			random_placement(tree_scene, number_of_trees, "Dotted Trees")
-			random_cluster_placement(tree_scene, 6, "Clustered Trees", 200)
+			random_cluster_placement(tree_scene, 6, "Clustered Trees", 120)
 			
 			generate_farm_objects(farm_zones, corn_spacing)
 		"Coastline":

@@ -175,10 +175,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76293373, -10.633046, 0)
 cast_shadow = 0
 mesh = SubResource("BoxMesh_2qch6")
 
-[node name="MainLight" type="SpotLight3D" parent="Tower" unique_id=240838799]
-transform = Transform3D(-0.0024241623, -0.67426324, 0.73848706, -1.4551915e-11, 0.7384893, 0.6742652, -0.9999971, 0.0016345284, -0.001790218, 0.6366019, -2.1857188, -0.18720278)
-light_color = Color(0.24039626, 0.6774373, 0.99718446, 1)
-light_energy = 10.0
-light_volumetric_fog_energy = 3.0
-shadow_enabled = true
-spot_range = 32.498753
+[node name="MainLight" type="OmniLight3D" parent="Tower" unique_id=871323007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.6366019, -2.1857188, -0.18720278)
+light_color = Color(0.89349484, 0.3473637, 0.32231474, 1)
+light_energy = 12.0
+light_volumetric_fog_energy = 15.0
+omni_range = 100.0

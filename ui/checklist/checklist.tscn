@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://dcwncj6xyostg"]
+
+[ext_resource type="Script" uid="uid://cdoqfs6ww0ctt" path="res://ui/checklist/checklist.gd" id="1_k665c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k665c"]
+bg_color = Color(0.23031491, 0.23031494, 0.23031485, 0.39215687)
+
+[sub_resource type="LabelSettings" id="LabelSettings_58pah"]
+font_size = 8
+font_color = Color(0.90588236, 0.8784314, 0.827451, 0.46666667)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4a6qc"]
+font_color = Color(0.8560673, 0.8560673, 0.85606724, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_eewsb"]
+font_size = 12
+font_color = Color(0.906527, 0.87981874, 0.8262602, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_k665c"]
+font_size = 8
+font_color = Color(0.90588236, 0.8784314, 0.827451, 0.46666667)
+
+[node name="Checklist" type="Control" unique_id=2105731221 node_paths=PackedStringArray("tasks_label", "minimised_label", "vbox")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k665c")
+tasks_label = NodePath("MarginContainer/PanelContainer/MarginContainer/VBoxContainer/Tasks")
+minimised_label = NodePath("MarginContainer/PanelContainer/MarginContainer/MinimisedLabel")
+vbox = NodePath("MarginContainer/PanelContainer/MarginContainer/VBoxContainer")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=10723214]
+layout_mode = 1
+offset_right = 131.0
+offset_bottom = 86.0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=827311028]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k665c")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer" unique_id=79454419]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="MinimisedLabel" type="Label" parent="MarginContainer/PanelContainer/MarginContainer" unique_id=217345140]
+visible = false
+layout_mode = 2
+text = "Press tab to see tasks"
+label_settings = SubResource("LabelSettings_58pah")
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer" unique_id=1155420712]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2126620695]
+layout_mode = 2
+text = "MISSION TASKS:"
+label_settings = SubResource("LabelSettings_4a6qc")
+horizontal_alignment = 1
+
+[node name="Tasks" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=531249834]
+layout_mode = 2
+text = "[ ] RECORD WIND SPEEDS
+[ ] TAKE VIDEO
+Extract at the Elevator"
+label_settings = SubResource("LabelSettings_eewsb")
+
+[node name="TabNote" type="Label" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=818034751]
+layout_mode = 2
+text = "Press tab to minimise"
+label_settings = SubResource("LabelSettings_k665c")
+horizontal_alignment = 1

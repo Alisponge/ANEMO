@@ -36,6 +36,7 @@ turbulence_influence_over_life = SubResource("CurveTexture_kj4nf")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8wxo7"]
 cull_mode = 2
+depth_draw_mode = 1
 shading_mode = 0
 albedo_color = Color(0.076389916, 0.025219062, 1.504086e-08, 1)
 billboard_mode = 3
@@ -101,7 +102,7 @@ material = SubResource("StandardMaterial3D_q7qir")
 
 [node name="vortex_particles" type="GPUParticles3D" parent="." unique_id=453024363]
 cast_shadow = 0
-amount = 3500
+amount = 3000
 lifetime = 15.0
 preprocess = 5.0
 visibility_aabb = AABB(-1000, -500, -1000, 2000, 2000, 2000)
@@ -111,7 +112,7 @@ draw_pass_1 = SubResource("QuadMesh_xt2ba")
 
 [node name="debris" type="GPUParticles3D" parent="." unique_id=1290279137]
 cast_shadow = 0
-amount = 1000
+amount = 500
 lifetime = 10.0
 visibility_aabb = AABB(-1000, -500, -1000, 2000, 2000, 2000)
 local_coords = true

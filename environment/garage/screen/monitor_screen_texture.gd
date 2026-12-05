@@ -1,15 +1,21 @@
 extends MeshInstance3D
 
 @export var screen_viewport: SubViewport
-@onready var map_ui = $TerminalLogic/SubViewport/MonitorScreen.find_child("MapContainer", true, false)
-@onready var screen_scene: Control = $TerminalLogic/SubViewport/MonitorScreen
+@onready var map_ui = $TerminalLogic/SubViewport/MapUI.find_child("MapContainer", true, false)
+@onready var screen_scene: Control = $TerminalLogic/SubViewport/MapUI
+
+@export_category("Screens")
+@export var map_screen: Control
+@export var diagnosis_screen: Control
 
 var is_dragging: bool = false
+var active_screen: String
 
 func _ready() -> void:
 	
 	# Signals
 	
+	GameManager.change_terminal_screen.connect(change_terminal_screen)
 	screen_scene.map_drag_started.connect(_on_map_drag_started)
 	
 	# Material connection
@@ -21,6 +27,31 @@ func _ready() -> void:
 		mat.albedo_texture = screen_viewport.get_texture()
 		mat.emission_texture = screen_viewport.get_texture()
 	
+	print("garage entry state is " + GameManager.garage_entry_state )
+	
+	match GameManager.garage_entry_state:
+		"from_menu":
+			set_screen("map")
+		"from_mission_failure":
+			set_screen("map")
+		"from_mission_success":
+			set_screen("diagnosis")
+
+func change_terminal_screen(screen: String):
+	set_screen(screen)
+
+func set_screen(screen: String) -> void:
+	print("SCREEN: Set to " + screen)
+	if screen == "map":
+		active_screen = "map"
+		map_screen.show()
+		diagnosis_screen.hide()
+	elif screen == "diagnosis":
+		active_screen = "diagnosis"
+		diagnosis_screen.show()
+		map_screen.hide()
+	else:
+		print("SCREEN: Not recognised inputed screen")
 
 # Map-dragging logic
 
@@ -52,3 +83,6 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		is_dragging = false
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	if event is InputEventKey:
+		screen_viewport.push_input(event)

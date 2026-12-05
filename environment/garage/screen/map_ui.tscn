@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bdywhgpl6inng"]
 
-[ext_resource type="Script" uid="uid://l5nlwvcutc8u" path="res://environment/garage/monitor/monitor_button_interaction.gd" id="1_qb77y"]
+[ext_resource type="Script" uid="uid://l5nlwvcutc8u" path="res://environment/garage/screen/monitor_button_interaction.gd" id="1_qb77y"]
 [ext_resource type="Texture2D" uid="uid://hj86b76kd3xx" path="res://environment/garage/terminal/map.png" id="2_2ir0e"]
 [ext_resource type="Script" uid="uid://bs3kgvjov1nx4" path="res://systems/managers/mission_manager.gd" id="2_njfae"]
-[ext_resource type="Script" uid="uid://ckfwr07tb66ms" path="res://environment/garage/monitor/map_container.gd" id="2_nvoua"]
-[ext_resource type="Shader" uid="uid://170an3sq8x0d" path="res://environment/garage/monitor/radar_map.gdshader" id="3_eu0jv"]
-[ext_resource type="Texture2D" uid="uid://dqayv2mi8l6a6" path="res://environment/garage/monitor/monitor_screen.tres" id="4_cbhsb"]
+[ext_resource type="Script" uid="uid://ckfwr07tb66ms" path="res://environment/garage/screen/map_container.gd" id="2_nvoua"]
+[ext_resource type="Shader" uid="uid://170an3sq8x0d" path="res://environment/garage/screen/radar_map.gdshader" id="3_eu0jv"]
+[ext_resource type="Texture2D" uid="uid://dqayv2mi8l6a6" path="res://environment/garage/screen/monitor_screen.tres" id="4_cbhsb"]
 [ext_resource type="Texture2D" uid="uid://drbjk8cfet02" path="res://environment/garage/terminal/map/regions/great_plains.png" id="6_iotre"]
 [ext_resource type="Texture2D" uid="uid://dn30s21auc6o0" path="res://environment/garage/terminal/map/regions/coastline.png" id="7_nvoua"]
 [ext_resource type="Texture2D" uid="uid://dh17appgnws30" path="res://environment/garage/terminal/map/regions/the_giants_causeway.png" id="8_sb0to"]
@@ -30,15 +30,17 @@ shader = ExtResource("3_eu0jv")
 shader_parameter/pixel_grid = Vector2(192, 128)
 shader_parameter/wind_velocity = Vector2(0.001, 0.001)
 
-[node name="MonitorScreen" type="Control" unique_id=873341822]
+[sub_resource type="LabelSettings" id="LabelSettings_uco74"]
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_ku4sv"]
+font_size = 20
+
+[node name="MapUI" type="Control" unique_id=873341822]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -364.0
-offset_top = 4.0
-offset_right = 404.0
-offset_bottom = 436.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_qb77y")
@@ -384,13 +386,14 @@ visible = false
 layout_mode = 2
 text = "START SHIFT"
 
-[node name="MissionManager" type="Node" parent="." unique_id=2013168201 node_paths=PackedStringArray("map_display", "h_container", "info_panel", "time_label")]
+[node name="MissionManager" type="Node" parent="." unique_id=2013168201 node_paths=PackedStringArray("map_display", "h_container", "info_panel", "time_label", "csml")]
 script = ExtResource("2_njfae")
 map_texture = ExtResource("21_sb0to")
 map_display = NodePath("../MapContainer")
 h_container = NodePath("../MarginContainer/VBoxContainer/HBoxContainer")
 info_panel = NodePath("../InfoBox")
 time_label = NodePath("../PanelContainers/BottomPanel/MarginContainer/TimeLabel")
+csml = NodePath("../PanelContainers/LeftPanelContainer/LeftPanel/MarginContainer/VBoxContainer/CSMLabel")
 
 [node name="InfoBox" type="PanelContainer" parent="." unique_id=823313825]
 visible = false
@@ -432,9 +435,20 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="MapInfoLabel" type="Label" parent="PanelContainers/LeftPanelContainer/LeftPanel/MarginContainer" unique_id=960990498]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainers/LeftPanelContainer/LeftPanel/MarginContainer" unique_id=1280964232]
+layout_mode = 2
+alignment = 1
+
+[node name="MapInfoLabel" type="Label" parent="PanelContainers/LeftPanelContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=960990498]
 layout_mode = 2
 text = "ACTIVE TORNADOS: 2"
+label_settings = SubResource("LabelSettings_uco74")
+horizontal_alignment = 1
+
+[node name="CSMLabel" type="Label" parent="PanelContainers/LeftPanelContainer/LeftPanel/MarginContainer/VBoxContainer" unique_id=1860130616]
+layout_mode = 2
+text = "NO MISSION SELECTED"
+label_settings = SubResource("LabelSettings_ku4sv")
 horizontal_alignment = 1
 
 [node name="BottomPanel" type="PanelContainer" parent="PanelContainers" unique_id=272495799]

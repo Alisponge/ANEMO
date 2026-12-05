@@ -77,7 +77,7 @@ func _ready() -> void:
 	player_camera = player.get_node("Camera3D")
 	
 	# Check garage entry state to determine what happens
-	
+
 	match GameManager.garage_entry_state:
 		"from_menu":
 			player.set_process_unhandled_input(false)
@@ -102,8 +102,6 @@ func _ready() -> void:
 			player.toggle_drive()
 		_:
 			print("GARAGE: No entry state set")
-		
-	GameManager.garage_entry_state = "default"
 
 func open_garage_door(is_instant: bool = false) -> void:
 	

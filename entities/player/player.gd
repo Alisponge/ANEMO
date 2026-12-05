@@ -18,6 +18,7 @@ const FOOTSTEP_DELAY = 0.5 # Time between footsteps
 @export var noclip_speed: float = 15.0
 
 @export_category("UI")
+@export var checklist: Control
 @export var inv_ui: MarginContainer
 
 @export_category("Colliders")
@@ -53,8 +54,17 @@ var crouching: bool = false
 var is_noclip: bool = false
 var previous_velocity: Vector3 = Vector3.ZERO
 
+# Mission Checklist
+
+func toggle_checklist(p: bool):
+	if p == true:
+		checklist.show()
+	if p == false:
+		checklist.hide()
+
 # Inventory
 
+var can_use_inventory: bool = true
 var inventory: Array[ItemData] = [null, null, null]
 
 var current_slot: int = 0
@@ -129,7 +139,7 @@ func hold_item(slot: int) -> void:
 		current_item_instance = inventory[slot - 1].equip_scene.instantiate()
 		camera.add_child(current_item_instance)
 
-func unequip_item() -> void:	
+func unequip_item() -> void:
 	if current_item_instance:
 		current_item_instance.queue_free()
 		current_item_instance = null
@@ -291,11 +301,16 @@ func _ready():
 	
 	if get_tree().current_scene != null and get_tree().current_scene.name == "MainRoom":
 		give_player("flashlight")
+		give_player("camera")
 		toggle_drive()
 		
 		van_node.sleeping = false
+		
+		toggle_checklist(true)
+	else:
+		toggle_checklist(false)
 	
-	give_player("tracker_pod")
+	#give_player("tracker_pod")
 	
 func give_player(item: String) -> void:
 	pickup_item(item)
@@ -330,30 +345,31 @@ func _unhandled_input(event):
 	
 	# Inventory
 	
-	if event.is_action_pressed("inv_1"):
-		if GameManager.right_hand_out or is_driving: return
-		if current_slot == 1:
-			unequip_item()
-		else:
-			hold_item(1)
-		
-	if event.is_action_pressed("inv_2"):
-		if GameManager.right_hand_out or is_driving: return
-		if current_slot == 2:
-			unequip_item()
-		else:
-			hold_item(2)
+	if can_use_inventory:
+		if event.is_action_pressed("inv_1"):
+			if GameManager.right_hand_out or is_driving: return
+			if current_slot == 1:
+				unequip_item()
+			else:
+				hold_item(1)
 			
-	if event.is_action_pressed("inv_3"):
-		if GameManager.right_hand_out or is_driving: return
-		if current_slot == 3:
-			unequip_item()
-		else:
-			hold_item(3)
-	
-	if event.is_action_pressed("drop_item"):
-		if GameManager.right_hand_out or is_driving: return
-		drop_item(current_slot)
+		if event.is_action_pressed("inv_2"):
+			if GameManager.right_hand_out or is_driving: return
+			if current_slot == 2:
+				unequip_item()
+			else:
+				hold_item(2)
+				
+		if event.is_action_pressed("inv_3"):
+			if GameManager.right_hand_out or is_driving: return
+			if current_slot == 3:
+				unequip_item()
+			else:
+				hold_item(3)
+		
+		if event.is_action_pressed("drop_item"):
+			if GameManager.right_hand_out or is_driving: return
+			drop_item(current_slot)
 	
 	# Noclip
 	

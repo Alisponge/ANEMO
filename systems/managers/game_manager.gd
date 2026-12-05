@@ -32,6 +32,10 @@ var diagnosis: int
 
 signal accepted_mission()
 
+# Tasks
+
+signal toggle_task_state(state: bool, task: String)
+
 # Player
 
 var player_pos: Vector3
@@ -69,6 +73,7 @@ var current_tornado: Dictionary = {
 var collected_packets: Array = []
 var tornado_pos: Vector3
 signal print_mission_results
+signal change_terminal_screen(screen: String)
 
 # Van
 

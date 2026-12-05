@@ -16,7 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://csy6gq8vgyrsj" path="res://environment/terrain/textures/grass.png" id="12_qujmj"]
 [ext_resource type="PackedScene" uid="uid://q0jfk611ee68" path="res://environment/garage_terrain/garage_hill.tscn" id="13_sxreb"]
 [ext_resource type="PackedScene" uid="uid://ceeyj41j0nya7" path="res://environment/garage/furniture/chair/chair.glb" id="14_i0vnj"]
-[ext_resource type="Texture2D" uid="uid://dqayv2mi8l6a6" path="res://environment/garage/monitor/monitor_screen.tres" id="15_rsbdb"]
+[ext_resource type="Texture2D" uid="uid://dqayv2mi8l6a6" path="res://environment/garage/screen/monitor_screen.tres" id="15_rsbdb"]
 [ext_resource type="PackedScene" uid="uid://coyc4wbat7aqn" path="res://environment/garage/furniture/desk/desk.glb" id="16_db7n0"]
 [ext_resource type="PackedScene" uid="uid://fs57oyerdk67" path="res://environment/garage/terminal/terminal.tscn" id="17_af1n2"]
 [ext_resource type="PackedScene" uid="uid://tm4cu1ynssih" path="res://environment/garage/furniture/desk/lamp.tscn" id="17_iychu"]

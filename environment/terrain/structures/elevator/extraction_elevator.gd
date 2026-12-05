@@ -36,5 +36,5 @@ func lower_elevator() -> void:
 	
 	tween.tween_callback(func():
 		GameManager.garage_entry_state = "from_mission_success"
-		FadeTransition.transition_to_scene("ui/diagnosis/diagnosis_screen.tscn", true)
+		FadeTransition.transition_to_scene("res://environment/garage/garage.tscn", true)
 	)

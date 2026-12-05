@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://fs57oyerdk67"]
+
+[ext_resource type="PackedScene" uid="uid://dn4t63x3vbjgt" path="res://environment/garage/terminal/terminal.glb" id="1_eobbk"]
+[ext_resource type="Script" uid="uid://b4u0vh4molkic" path="res://environment/garage/screen/monitor_screen_texture.gd" id="2_ss01p"]
+[ext_resource type="Script" uid="uid://54dcfr0r3ubl" path="res://environment/garage/screen/monitor_interaction.gd" id="3_iaexm"]
+[ext_resource type="PackedScene" uid="uid://ber3h8i2eqdd7" path="res://environment/garage/screen/diagnosis_ui.tscn" id="4_gglgn"]
+[ext_resource type="PackedScene" uid="uid://bdywhgpl6inng" path="res://environment/garage/screen/map_ui.tscn" id="4_iaexm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iaexm"]
+resource_local_to_scene = true
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iaexm"]
+size = Vector3(3, 0.001, 2)
+
+[node name="Terminal" type="Node3D" unique_id=748188990]
+
+[node name="terminal" parent="." unique_id=395863799 instance=ExtResource("1_eobbk")]
+
+[node name="Screen" parent="terminal" index="1" node_paths=PackedStringArray("screen_viewport", "map_screen", "diagnosis_screen")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0.06)
+material_override = SubResource("StandardMaterial3D_iaexm")
+script = ExtResource("2_ss01p")
+screen_viewport = NodePath("TerminalLogic/SubViewport")
+map_screen = NodePath("TerminalLogic/SubViewport/MapUI")
+diagnosis_screen = NodePath("TerminalLogic/SubViewport/DiagnosisUi")
+
+[node name="TerminalLogic" type="Node3D" parent="terminal/Screen" index="0" unique_id=1699519814]
+
+[node name="SubViewport" type="SubViewport" parent="terminal/Screen/TerminalLogic" unique_id=1055399345]
+size = Vector2i(1600, 1200)
+
+[node name="MapUI" parent="terminal/Screen/TerminalLogic/SubViewport" unique_id=873341822 instance=ExtResource("4_iaexm")]
+
+[node name="DiagnosisUi" parent="terminal/Screen/TerminalLogic/SubViewport" unique_id=990937758 instance=ExtResource("4_gglgn")]
+
+[node name="Area3D" type="Area3D" parent="terminal/Screen/TerminalLogic" unique_id=1317915585 node_paths=PackedStringArray("viewport", "screen_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+script = ExtResource("3_iaexm")
+viewport = NodePath("../SubViewport")
+screen_mesh = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="terminal/Screen/TerminalLogic/Area3D" unique_id=985793389]
+shape = SubResource("BoxShape3D_iaexm")
+
+[editable path="terminal"]

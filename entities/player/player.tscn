@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dop6qtc0acb4n"]
 
 [ext_resource type="Script" uid="uid://dc0ls3jcs2m1y" path="res://entities/player/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://dcwncj6xyostg" path="res://ui/checklist/checklist.tscn" id="2_j3ovn"]
 [ext_resource type="Script" uid="uid://bxnml4i8feipn" path="res://entities/player/master_camera.gd" id="2_qhqgy"]
 [ext_resource type="Script" uid="uid://dgnncjfljte4i" path="res://entities/player/hand_manager.gd" id="3_qhqgy"]
 [ext_resource type="Shader" uid="uid://byjcsphupyakd" path="res://ui/screen_overlap.gdshader" id="4_dqkch"]
@@ -42,7 +43,7 @@ random_volume_offset_db = 1.0
 streams_count = 1
 stream_0/stream = ExtResource("6_8fjmc")
 
-[node name="Player" type="CharacterBody3D" unique_id=618453603 node_paths=PackedStringArray("message_label", "hand_manager", "camera", "player_raycast", "inv_ui", "standing_shape", "crouching_shape", "footstep_ray", "concrete_footstep", "hud", "slot_1", "slot_2", "slot_3", "slot_1_img", "slot_2_img", "slot_3_img") groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=618453603 node_paths=PackedStringArray("message_label", "hand_manager", "camera", "player_raycast", "checklist", "inv_ui", "standing_shape", "crouching_shape", "footstep_ray", "concrete_footstep", "hud", "slot_1", "slot_2", "slot_3", "slot_1_img", "slot_2_img", "slot_3_img") groups=["player"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 collision_layer = 2
 collision_mask = 51
@@ -52,6 +53,7 @@ hand_manager = NodePath("Camera3D/HandManager")
 camera = NodePath("Camera3D")
 player_raycast = NodePath("Camera3D/RayCast3D")
 standing_height = Vector3(0, 0.422, 0)
+checklist = NodePath("Checklist")
 inv_ui = NodePath("HUD/Inventory")
 standing_shape = NodePath("StandingCollider")
 crouching_shape = NodePath("CrouchingCollider")
@@ -64,6 +66,8 @@ slot_3 = NodePath("HUD/Inventory/InventoryVBox/InventoryHBox/Slot3")
 slot_1_img = NodePath("HUD/Inventory/InventoryVBox/InventoryHBox/Slot1/MarginContainer/TextureRect")
 slot_2_img = NodePath("HUD/Inventory/InventoryVBox/InventoryHBox/Slot2/MarginContainer/TextureRect")
 slot_3_img = NodePath("HUD/Inventory/InventoryVBox/InventoryHBox/Slot3/MarginContainer/TextureRect")
+
+[node name="Checklist" parent="." unique_id=2105731221 instance=ExtResource("2_j3ovn")]
 
 [node name="StandingCollider" type="CollisionShape3D" parent="." unique_id=1793632824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08830571, 0)
