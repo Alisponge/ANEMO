@@ -280,6 +280,7 @@ func play_footstep_sound(surface: String):
 func end_chase(reason: String) -> void:
 	set_physics_process(false)
 	set_process_unhandled_input(false)
+	hide_ui()
 
 func _ready():
 	message_label.hide()

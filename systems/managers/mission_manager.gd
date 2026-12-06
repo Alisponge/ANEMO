@@ -12,6 +12,7 @@ extends Node
 
 @export_category("Labels")
 @export var csml: Label # Curret selected mission label / Map info
+@export var mil: Label # Map info label
 
 var current_missions: Array
 var time_h: int = 1
@@ -27,6 +28,9 @@ func _ready() -> void:
 	var height = image.get_height()
 	
 	var missions: Array = make_missions("r", 4)
+	
+	mil.text = "CURRENT ACTIVE MISSIONS: " + str(len(missions))
+	
 	for mission in missions:
 		
 		# Flat button
@@ -86,6 +90,64 @@ func _ready() -> void:
 		else:
 			print("Could not find place to put it")
 
+func make_tasks(biome: String, amount: int) -> Array[Dictionary]: # amount = the number of tasks
+	var tasks: Array[Dictionary] = []
+	
+	# is_w and is_v etc are for checking if a task of that type has been generated yet.
+	var is_w: bool = false
+	var is_v: bool = false
+	
+	for n in amount:
+		
+		var task
+		var found: bool = false
+		var attempts: int = 0
+		
+		if biome == "Great Plains":
+			while found == false and attempts < 100: # needs work because it doesnt do anything if the number of attemps is over 100
+				task = great_plains_tasks[randi_range(0, len(great_plains_tasks) - 1)]
+				
+				match task["type"]:
+					"w": 
+						if is_w:
+							attempts += 1
+							continue
+						else:
+							is_w = true
+							found = true
+					"v": 
+						if is_v:
+							attempts += 1
+							continue
+						else:
+							is_v = true
+							found = true
+				
+			tasks.append(task)
+		else:
+			print("MISSION TASK GENERATION: Unrecognised biome")
+			return []
+	return tasks
+
+var new_task = {
+			"name": "",
+			"value": 0,
+			"type": "",
+			"number": 1, # The amount of times that the requirement must be complete
+			"current_number": 0,
+			"completed": false
+		}
+
+func create_task(t_name: String, t_value: float, t_type: String, t_num: int) -> Dictionary: # for type, w = wind speed, v = video
+	var task: Dictionary = new_task.duplicate()
+	task["name"] = t_name
+	task["value"] = t_value
+	task["type"] = t_type
+	task["number"] = t_num
+	return task
+
+var great_plains_tasks: Array = [create_task("MEASURE AMBIENT WIND SPEED", 10, "w", 10), create_task("MEASURE WIND SPEED AT 250M", 20, "w", 5), create_task("MEASURE WIND SPEED AT 100M", 50, "w", 3), create_task("TAKE VIDEO OF DAMAGE", 20, "v", 1), create_task("TAKE VIDEO OF FUNNEL FROM UP CLOSE", 30, "v", 1)]
+
 func _on_mission_button_pressed(mission) -> void:
 	GameManager.current_tornado["shape"] = mission.shape
 	GameManager.current_tornado["level"] = mission.level
@@ -95,6 +157,7 @@ func _on_mission_button_pressed(mission) -> void:
 	GameManager.current_mission_information["biome"] = mission.biome
 	GameManager.current_mission_information["danger_rating"] = mission.danger_rating
 	GameManager.current_mission_information["base_pay"] = mission.base_pay
+	GameManager.current_mission_information["tasks"] = mission.tasks
 	
 	GameManager.open_garage_door.emit()
 	
@@ -106,7 +169,7 @@ func update_current_mission_label() -> void:
 	var bp = GameManager.current_mission_information["base_pay"]
 	csml.text = ("CURRENT MISSION:\n" + "BIOME: " + str(b) + "\n DANGER RATING: " + str(dr) + "\n BASE PAY: " + str(bp))
 
-func make_missions(type: String, amount: int): # Type either "rural", "suburban", or "urban". Amount any int.
+func make_missions(type: String, amount: int): # type = random or not , amount = the number of missions
 	current_missions.clear()
 	
 	# Defining mission qualities
@@ -165,7 +228,7 @@ func make_missions(type: String, amount: int): # Type either "rural", "suburban"
 			
 			# Base Pay
 			
-			var mult = 2.5 + randf_range(-0.25, 0.25)
+			var mult = randf_range(0.4, 0.5)
 			base_pay = roundi(danger_rating * mult)
 			
 			var new_mission: Dictionary = {
@@ -176,7 +239,8 @@ func make_missions(type: String, amount: int): # Type either "rural", "suburban"
 				"biome": biome,
 				"mission_objective": "Observe and Diagnose",
 				"danger_rating": danger_rating,
-				"base_pay": base_pay
+				"base_pay": base_pay,
+				"tasks": make_tasks(biome, 2)
 			}
 			
 			current_missions.append(new_mission)

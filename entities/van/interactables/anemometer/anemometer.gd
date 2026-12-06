@@ -130,9 +130,37 @@ func flash_record_label():
 	await get_tree().create_timer(0.5).timeout
 	record_label.hide()
 
+func task_check() -> void:
+	GameManager.toggle_task_state.emit(true, "RECORD WIND SPEEDS")
+	var v_pos = GameManager.van_pos
+	var t_pos = GameManager.tornado_pos
+	var dist = v_pos.distance_to(t_pos)
+	
+	for task in GameManager.current_mission_information["tasks"]:
+		if task["type"] != "w":
+			continue
+			
+		match task["name"]:
+			"MEASURE AMBIENT WIND SPEED":
+				if dist > 500:
+					task["current_number"] += 1
+			"MEASURE WIND SPEED AT 250M":
+				if dist > 200 and dist < 300:
+					task["current_number"] += 1
+			"MEASURE WIND SPEED AT 100M":
+				if dist < 125:
+					task["current_number"] += 1
+		
+		if task["current_number"] >= task["number"]:
+			print("current number: " + str(task["current_number"]))
+			GameManager.toggle_task_state.emit(true, task["name"])
+		
+		GameManager.update_task_number.emit()
+
+
 func record_packet():
 	
-	GameManager.toggle_task_state.emit(true, "RECORD WIND SPEEDS")
+	task_check()
 	
 	beep_sound.play()
 	

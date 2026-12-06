@@ -35,6 +35,7 @@ signal accepted_mission()
 # Tasks
 
 signal toggle_task_state(state: bool, task: String)
+signal update_task_number()
 
 # Player
 
@@ -60,7 +61,8 @@ var current_mission_information: Dictionary = {
 	"ef_estimate": "",
 	"biome": "",
 	"danger_rating": "",
-	"base_pay": ""
+	"base_pay": "",
+	"tasks": []
 }
 
 var current_tornado: Dictionary = {

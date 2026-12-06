@@ -386,7 +386,7 @@ visible = false
 layout_mode = 2
 text = "START SHIFT"
 
-[node name="MissionManager" type="Node" parent="." unique_id=2013168201 node_paths=PackedStringArray("map_display", "h_container", "info_panel", "time_label", "csml")]
+[node name="MissionManager" type="Node" parent="." unique_id=2013168201 node_paths=PackedStringArray("map_display", "h_container", "info_panel", "time_label", "csml", "mil")]
 script = ExtResource("2_njfae")
 map_texture = ExtResource("21_sb0to")
 map_display = NodePath("../MapContainer")
@@ -394,6 +394,7 @@ h_container = NodePath("../MarginContainer/VBoxContainer/HBoxContainer")
 info_panel = NodePath("../InfoBox")
 time_label = NodePath("../PanelContainers/BottomPanel/MarginContainer/TimeLabel")
 csml = NodePath("../PanelContainers/LeftPanelContainer/LeftPanel/MarginContainer/VBoxContainer/CSMLabel")
+mil = NodePath("../PanelContainers/LeftPanelContainer/LeftPanel/MarginContainer/VBoxContainer/MapInfoLabel")
 
 [node name="InfoBox" type="PanelContainer" parent="." unique_id=823313825]
 visible = false
