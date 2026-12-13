@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://dgnncjfljte4i" path="res://entities/player/hand_manager.gd" id="16_n7vv1"]
 [ext_resource type="PackedScene" uid="uid://dnu7xreaknkeg" path="res://entities/van/interactables/shifter/shifter.tscn" id="16_p6ryh"]
 [ext_resource type="Script" uid="uid://5hip1j6dml31" path="res://entities/van/screen_face.gd" id="17_h8jyc"]
+[ext_resource type="PackedScene" uid="uid://bo8uevtgtatqe" path="res://entities/van/wheel_mesh.glb" id="18_q0m7k"]
 [ext_resource type="PackedScene" uid="uid://t4a7xp15s0ba" path="res://entities/van/interactables/backdoor/back_sliding_door.tscn" id="19_h8jyc"]
 [ext_resource type="Texture2D" uid="uid://cny1lruo1j73k" path="res://entities/player/right_hand.png" id="22_xj4sg"]
 [ext_resource type="Texture2D" uid="uid://ddbohjhwh7oug" path="res://entities/player/left_hand.png" id="23_q0m7k"]
@@ -348,39 +349,45 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0022888184, 0.0002861023, 
 shape = SubResource("BoxShape3D_6shvx")
 
 [node name="BackSlidingDoor" parent="Interactables" unique_id=1926316879 instance=ExtResource("19_h8jyc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6813635, 1.857647, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6813635, 1.7979105, 0)
 
 [node name="FLWheel" type="VehicleWheel3D" parent="." unique_id=915528560]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.736836, 0.44023365, 1.1984664)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.737, 0.651, 1.198)
 use_as_traction = true
 use_as_steering = true
 wheel_roll_influence = 1.0
-wheel_rest_length = 0.4
+wheel_rest_length = 0.25
 wheel_friction_slip = 3.5
 suspension_travel = 0.25
 suspension_stiffness = 60.0
 suspension_max_force = 15000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
+
+[node name="wheel_mesh" parent="FLWheel" unique_id=2001740711 instance=ExtResource("18_q0m7k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="FRWheel" type="VehicleWheel3D" parent="." unique_id=623757071]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.737, 0.44, -1.198)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.737, 0.651, -1.198)
 use_as_traction = true
 use_as_steering = true
 wheel_roll_influence = 1.0
-wheel_rest_length = 0.4
+wheel_rest_length = 0.25
 wheel_friction_slip = 3.5
 suspension_travel = 0.25
 suspension_stiffness = 60.0
 suspension_max_force = 15000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
+
+[node name="wheel_mesh" parent="FRWheel" unique_id=129313528 instance=ExtResource("18_q0m7k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
 [node name="BRWheel" type="VehicleWheel3D" parent="." unique_id=1952387294]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.762, 0.44, -1.198)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.7848702, 0.65086347, -1.198)
 use_as_traction = true
 wheel_roll_influence = 1.0
-wheel_rest_length = 0.4
+wheel_rest_length = 0.25
 wheel_friction_slip = 3.5
 suspension_travel = 0.25
 suspension_stiffness = 60.0
@@ -388,17 +395,23 @@ suspension_max_force = 15000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
 
+[node name="wheel_mesh" parent="BRWheel" unique_id=616676894 instance=ExtResource("18_q0m7k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
 [node name="BLWheel" type="VehicleWheel3D" parent="." unique_id=893523208]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.76224756, 0.44, 1.198)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.762, 0.651, 1.198)
 use_as_traction = true
 wheel_roll_influence = 1.0
-wheel_rest_length = 0.4
+wheel_rest_length = 0.25
 wheel_friction_slip = 3.5
 suspension_travel = 0.25
 suspension_stiffness = 60.0
 suspension_max_force = 15000.0
 damping_compression = 3.0
 damping_relaxation = 3.0
+
+[node name="wheel_mesh" parent="BLWheel" unique_id=1697628048 instance=ExtResource("18_q0m7k")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.02547121)
 
 [node name="driver_camera" type="Camera3D" parent="." unique_id=2145093388 node_paths=PackedStringArray("raycast")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.8224028, 2.3048959, 0.42625403)

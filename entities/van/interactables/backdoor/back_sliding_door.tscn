@@ -1,35 +1,12 @@
-[gd_scene format=3 uid="uid://t4a7xp15s0ba"]
+[gd_scene format=4 uid="uid://t4a7xp15s0ba"]
 
 [ext_resource type="Script" uid="uid://dovh8q0p2bv8v" path="res://entities/van/interactables/backdoor/sliding_back_door.gd" id="1_b2wnb"]
-[ext_resource type="Texture2D" uid="uid://bumit2jpxkjnq" path="res://entities/van/interactables/shutter/back_shutter.png" id="2_hh2do"]
-[ext_resource type="Texture2D" uid="uid://bb0tt80q30h2i" path="res://entities/van/interactables/shutter/back_shutter_outside.png" id="3_jwbxm"]
 [ext_resource type="Script" uid="uid://dmfp3yndnjg5m" path="res://systems/relays/linear_drag_component.gd" id="4_hh2do"]
+[ext_resource type="Texture2D" uid="uid://bo277dovcc1wx" path="res://entities/van/interactables/shutter/door_mesh_van_paint.png" id="5_djhw1"]
 [ext_resource type="AudioStream" uid="uid://di1tf00jo2lye" path="res://entities/van/audio/shutter_falling.wav" id="5_jwbxm"]
+[ext_resource type="Texture2D" uid="uid://icpv0w360w1l" path="res://entities/van/interactables/shutter/door_mesh_back_shutter_outside.png" id="6_arsw5"]
 [ext_resource type="AudioStream" uid="uid://b521wx51ahdn" path="res://entities/van/audio/door_thud.wav" id="6_tnicw"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53tnr"]
-albedo_color = Color(0.19076231, 0.19076234, 0.19076231, 1)
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_t65kn"]
-material = SubResource("StandardMaterial3D_53tnr")
-size = Vector3(0.1, 2.2, 1.9)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_myv0h"]
-albedo_texture = ExtResource("2_hh2do")
-texture_filter = 0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_pgl5x"]
-material = SubResource("StandardMaterial3D_myv0h")
-size = Vector2(1.9, 2.2)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pnw6c"]
-albedo_texture = ExtResource("3_jwbxm")
-texture_filter = 0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_w8mf0"]
-material = SubResource("StandardMaterial3D_pnw6c")
-size = Vector2(1.9, 2.2)
+[ext_resource type="Texture2D" uid="uid://ct44duf65l4d0" path="res://entities/van/interactables/shutter/door_mesh_back_shutter_inside.png" id="7_5n3k3"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jwbxm"]
 random_pitch = 1.05
@@ -66,7 +43,7 @@ func process_drag(mouse_delta: Vector2):
 "
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_spy6p"]
-size = Vector3(0.25704384, 0.18951416, 1.8969479)
+size = Vector3(0.21659738, 0.18951416, 2.0034118)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dtj2d"]
 size = Vector3(0.12570801, 1.5568626, 1.359739)
@@ -76,24 +53,732 @@ random_pitch = 1.1
 streams_count = 1
 stream_0/stream = ExtResource("6_tnicw")
 
+[sub_resource type="Curve3D" id="Curve3D_djhw1"]
+bake_interval = 0.02
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, -1.0999974, 0, 0, 0, 0, 0, 0, 0, 0, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.007944462, 0.8960995, 0, 0, 0, 0, 0, 0, 0, -0.027363023, 0.9381224, 0, 0, 0, 0, 0, 0, 0, -0.056698255, 0.97329915, 0, 0, 0, 0, 0, 0, 0, -0.09375, 0.9993868, 0, 0, 0, 0, 0, 0, 0, -0.135839, 1.0148085, 0, 0, 0, 0, 0, 0, 0, -0.18, 1.0187473, 0, 0, 0, 0, 0, 0, 0, -0.22319043, 1.0111862, 0, 0, 0, 0, 0, 0, 0, -0.2625, 0.99289155, 0, 0, 0, 0, 0, 0, 0, -0.2953468, 0.9653442, 0, 0, 0, 0, 0, 0, 0, -0.3196466, 0.9306224, 0, 0, 0, 0, 0, 0, 0, -0.33394444, 0.8912467, 0, 0, 0, 0, 0, 0, 0, -0.3375, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.3303222, 0.80971867, 0, 0, 0, 0, 0, 0, 0, -0.31315142, 0.7731224, 0, 0, 0, 0, 0, 0, 0, -0.28739184, 0.74260557, 0, 0, 0, 0, 0, 0, 0, -0.255, 0.72009355, 0, 0, 0, 0, 0, 0, 0, -0.21833757, 0.7069196, 0, 0, 0, 0, 0, 0, 0, -0.18, 0.7037474, 0, 0, 0, 0, 0, 0, 0, -0.142633, 0.71054184, 0, 0, 0, 0, 0, 0, 0, -0.10875, 0.7265888, 0, 0, 0, 0, 0, 0, 0, -0.080563106, 0.7505605, 0, 0, 0, 0, 0, 0, 0, -0.059838977, 0.78062236, 0, 0, 0, 0, 0, 0, 0, -0.047788903, 0.8145715, 0, 0, 0, 0, 0, 0, 0, -0.045, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.051411126, 0.8844527, 0, 0, 0, 0, 0, 0, 0, -0.066334166, 0.9156224, 0, 0, 0, 0, 0, 0, 0, -0.08851806, 0.9414793, 0, 0, 0, 0, 0, 0, 0, -0.11625, 0.9604156, 0, 0, 0, 0, 0, 0, 0, -0.14748585, 0.9713418, 0, 0, 0, 0, 0, 0, 0, -0.18, 0.9737474, 0, 0, 0, 0, 0, 0, 0, -0.21154357, 0.9677196, 0, 0, 0, 0, 0, 0, 0, -0.24, 0.9539204, 0, 0, 0, 0, 0, 0, 0, -0.26352698, 0.93352437, 0, 0, 0, 0, 0, 0, 0, -0.28067544, 0.90812236, 0, 0, 0, 0, 0, 0, 0, -0.29047775, 0.8795998, 0, 0, 0, 0, 0, 0, 0, -0.2925, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.28685555, 0.82136554, 0, 0, 0, 0, 0, 0, 0, -0.27418026, 0.7956224, 0, 0, 0, 0, 0, 0, 0, -0.25557205, 0.7744253, 0, 0, 0, 0, 0, 0, 0, -0.2325, 0.75906473, 0, 0, 0, 0, 0, 0, 0, -0.20669071, 0.7503863, 0, 0, 0, 0, 0, 0, 0, -0.18, 0.7487474, 0, 0, 0, 0, 0, 0, 0, -0.15427986, 0.75400853, 0, 0, 0, 0, 0, 0, 0, -0.13125, 0.7655599, 0, 0, 0, 0, 0, 0, 0, -0.11238291, 0.7823803, 0, 0, 0, 0, 0, 0, 0, -0.09881012, 0.8031224, 0, 0, 0, 0, 0, 0, 0, -0.09125557, 0.82621837, 0, 0, 0, 0, 0, 0, 0, -0.09, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.09487779, 0.87280583, 0, 0, 0, 0, 0, 0, 0, -0.10530531, 0.8931224, 0, 0, 0, 0, 0, 0, 0, -0.120337866, 0.9096595, 0, 0, 0, 0, 0, 0, 0, -0.13875, 0.9214445, 0, 0, 0, 0, 0, 0, 0, -0.15913272, 0.92787516, 0, 0, 0, 0, 0, 0, 0, -0.18, 0.9287474, 0, 0, 0, 0, 0, 0, 0, -0.19989671, 0.9242529, 0, 0, 0, 0, 0, 0, 0, -0.2175, 0.9149493, 0, 0, 0, 0, 0, 0, 0, -0.23170719, 0.90170455, 0, 0, 0, 0, 0, 0, 0, -0.24170431, 0.8856224, 0, 0, 0, 0, 0, 0, 0, -0.24701111, 0.86795294, 0, 0, 0, 0, 0, 0, 0, -0.2475, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.24338888, 0.8330124, 0, 0, 0, 0, 0, 0, 0, -0.23520912, 0.8181224, 0, 0, 0, 0, 0, 0, 0, -0.22454773, 0.80544966, 0, 0, 0, 0, 0, 0, 0, -0.2115, 0.7954378, 0, 0, 0, 0, 0, 0, 0, -0.1963056, 0.78914404, 0, 0, 0, 0, 0, 0, 0, -0.18, 0.7869974, 0, 0, 0, 0, 0, 0, 0, -0.1636944, 0.78914404, 0, 0, 0, 0, 0, 0, 0, -0.1485, 0.7954378, 0, 0, 0, 0, 0, 0, 0, -0.13545227, 0.80544966, 0, 0, 0, 0, 0, 0, 0, -0.1254404, 0.81849736, 0, 0, 0, 0, 0, 0, 0, -0.119146675, 0.8336918, 0, 0, 0, 0, 0, 0, 0, -0.117, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.119146675, 0.86630297, 0, 0, 0, 0, 0, 0, 0, -0.1254404, 0.8814974, 0, 0, 0, 0, 0, 0, 0, -0.13545227, 0.89454514, 0, 0, 0, 0, 0, 0, 0, -0.1485, 0.904557, 0, 0, 0, 0, 0, 0, 0, -0.1636944, 0.9108507, 0, 0, 0, 0, 0, 0, 0, -0.18, 0.91299736, 0, 0, 0, 0, 0, 0, 0, -0.1963056, 0.9108507, 0, 0, 0, 0, 0, 0, 0, -0.2115, 0.904557, 0, 0, 0, 0, 0, 0, 0, -0.22454773, 0.89454514, 0, 0, 0, 0, 0, 0, 0, -0.2345596, 0.8814974, 0, 0, 0, 0, 0, 0, 0, -0.24085332, 0.86630297, 0, 0, 0, 0, 0, 0, 0, -0.243, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.24085332, 0.8336918, 0, 0, 0, 0, 0, 0, 0, -0.2345596, 0.81849736, 0, 0, 0, 0, 0, 0, 0, -0.22454773, 0.80544966, 0, 0, 0, 0, 0, 0, 0, -0.2115, 0.7954378, 0, 0, 0, 0, 0, 0, 0, -0.1963056, 0.78914404, 0, 0, 0, 0, 0, 0, 0, -0.18, 0.7869974, 0, 0, 0, 0, 0, 0, 0, -0.1636944, 0.78914404, 0, 0, 0, 0, 0, 0, 0, -0.1485, 0.7954378, 0, 0, 0, 0, 0, 0, 0, -0.13545227, 0.80544966, 0, 0, 0, 0, 0, 0, 0, -0.1254404, 0.81849736, 0, 0, 0, 0, 0, 0, 0, -0.119146675, 0.8336918, 0, 0, 0, 0, 0, 0, 0, -0.117, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.119146675, 0.86630297, 0, 0, 0, 0, 0, 0, 0, -0.1254404, 0.8814974, 0, 0, 0, 0, 0, 0, 0, -0.13545227, 0.89454514, 0, 0, 0, 0, 0, 0, 0, -0.1485, 0.904557, 0, 0, 0, 0, 0, 0, 0, -0.1636944, 0.9108507, 0, 0, 0, 0, 0, 0, 0, -0.18, 0.91299736, 0, 0, 0, 0, 0, 0, 0, -0.1963056, 0.9108507, 0, 0, 0, 0, 0, 0, 0, -0.2115, 0.904557, 0, 0, 0, 0, 0, 0, 0, -0.22454773, 0.89454514, 0, 0, 0, 0, 0, 0, 0, -0.2345596, 0.8814974, 0, 0, 0, 0, 0, 0, 0, -0.24085332, 0.86630297, 0, 0, 0, 0, 0, 0, 0, -0.243, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.24085332, 0.8336918, 0, 0, 0, 0, 0, 0, 0, -0.2345596, 0.81849736, 0, 0, 0, 0, 0, 0, 0, -0.22454773, 0.80544966, 0, 0, 0, 0, 0, 0, 0, -0.2115, 0.7954378, 0, 0, 0, 0, 0, 0, 0, -0.1963056, 0.78914404, 0, 0, 0, 0, 0, 0, 0, -0.18, 0.7869974, 0, 0, 0, 0, 0, 0, 0, -0.1636944, 0.78914404, 0, 0, 0, 0, 0, 0, 0, -0.1485, 0.7954378, 0, 0, 0, 0, 0, 0, 0, -0.13545227, 0.80544966, 0, 0, 0, 0, 0, 0, 0, -0.1254404, 0.81849736, 0, 0, 0, 0, 0, 0, 0, -0.119146675, 0.8336918, 0, 0, 0, 0, 0, 0, 0, -0.117, 0.8499974, 0, 0, 0, 0, 0, 0, 0, -0.119146675, 0.86630297, 0, 0, 0, 0, 0, 0, 0, -0.1254404, 0.8814974, 0, 0, 0, 0, 0, 0, 0, -0.13545227, 0.89454514, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 125
+up_vector_enabled = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0aidn"]
+resource_name = "Mat_Exterior"
+cull_mode = 2
+albedo_texture = ExtResource("5_djhw1")
+roughness = 0.5
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n0eqy"]
+resource_name = "Mat_Door_Outside"
+cull_mode = 2
+albedo_texture = ExtResource("6_arsw5")
+roughness = 0.85
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kiml8"]
+resource_name = "DoorTopSlat"
+cull_mode = 2
+albedo_texture = ExtResource("7_5n3k3")
+roughness = 0.85
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_as6su"]
+_surfaces = [{
+"aabb": AABB(-0.025, -1.1, -1, 0.05, 0.2777778, 2),
+"format": 34896613377,
+"index_count": 18,
+"index_data": PackedByteArray("AAABAAIAAAACAAMAAAADAAQAAAAFAAEAAQAFAAYAAQAGAAcA"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAAAAAAD//wAA//8AAP//AAAAAAAA/////wAAAAAAAP//AAAAAAAAAAD//wAAAAD/////AAD///////8AAA==")
+}, {
+"aabb": AABB(0.025, -1.1, -1, 1e-05, 0.2777778, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAA=")
+}, {
+"aabb": AABB(-0.025, -1.1, -1, 1e-05, 0.2777778, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6tofs"]
+resource_name = "door_mesh_Cube_028"
+_surfaces = [{
+"aabb": AABB(-0.025, -1.1, -1, 0.05, 0.2777778, 2),
+"attribute_data": PackedByteArray("/x//f/9f/z//X/9//x//P/9f/78UaP9/FGj/v/9fAAAUaAAAFGj/Pw=="),
+"format": 34896613399,
+"index_count": 18,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAACAAUABAAFAAYAAQAHAAgAAQAIAAkA"),
+"material": SubResource("StandardMaterial3D_0aidn"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 10,
+"vertex_data": PackedByteArray("AAAAAAAAk+H//wAA//9KwP//AAAAAG/ZAAAAAP//P6gAAAAAAAAa+/////8AAKrpAAD//wAAqukAAAAA//9z0QAA//////zF/////////MWxJ5+LRQc5NwQ1GEWcQhmv+spQ1wQ1BDX6yvrKMNCz+f/i/+L/HP8c")
+}, {
+"aabb": AABB(0.025, -1.1, -1, 1e-05, 0.2777778, 2),
+"attribute_data": PackedByteArray("/////wAArN///6zfAAD//w=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_n0eqy"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAQNwAAP//////nwAA//8AAP/fAAAAAP//lrFxX2cx/38AAP9/AAAOaDJG")
+}, {
+"aabb": AABB(-0.025, -1.1, -1, 1e-05, 0.2777778, 2),
+"attribute_data": PackedByteArray("/////wAArN///6zfAAD//w=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kiml8"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//lrEAAP//AAD/3wAA//////+fAAAAAAAAQNzNOQ3o/3////9///+XTnHf")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_as6su")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xfhxc"]
+_surfaces = [{
+"aabb": AABB(-0.025, -0.82222223, -1, 0.05, 0.24444443, 2),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP//AAAAAP////8AAP///////wAAAAAAAP//AAAAAAAAAAAAAP////8AAAAAAAD//wAAAAD//wAAAAAAAA==")
+}, {
+"aabb": AABB(0.025, -0.82222223, -1, 1e-05, 0.24444443, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAA=")
+}, {
+"aabb": AABB(-0.025, -0.82222223, -1, 1e-05, 0.24444443, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_hf3c6"]
+resource_name = "door_mesh_Cube_029"
+_surfaces = [{
+"aabb": AABB(-0.025, -0.82222223, -1, 0.05, 0.24444443, 2),
+"attribute_data": PackedByteArray("FGj/PzBvAAAwb/8/FGgAABRo/78wb/9/MG//vxRo/38="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_0aidn"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP///MUAAP/////8xf////////zFAAAAAP///MUAAAAAAACq6f////8AAKrpAAD//wAAqun//wAAAACq6f8c/xz/4v/i/xz/HP/i/+L6yvrKBDUENfrK+soENQQ1")
+}, {
+"aabb": AABB(0.025, -0.82222223, -1, 1e-05, 0.24444443, 2),
+"attribute_data": PackedByteArray("//+s3wAAOsP//zrDAACs3w=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_n0eqy"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAA/98AAP//////nwAA//8AAP/fAAAAAP///5//fwAA/38AAP9/AAD/fwAA")
+}, {
+"aabb": AABB(-0.025, -0.82222223, -1, 1e-05, 0.24444443, 2),
+"attribute_data": PackedByteArray("//+s3wAAOsP//zrDAACs3w=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kiml8"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///58AAP//AAD/3wAA//////+fAAAAAAAA/9//f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_xfhxc")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jdh5e"]
+_surfaces = [{
+"aabb": AABB(-0.025, -0.5777778, -1, 0.05, 0.24444446, 2),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP//AAAAAP7///8AAP///////wAAAAAAAP//AAAAAAAAAAAAAP////8AAAAAAAD//wAAAAD//wAAAAAAAA==")
+}, {
+"aabb": AABB(0.025, -0.5777778, -1, 1e-05, 0.24444446, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAA=")
+}, {
+"aabb": AABB(-0.025, -0.5777778, -1, 1e-05, 0.24444446, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/v///wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nca1d"]
+resource_name = "door_mesh_Cube_030"
+_surfaces = [{
+"aabb": AABB(-0.025, -0.5777778, -1, 0.05, 0.24444446, 2),
+"attribute_data": PackedByteArray("MG//P012AABNdv8/MG8AADBv/79Ndv9/TXb/vzBv/38="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_0aidn"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP///MUAAP7////8xf////////zFAAAAAP///MUAAAAAAACq6f////8AAKrpAAD//wAAqun//wAAAACq6f8c/xz/4v/i/xz/HP/i/+L6yvrKBDUENfrK+soENQQ1")
+}, {
+"aabb": AABB(0.025, -0.5777778, -1, 1e-05, 0.24444446, 2),
+"attribute_data": PackedByteArray("//86wwAAyab//8mmAAA6ww=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_n0eqy"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAA/98AAP//////nwAA//8AAP/fAAAAAP///5//fwAA/38AAP9/AAD/fwAA")
+}, {
+"aabb": AABB(-0.025, -0.5777778, -1, 1e-05, 0.24444446, 2),
+"attribute_data": PackedByteArray("//86wwAAyab//8mmAAA6ww=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kiml8"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///58AAP//AAD/3wAA/v////+fAAAAAAAA/9//f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_jdh5e")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_nphx1"]
+_surfaces = [{
+"aabb": AABB(-0.025, -0.33333337, -1, 0.05, 0.24444449, 2),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP//AAAAAP7///8AAP///////wAAAAAAAP//AAAAAAAAAAAAAP////8AAAAAAAD//wAAAAD//wAAAAAAAA==")
+}, {
+"aabb": AABB(0.025, -0.33333334, -1, 1e-05, 0.24444446, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAA=")
+}, {
+"aabb": AABB(-0.025, -0.33333337, -1, 1e-05, 0.24444449, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/v///wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_siuog"]
+resource_name = "door_mesh_Cube_036"
+_surfaces = [{
+"aabb": AABB(-0.025, -0.33333337, -1, 0.05, 0.24444449, 2),
+"attribute_data": PackedByteArray("TXb/P2l9AABpff8/TXYAAE12/79pff9/aX3/v012/38="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_0aidn"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP///MUAAP7////8xf////////zFAAAAAP///MUAAAAAAACq6f////8AAKrpAAD//wAAqun//wAAAACq6f8c/xz/4v/i/xz/HP/i/+L6yvrKBDUENfrK+soENQQ1")
+}, {
+"aabb": AABB(0.025, -0.33333334, -1, 1e-05, 0.24444446, 2),
+"attribute_data": PackedByteArray("///JpgAAV4r//1eKAADJpg=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_n0eqy"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAA/98AAP//////nwAA//8AAP/fAAAAAP///5//fwAA/38AAP9/AAD/fwAA")
+}, {
+"aabb": AABB(-0.025, -0.33333337, -1, 1e-05, 0.24444449, 2),
+"attribute_data": PackedByteArray("///JpgAAV4r//1eKAADJpg=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kiml8"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///58AAP//AAD/3wAA/v////+fAAAAAAAA/9//f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_nphx1")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_7a2p8"]
+_surfaces = [{
+"aabb": AABB(-0.025, -0.088888906, -1, 0.05, 0.24444449, 2),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP//AAAAAP7///8AAP///////wAAAAAAAP//AAAAAAAAAAAAAP////8AAAAAAAD//wAAAAD//wAAAAAAAA==")
+}, {
+"aabb": AABB(0.025, -0.08888889, -1, 1e-05, 0.24444446, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAA=")
+}, {
+"aabb": AABB(-0.025, -0.088888906, -1, 1e-05, 0.24444449, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/v///wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_srfr0"]
+resource_name = "door_mesh_Cube_037"
+_surfaces = [{
+"aabb": AABB(-0.025, -0.088888906, -1, 0.05, 0.24444449, 2),
+"attribute_data": PackedByteArray("aX3/P4WEAACFhP8/aX0AAGl9/7+FhP9/hYT/v2l9/38="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_0aidn"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP///MUAAP7////8xf////////zFAAAAAP///MUAAAAAAACq6f////8AAKrpAAD//wAAqun//wAAAACq6f8c/xz/4v/i/xz/HP/i/+L6yvrKBDUENfrK+soENQQ1")
+}, {
+"aabb": AABB(0.025, -0.08888889, -1, 1e-05, 0.24444446, 2),
+"attribute_data": PackedByteArray("//9XigAA5W3//+VtAABXig=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_n0eqy"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAA/98AAP//////nwAA//8AAP/fAAAAAP///5//fwAA/38AAP9/AAD/fwAA")
+}, {
+"aabb": AABB(-0.025, -0.088888906, -1, 1e-05, 0.24444449, 2),
+"attribute_data": PackedByteArray("//9XigAA5W3//+VtAABXig=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kiml8"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///58AAP//AAD/3wAA/v////+fAAAAAAAA/9//f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_7a2p8")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ne70j"]
+_surfaces = [{
+"aabb": AABB(-0.025, 0.15555556, -1, 0.05, 0.24444447, 2),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP//AAAAAP7///8AAP///////wAAAAAAAP//AAAAAAAAAAAAAP////8AAAAAAAD//wAAAAD//wAAAAAAAA==")
+}, {
+"aabb": AABB(0.025, 0.15555558, -1, 1e-05, 0.24444446, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAA=")
+}, {
+"aabb": AABB(-0.025, 0.15555556, -1, 1e-05, 0.24444447, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/v///wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_wgvvk"]
+resource_name = "door_mesh_Cube_038"
+_surfaces = [{
+"aabb": AABB(-0.025, 0.15555556, -1, 0.05, 0.24444447, 2),
+"attribute_data": PackedByteArray("hYT/P6KLAACii/8/hYQAAIWE/7+ii/9/oov/v4WE/38="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_0aidn"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP///MUAAP7////8xf////////zFAAAAAP///MUAAAAAAACq6f////8AAKrpAAD//wAAqun//wAAAACq6f8c/xz/4v/i/xz/HP/i/+L6yvrKBDUENfrK+soENQQ1")
+}, {
+"aabb": AABB(0.025, 0.15555558, -1, 1e-05, 0.24444446, 2),
+"attribute_data": PackedByteArray("///lbQAAdFH//3RRAADlbQ=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_n0eqy"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAA/98AAP//////nwAA//8AAP/fAAAAAP///5//fwAA/38AAP9/AAD/fwAA")
+}, {
+"aabb": AABB(-0.025, 0.15555556, -1, 1e-05, 0.24444447, 2),
+"attribute_data": PackedByteArray("///lbQAAdFH//3RRAADlbQ=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kiml8"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///58AAP//AAD/3wAA/v////+fAAAAAAAA/9//f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ne70j")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_sm61y"]
+_surfaces = [{
+"aabb": AABB(-0.025, 0.4, -1, 0.05, 0.24444446, 2),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP//AAAAAP////8AAP///////wAAAAAAAP//AAAAAAAAAAAAAP////8AAAAAAAD//wAAAAD//wAAAAAAAA==")
+}, {
+"aabb": AABB(0.025, 0.40000004, -1, 1e-05, 0.24444443, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAA=")
+}, {
+"aabb": AABB(-0.025, 0.4, -1, 1e-05, 0.24444446, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_w4igu"]
+resource_name = "door_mesh_Cube_039"
+_surfaces = [{
+"aabb": AABB(-0.025, 0.4, -1, 0.05, 0.24444446, 2),
+"attribute_data": PackedByteArray("oov/P76SAAC+kv8/oosAAKKL/7++kv9/vpL/v6KL/38="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_0aidn"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP///MUAAP/////8xf////////zFAAAAAP///MUAAAAAAACq6f////8AAKrpAAD//wAAqun//wAAAACq6f8c/xz/4v/i/xz/HP/i/+L6yvrKBDUENfrK+soENQQ1")
+}, {
+"aabb": AABB(0.025, 0.40000004, -1, 1e-05, 0.24444443, 2),
+"attribute_data": PackedByteArray("//90UQAAAjX//wI1AAB0UQ=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_n0eqy"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAA/98AAP//////nwAA//8AAP/fAAAAAP///5//fwAA/38AAP9/AAD/fwAA")
+}, {
+"aabb": AABB(-0.025, 0.4, -1, 1e-05, 0.24444446, 2),
+"attribute_data": PackedByteArray("//90UQAAAjX//wI1AAB0UQ=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kiml8"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///58AAP//AAD/3wAA//////+fAAAAAAAA/9//f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_sm61y")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_d5gj7"]
+_surfaces = [{
+"aabb": AABB(-0.025, 0.64444447, -1, 0.05, 0.24444449, 2),
+"format": 34896613377,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP//AAAAAP////8AAP///////wAAAAAAAP//AAAAAAAAAAAAAP////8AAAAAAAD//wAAAAD//wAAAAAAAA==")
+}, {
+"aabb": AABB(0.025, 0.64444447, -1, 1e-05, 0.24444449, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAA=")
+}, {
+"aabb": AABB(-0.025, 0.64444447, -1, 1e-05, 0.24444449, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ecq71"]
+resource_name = "door_mesh_Cube_040"
+_surfaces = [{
+"aabb": AABB(-0.025, 0.64444447, -1, 0.05, 0.24444449, 2),
+"attribute_data": PackedByteArray("vpL/P9uZAADbmf8/vpIAAL6S/7/bmf9/25n/v76S/38="),
+"format": 34896613399,
+"index_count": 12,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUA"),
+"material": SubResource("StandardMaterial3D_0aidn"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("//8AAP///MUAAP/////8xf////////zFAAAAAP///MUAAAAAAACq6f////8AAKrpAAD//wAAqun//wAAAACq6f8c/xz/4v/i/xz/HP/i/+L6yvrKBDUENfrK+soENQQ1")
+}, {
+"aabb": AABB(0.025, 0.64444447, -1, 1e-05, 0.24444449, 2),
+"attribute_data": PackedByteArray("//8CNQAAkBj//5AYAAACNQ=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_n0eqy"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAA/98AAP//////nwAA//8AAP/fAAAAAP///5//fwAA/38AAP9/AAD/fwAA")
+}, {
+"aabb": AABB(-0.025, 0.64444447, -1, 1e-05, 0.24444449, 2),
+"attribute_data": PackedByteArray("//8CNQAAkBj//5AYAAACNQ=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kiml8"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///58AAP//AAD/3wAA//////+fAAAAAAAA/9//f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_d5gj7")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_sd3f5"]
+_surfaces = [{
+"aabb": AABB(-0.025, 0.88888896, -1, 0.05, 0.21111107, 2),
+"format": 34896613377,
+"index_count": 18,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAQAEAAIAAQAFAAQABgAEAAUABgAHAAQA"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("AAAAAAAAAAD/////AAAAAAAA//8AAAAA//8AAAAAAAAAAP////8AAP///////wAA//8AAP//AAAAAAAA//8AAA==")
+}, {
+"aabb": AABB(0.025, 0.88888896, -1, 1e-05, 0.21111107, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAA=")
+}, {
+"aabb": AABB(-0.025, 0.88888896, -1, 1e-05, 0.21111107, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP//AAAAAP//AAAAAAAA/////wAAAAAAAAAAAAA=")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_3n04a"]
+resource_name = "door_mesh_Cube_027"
+_surfaces = [{
+"aabb": AABB(-0.025, 0.88888896, -1, 0.05, 0.21111107, 2),
+"attribute_data": PackedByteArray("25n/v/+f/3//n/+/25n/f//f/z//3/9//5//P9uZ/z//nwAA25kAAA=="),
+"format": 34896613399,
+"index_count": 18,
+"index_data": PackedByteArray("AAABAAIAAAADAAEAAQAEAAUAAQAGAAQABwAIAAYABwAJAAgA"),
+"material": SubResource("StandardMaterial3D_0aidn"),
+"name": "Mat_Exterior",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 10,
+"vertex_data": PackedByteArray("AAAAAAAAqun/////AADi6AAA//8AAG/Z//8AAAAAqukAAP////+H9gAA//8AAOLo////////h/b//wAA///8xQAA/////0rAAAAAAP///MX6yvrKzFLmCvrK5roENQQ1gmibnhh1zNKcHnwX/xz/HLn4xcj/4v/i")
+}, {
+"aabb": AABB(0.025, 0.88888896, -1, 1e-05, 0.21111107, 2),
+"attribute_data": PackedByteArray("//+QGAAAAAD//wAAAACQGA=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_n0eqy"),
+"name": "Mat_Door_Outside",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAAAA/98AAP////+WsQAA//8AAEDcAAAAAP///5//fwAAMcbxF2exjSD/fwAA")
+}, {
+"aabb": AABB(-0.025, 0.88888896, -1, 1e-05, 0.21111107, 2),
+"attribute_data": PackedByteArray("//+QGAAAAAD//wAAAACQGA=="),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAAADAAEA"),
+"material": SubResource("StandardMaterial3D_kiml8"),
+"name": "DoorTopSlat",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("AAAAAP///58AAP//AABA3AAA/////5axAAAAAAAA/9//f///jaCXzvCXzLn/f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_sd3f5")
+
 [node name="BackSlidingDoor" type="Node3D" unique_id=1030446093 node_paths=PackedStringArray("door_thud", "door_falling")]
 script = ExtResource("1_b2wnb")
+coil_y_offset = -0.25
+bottom_hang_offset = 0.35
 door_thud = NodePath("DoorThud")
-door_falling = NodePath("DoorBody/DoorFalling")
+door_falling = NodePath("DoorFalling")
 num_door_slide_noises = 5.0
 
-[node name="DoorBody" type="MeshInstance3D" parent="." unique_id=958215515]
-mesh = SubResource("BoxMesh_t65kn")
-
-[node name="InsideFace" type="MeshInstance3D" parent="DoorBody" unique_id=1396962787]
-transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -0.059722424, 0, 0)
-mesh = SubResource("PlaneMesh_pgl5x")
-
-[node name="OutsideFace" type="MeshInstance3D" parent="DoorBody" unique_id=1867158580]
-transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 3.821371e-15, 4.371139e-08, -1, -1, 1.3113416e-07, 1.9106855e-15, 0.061086297, 0, 0)
-mesh = SubResource("PlaneMesh_w8mf0")
-
-[node name="DoorFalling" type="AudioStreamPlayer3D" parent="DoorBody" unique_id=357508393]
+[node name="DoorFalling" type="AudioStreamPlayer3D" parent="." unique_id=357508393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1007272, 0)
 stream = SubResource("AudioStreamRandomizer_jwbxm")
 volume_db = -12.0
@@ -107,18 +792,18 @@ drag_sensitivity = 0.002
 invert_drag = true
 
 [node name="ClickArea" type="Area3D" parent="LinearDragComponent" unique_id=599331331 groups=["grippable_objects"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1286929, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0828052, 0)
 collision_layer = 16
 script = SubResource("GDScript_ncwiu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LinearDragComponent/ClickArea" unique_id=222516034]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035748482, 0.09786987, -0.001326561)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0025787652, 0.027484179, 0.0008676052)
 shape = SubResource("BoxShape3D_spy6p")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=220119212]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=966960154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00039287098, -0.060088933, -0.028481722)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00039287098, 0.0015705824, 0.0007311106)
 shape = SubResource("BoxShape3D_dtj2d")
 disabled = true
 
@@ -126,3 +811,105 @@ disabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0757579, 0)
 stream = SubResource("AudioStreamRandomizer_tnicw")
 volume_db = -5.0
+
+[node name="DoorPath" type="Path3D" parent="." unique_id=1527678286]
+curve = SubResource("Curve3D_djhw1")
+
+[node name="FollowBottom" type="PathFollow3D" parent="DoorPath" unique_id=280436130]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, 0, -0.96113193, 0)
+progress = 0.1388889
+rotation_mode = 0
+loop = false
+
+[node name="DoorBottom" type="MeshInstance3D" parent="DoorPath/FollowBottom" unique_id=1594386529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9611111, 0)
+mesh = SubResource("ArrayMesh_6tofs")
+skeleton = NodePath("")
+
+[node name="FollowSlat1" type="PathFollow3D" parent="DoorPath" unique_id=1069327211]
+transform = Transform3D(0.9999993, 0, 0, 0, 0.9999993, 0, 0, 0, 1, 0, -0.7000278, 0)
+progress = 0.39999992
+rotation_mode = 0
+loop = false
+
+[node name="DoorSlat1" type="MeshInstance3D" parent="DoorPath/FollowSlat1" unique_id=1713796529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("ArrayMesh_hf3c6")
+skeleton = NodePath("")
+
+[node name="FollowSlat2" type="PathFollow3D" parent="DoorPath" unique_id=625660633]
+transform = Transform3D(0.99999917, 0, 0, 0, 0.99999917, 0, 0, 0, 1, 0, -0.4555583, 0)
+progress = 0.64444417
+rotation_mode = 0
+loop = false
+
+[node name="DoorSlat2" type="MeshInstance3D" parent="DoorPath/FollowSlat2" unique_id=753597079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4555556, 0)
+mesh = SubResource("ArrayMesh_nca1d")
+skeleton = NodePath("")
+
+[node name="FollowSlat3" type="PathFollow3D" parent="DoorPath" unique_id=1979305334]
+transform = Transform3D(0.9999982, 0, 0, 0, 0.9999982, 0, 0, 0, 1, 0, -0.21111014, 0)
+progress = 0.88888836
+rotation_mode = 0
+loop = false
+
+[node name="DoorSlat3" type="MeshInstance3D" parent="DoorPath/FollowSlat3" unique_id=1403820047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21111113, 0)
+mesh = SubResource("ArrayMesh_siuog")
+skeleton = NodePath("")
+
+[node name="FollowSlat4" type="PathFollow3D" parent="DoorPath" unique_id=786628711]
+transform = Transform3D(0.9999976, 0, 0, 0, 0.9999976, 0, 0, 0, 1, 0, 0.03333556, 0)
+progress = 1.1333323
+rotation_mode = 0
+loop = false
+
+[node name="DoorSlat4" type="MeshInstance3D" parent="DoorPath/FollowSlat4" unique_id=1482175711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.033333328, 0)
+mesh = SubResource("ArrayMesh_srfr0")
+skeleton = NodePath("")
+
+[node name="FollowSlat5" type="PathFollow3D" parent="DoorPath" unique_id=1616201902]
+transform = Transform3D(0.99999744, 0, 0, 0, 0.99999744, 0, 0, 0, 1, 0, 0.27778283, 0)
+progress = 1.3777761
+rotation_mode = 0
+loop = false
+
+[node name="DoorSlat5" type="MeshInstance3D" parent="DoorPath/FollowSlat5" unique_id=890186181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2777778, 0)
+mesh = SubResource("ArrayMesh_wgvvk")
+skeleton = NodePath("")
+
+[node name="FollowSlat6" type="PathFollow3D" parent="DoorPath" unique_id=366706971]
+transform = Transform3D(0.9999961, 0, 0, 0, 0.9999961, 0, 0, 0, 1, 0, 0.5222599, 0)
+progress = 1.6222199
+rotation_mode = 0
+loop = false
+
+[node name="DoorSlat6" type="MeshInstance3D" parent="DoorPath/FollowSlat6" unique_id=942851145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5222222, 0)
+mesh = SubResource("ArrayMesh_w4igu")
+skeleton = NodePath("")
+
+[node name="FollowSlat7" type="PathFollow3D" parent="DoorPath" unique_id=1429105566]
+transform = Transform3D(0.9999949, 0, 0, 0, 0.9999949, 0, 0, 0, 1, 0, 0.7665666, 0)
+progress = 1.8666632
+rotation_mode = 0
+loop = false
+
+[node name="DoorSlat7" type="MeshInstance3D" parent="DoorPath/FollowSlat7" unique_id=2121007436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7666667, 0)
+mesh = SubResource("ArrayMesh_ecq71")
+skeleton = NodePath("")
+
+[node name="FollowSlat8" type="PathFollow3D" parent="DoorPath" unique_id=1276051535]
+transform = Transform3D(0.6219975, -0.78301245, 0, 0.78301245, 0.6219975, 0, 0, 0, 1, -0.06076964, 0.9762065, 0)
+progress = 2.0944397
+rotation_mode = 0
+loop = false
+
+[node name="DoorSlat8" type="MeshInstance3D" parent="DoorPath/FollowSlat8" unique_id=1544305205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9944445, 0)
+mesh = SubResource("ArrayMesh_3n04a")
+skeleton = NodePath("")
