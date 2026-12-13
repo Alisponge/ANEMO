@@ -158,7 +158,7 @@ mesh = SubResource("BoxMesh_4ngrr")
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.4658636, 0.5886677)
 mesh = SubResource("CylinderMesh_7ww3v")
 
-[node name="ClickArea" type="Area3D" parent="Button" unique_id=2001164775]
+[node name="ClickArea" type="Area3D" parent="Button" unique_id=2001164775 groups=["grippable_objects"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4485606, 0.70559144)
 collision_layer = 16
 script = ExtResource("3_51ckt")

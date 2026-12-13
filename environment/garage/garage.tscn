@@ -531,7 +531,7 @@ van_node = NodePath("../Van")
 transform = Transform3D(0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071068, 10.21578, 1.1381941, -2.0957327)
 
 [node name="Van" parent="Garage" unique_id=1214089310 instance=ExtResource("10_ucvus")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8450489, -0.16598415, 0.48941493)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8450489, 0.19646645, 0.48941493)
 
 [node name="tunnel_zone" type="Area3D" parent="Garage" unique_id=1009727730]
 

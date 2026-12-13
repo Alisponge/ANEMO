@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cb6b4i545qsnv"]
 
+[ext_resource type="Script" uid="uid://dhblh4t7e8yk4" path="res://environment/main_room.gd" id="1_2tc8b"]
 [ext_resource type="Script" uid="uid://c27v3qogl7buc" path="res://systems/managers/storm_manager.gd" id="1_8d08o"]
 [ext_resource type="PackedScene" uid="uid://ydc5xlsxifba" path="res://entities/tornado/tornado.tscn" id="2_ajy2x"]
 [ext_resource type="PackedScene" uid="uid://br4eipneryxkk" path="res://entities/tornado/lightning/lightning_strike.tscn" id="3_3nnlv"]
@@ -221,6 +222,7 @@ material = SubResource("StandardMaterial3D_gy4ma")
 size = Vector2(0.1, 0.2)
 
 [node name="MainRoom" type="Node3D" unique_id=88315357]
+script = ExtResource("1_2tc8b")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=793425901]
 environment = SubResource("Environment_c6fgr")
@@ -322,7 +324,7 @@ visible = false
 mesh = SubResource("BoxMesh_phake")
 
 [node name="SkyDome" type="MeshInstance3D" parent="Border" unique_id=1242783780]
-transform = Transform3D(0.9999991, 0.0011266441, 0.0007158228, -0.0011263959, 0.9999993, -0.00034592918, -0.00071621337, 0.00034511992, 0.99999964, -0.04418829, -36.73152, 0.091830105)
+transform = Transform3D(0.9999991, 0.0011266441, 0.0007158228, -0.0011263959, 0.9999993, -0.00034592918, -0.00071621337, 0.00034511992, 0.99999964, -0.0054411143, -4.8294854, -0.0016667531)
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("SphereMesh_q8it2")
@@ -358,6 +360,7 @@ leaves = NodePath("Leaves")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 visible = false
 cast_shadow = 0
+emitting = false
 amount = 1500
 visibility_aabb = AABB(-100, -100, -100, 200, 200, 200)
 process_material = SubResource("ParticleProcessMaterial_y385t")
@@ -366,6 +369,7 @@ draw_pass_1 = SubResource("QuadMesh_oo02o")
 [node name="Leaves" type="GPUParticles3D" parent="Weather Particles" unique_id=839814921]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 cast_shadow = 0
+emitting = false
 amount = 350
 lifetime = 2.0
 process_material = SubResource("ParticleProcessMaterial_edhfb")

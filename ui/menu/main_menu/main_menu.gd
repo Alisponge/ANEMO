@@ -44,6 +44,8 @@ func _ready() -> void:
 			child.mouse_entered.connect(_play_hover_sound)
 			
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	
+	GameManager.presence.set_activity({"details": "In the Main Menu"}) # Discord Rich Presence
 
 func _play_hover_sound():
 	button_hover_stream.pitch_scale = 1.0 + randf_range(-0.05, 0.05)

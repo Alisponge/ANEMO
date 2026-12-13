@@ -17,6 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="ANEMO"
 run/main_scene="uid://y7u8qttwkst2"
 config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="uid://dof8djy1xic8y"
 
 [audio]
 
@@ -37,10 +38,12 @@ window/size/mode=3
 window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode=2
 
 [file_customization]
 
 folder_colors={
+"res://addons/": "pink",
 "res://entities/": "purple",
 "res://environment/": "green",
 "res://systems/": "red",

@@ -5,8 +5,6 @@
 [ext_resource type="AudioStream" uid="uid://b0gbyre0sswb4" path="res://entities/van/interactables/shutter/front_shutter_thud.mp3" id="3_pbryw"]
 [ext_resource type="Script" uid="uid://bxnml4i8feipn" path="res://entities/player/master_camera.gd" id="4_41kux"]
 [ext_resource type="AudioStream" uid="uid://bdje7u1ag46n2" path="res://entities/van/interactables/shutter/shutter_sliding.mp3" id="4_f5sve"]
-[ext_resource type="Material" uid="uid://uejhh0kcgg61" path="res://entities/van/van.tres" id="5_53tnr"]
-[ext_resource type="Texture2D" uid="uid://ddn2y0oyrvkqw" path="res://entities/van/textures/van_floor.png" id="5_dtj2d"]
 [ext_resource type="Material" uid="uid://iuxn0jxx3hxk" path="res://entities/van/textures/grey_mat.tres" id="6_vhv61"]
 [ext_resource type="PackedScene" uid="uid://c3sweeeul38t5" path="res://entities/van/interactables/anemometer/anemometer.tscn" id="8_h8jyc"]
 [ext_resource type="PackedScene" uid="uid://chwaxnx0dy2gt" path="res://entities/van/screens/van_screen.tscn" id="9_04dlc"]
@@ -30,63 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://cnok7v58oeafq" path="res://entities/player/left_hand_clenched.png" id="25_oa1vu"]
 [ext_resource type="AudioStream" uid="uid://d0wks06xuen48" path="res://entities/van/audio/engine_hum_looped.mp3" id="26_f57vw"]
 [ext_resource type="AudioStream" uid="uid://ds28sauk35lm1" path="res://entities/van/audio/roof_rain.mp3" id="28_q0m7k"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pgl5x"]
-albedo_texture = ExtResource("5_dtj2d")
-uv1_triplanar = true
-texture_filter = 0
-
-[sub_resource type="BoxMesh" id="BoxMesh_pnw6c"]
-material = SubResource("StandardMaterial3D_pgl5x")
-size = Vector3(5.34, 2, 2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_n7vv1"]
-material = ExtResource("6_vhv61")
-size = Vector3(0.3, 1, 0.7)
-
-[sub_resource type="BoxMesh" id="BoxMesh_h8jyc"]
-material = ExtResource("6_vhv61")
-size = Vector3(4.317, 0.1, 2.05)
-
-[sub_resource type="BoxMesh" id="BoxMesh_p6ryh"]
-material = ExtResource("5_53tnr")
-size = Vector3(4, 2.168, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ncwiu"]
-material = ExtResource("5_53tnr")
-size = Vector3(4, 2.168, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_pw6em"]
-material = ExtResource("5_53tnr")
-size = Vector3(2.2, 0.2, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_f57vw"]
-material = ExtResource("6_vhv61")
-size = Vector3(0.1, 0.7, 2.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_o3kli"]
-material = ExtResource("6_vhv61")
-size = Vector3(0.1, 0.3, 2.05)
-
-[sub_resource type="BoxMesh" id="BoxMesh_0fkk3"]
-material = ExtResource("6_vhv61")
-size = Vector3(0.1, 1.2, 0.15)
-
-[sub_resource type="BoxMesh" id="BoxMesh_xj4sg"]
-material = ExtResource("6_vhv61")
-size = Vector3(0.1, 1.2, 0.15)
-
-[sub_resource type="BoxMesh" id="BoxMesh_q0m7k"]
-material = ExtResource("6_vhv61")
-size = Vector3(0.1, 0.6, 2.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_pp06v"]
-material = ExtResource("6_vhv61")
-size = Vector3(1.5, 1.2, 0.1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_oa1vu"]
-material = ExtResource("6_vhv61")
-size = Vector3(1.5, 1.2, 0.1)
+[ext_resource type="PackedScene" uid="uid://cmkvbs6t66vqr" path="res://entities/van/van_v2.glb" id="31_pp06v"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_vhv61"]
 top_radius = 0.1
@@ -96,14 +38,6 @@ height = 0.4
 [sub_resource type="TorusMesh" id="TorusMesh_n7vv1"]
 inner_radius = 0.25
 outer_radius = 0.2
-
-[sub_resource type="BoxMesh" id="BoxMesh_ibd8v"]
-material = ExtResource("6_vhv61")
-size = Vector3(0.4, 0.1, 2)
-
-[sub_resource type="BoxMesh" id="BoxMesh_vhv61"]
-material = ExtResource("6_vhv61")
-size = Vector3(0.2, 0.2, 0.2)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_f57vw"]
 top_radius = 0.2
@@ -163,10 +97,10 @@ size = Vector3(0.6605835, 0.060295105, 0.31622314)
 size = Vector3(0.23175049, 1.5207825, 1.764389)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_73gqn"]
-size = Vector3(5.256363, 2.1524658, 0.15539551)
+size = Vector3(5.756111, 2.1638489, 0.15539551)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ewbuq"]
-size = Vector3(5.256363, 2.1524658, 0.15539551)
+size = Vector3(5.8171463, 2.1289978, 0.15539551)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pbryw"]
 size = Vector3(4.278572, 0.121276855, 1.8603668)
@@ -181,7 +115,7 @@ size = Vector3(5.4, 2, 2)
 size = Vector3(5.3511963, 0.10107422, 2.1102295)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_h8jyc"]
-size = Vector3(0.38464355, 1.7893829, 1.8253784)
+size = Vector3(0.38464355, 1.7466221, 1.6946869)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_p6ryh"]
 size = Vector3(0.06581116, 2.0459595, 1.9042358)
@@ -249,66 +183,8 @@ stream = ExtResource("3_pbryw")
 transform = Transform3D(-4.368489e-08, -1.521695e-09, 0.9999998, 0.6157303, 0.78795725, 2.8097144e-08, -0.78795725, 0.6157303, -3.3484877e-08, 5.9473244e-08, -2.2780278, -0.13536835)
 stream = ExtResource("4_f5sve")
 
-[node name="Base" type="MeshInstance3D" parent="Structure" unique_id=1015018546]
-transform = Transform3D(1, 0, 0, 0, 0.099633574, 0, 0, 0, 1, -0.6656862, 0.8284671, -0.0010741949)
-mesh = SubResource("BoxMesh_pnw6c")
-skeleton = NodePath("")
-
-[node name="Terminal" type="MeshInstance3D" parent="Structure" unique_id=1056992350]
-transform = Transform3D(0.92213887, -0.14081061, -0.36032245, 0.15095027, 0.98854136, 0, 0.35619363, -0.05439077, 0.93282783, -2.990843, 1.3827802, -0.44854596)
-mesh = SubResource("BoxMesh_n7vv1")
-skeleton = NodePath("")
-
-[node name="Roof" type="MeshInstance3D" parent="Structure" unique_id=323143687]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.259, 3.017, 0)
-mesh = SubResource("BoxMesh_h8jyc")
-skeleton = NodePath("")
-
-[node name="RightWall" type="MeshInstance3D" parent="Structure" unique_id=276586233]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.959, -1)
-mesh = SubResource("BoxMesh_p6ryh")
-skeleton = NodePath("")
-
-[node name="LeftWall" type="MeshInstance3D" parent="Structure" unique_id=1576402823]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.959, 1)
-mesh = SubResource("BoxMesh_ncwiu")
-skeleton = NodePath("")
-
-[node name="BackBumper" type="MeshInstance3D" parent="Structure" unique_id=667865753]
-transform = Transform3D(1.192488e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, 1.192488e-08, 2.0135345, 0.88474405, -0.015707135)
-mesh = SubResource("BoxMesh_pw6em")
-skeleton = NodePath("")
-
-[node name="BonnetMesh" type="MeshInstance3D" parent="Structure" unique_id=304828502]
-transform = Transform3D(0.93106854, 0.36484426, 0, -0.36484426, 0.93106854, 0, 0, 0, 1, -3.3205225, 1.5890373, 0.0004054606)
-mesh = SubResource("BoxMesh_f57vw")
-
-[node name="TopMesh" type="MeshInstance3D" parent="Structure" unique_id=1041476526]
-transform = Transform3D(0.6745987, 0.7381846, 0, -0.7381846, 0.6745987, 0, 0, 0, 1, -2.5019376, 2.9284244, 0)
-mesh = SubResource("BoxMesh_o3kli")
-
-[node name="RightBar" type="MeshInstance3D" parent="Structure" unique_id=1524833377]
-transform = Transform3D(0.8438318, 0.5366075, 0, -0.5366075, 0.8438318, 0, 0, 0, 1, -2.8808217, 2.3993607, -0.94724226)
-mesh = SubResource("BoxMesh_0fkk3")
-
-[node name="LeftBar" type="MeshInstance3D" parent="Structure" unique_id=451338864]
-transform = Transform3D(0.8438318, 0.5366075, 0, -0.5366075, 0.8438318, 0, 0, 0, 1, -2.881, 2.399, 0.947)
-mesh = SubResource("BoxMesh_xj4sg")
-
-[node name="LowerBonnetMesh" type="MeshInstance3D" parent="Structure" unique_id=1774377587]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4444165, 0.982522, 0.007616192)
-mesh = SubResource("BoxMesh_q0m7k")
-
-[node name="LeftDoor" type="MeshInstance3D" parent="Structure" unique_id=1050160507]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6457076, 1.3256642, 1.0032227)
-mesh = SubResource("BoxMesh_pp06v")
-
-[node name="RightDoor" type="MeshInstance3D" parent="Structure" unique_id=1325838798]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.646, 1.326, -1)
-mesh = SubResource("BoxMesh_oa1vu")
-
 [node name="Column" type="MeshInstance3D" parent="Structure" unique_id=749894916]
-transform = Transform3D(0.37539944, 0.92686313, 0, -0.92686313, 0.37539944, 0, 0, 0, 1, -2.8192248, 1.8726466, 0.40237743)
+transform = Transform3D(0.37539944, 0.92686313, 0, -0.92686313, 0.37539944, 0, 0, 0, 1, -2.562307, 1.7854187, 0.52609676)
 mesh = SubResource("CylinderMesh_vhv61")
 skeleton = NodePath("")
 
@@ -316,7 +192,7 @@ skeleton = NodePath("")
 transform = Transform3D(0.37460664, 0.92718387, 0, -0.92718387, 0.37460664, 0, 0, 0, 1, -2.6989207, 1.9461747, 0.40051278)
 
 [node name="Wheel" type="MeshInstance3D" parent="Structure/SteeringPivot" unique_id=1289716954]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.023765326, 0.026355028, 0.0018646419)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20088482, 0.2318896, 0.12558398)
 mesh = SubResource("TorusMesh_n7vv1")
 skeleton = NodePath("")
 
@@ -325,15 +201,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017601728, -0.036655903, 0.
 
 [node name="SteerTargetR" type="Node3D" parent="Structure/SteeringPivot/Wheel" unique_id=944174576]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024778366, -0.020678043, -0.21811435)
-
-[node name="Dashboard" type="MeshInstance3D" parent="Structure" unique_id=1214366065]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0230827, 1.8481972, 0)
-mesh = SubResource("BoxMesh_ibd8v")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Structure/Dashboard" unique_id=226002894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09942031, -0.14726472, 0.85020465)
-mesh = SubResource("BoxMesh_vhv61")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Structure" unique_id=1264002035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1398628, 3.1191466, -0.5353155)
@@ -347,7 +214,7 @@ light_color = Color(0.07463672, 0.3382492, 3.3691526e-07, 1)
 omni_range = 0.8
 
 [node name="LeftHeadlight" type="SpotLight3D" parent="Lighting" unique_id=1265318352]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4909627, 1.3058314, 0.80339396)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9550614, 1.3057003, 0.9175596)
 light_color = Color(0.88286704, 0.73182803, 0.5145867, 1)
 light_energy = 15.0
 light_indirect_energy = 0.2
@@ -356,7 +223,7 @@ spot_range = 50.0
 spot_angle = 50.0
 
 [node name="RightHeadlight" type="SpotLight3D" parent="Lighting" unique_id=1171541889]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5258393, 1.3058314, -0.830048)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9787848, 1.3059177, -0.9199511)
 light_color = Color(0.88286704, 0.73182803, 0.5145867, 1)
 light_energy = 15.0
 light_indirect_energy = 0.2
@@ -375,17 +242,17 @@ light_energy = 0.08
 [node name="Interactables" type="Node3D" parent="." unique_id=39635236]
 
 [node name="Anemometer" parent="Interactables" unique_id=2139042319 instance=ExtResource("8_h8jyc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5327386, 2.2163036, -0.8765288)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5369253, 2.0681705, -0.8532858)
 
 [node name="Anchor" parent="Interactables" unique_id=1119557346 node_paths=PackedStringArray("van") instance=ExtResource("10_f57vw")]
-transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.81890076, 2.2538834, 0.79660416)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.3756696, 2.2106714, 0.7248058)
 van = NodePath("../..")
 
 [node name="Radio" parent="Interactables" unique_id=1497329252 instance=ExtResource("9_t65kn")]
-transform = Transform3D(0.36032236, 0, 0.9328277, 0, 1, 0, -0.9328277, 0, 0.36032236, -2.9597614, 1.6354208, -0.44169405)
+transform = Transform3D(-4.0322348e-08, -0.3860736, 0.92246795, -1.6875807e-08, 0.92246807, 0.38607353, -0.9999999, -1.8740216e-15, -4.3711378e-08, -2.5397012, 1.5748417, -0.50678414)
 
 [node name="Radar" type="Node3D" parent="Interactables" unique_id=988708812]
-transform = Transform3D(0.7660443, 0.17717622, 0.617887, 0, 0.96126145, -0.27563733, -0.6427875, 0.21115042, 0.73636913, -2.2368433, 2.5015762, -0.63212603)
+transform = Transform3D(0.7660443, 0.17717622, 0.617887, 0, 0.96126145, -0.27563733, -0.6427875, 0.21115042, 0.73636913, -1.9198714, 2.5015762, -0.63212603)
 
 [node name="Radar" type="MeshInstance3D" parent="Interactables/Radar" unique_id=330420641 node_paths=PackedStringArray("radar_viewport")]
 transform = Transform3D(0.8736193, -0.13412786, -0.46775925, 0.1341279, 0.99039817, -0.03348568, 0.46775943, -0.033485726, 0.8832212, -0.03816712, -0.0069260597, -0.024156094)
@@ -412,7 +279,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9486499, 0.31632796, 0, -0.31632796, 0.948
 mesh = SubResource("BoxMesh_ll6o0")
 
 [node name="IgnitionButton" type="MeshInstance3D" parent="Interactables" unique_id=1336715267 node_paths=PackedStringArray("button_mesh", "audio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8428319, 1.848839, -0.09377943)
+transform = Transform3D(0.92441833, -0.38138008, 0, 0.38138008, 0.92441833, 0, 0, 0, 1, -2.58396, 1.676388, -0.09377943)
 mesh = SubResource("BoxMesh_ylapi")
 script = ExtResource("15_h8jyc")
 button_mesh = NodePath("Button")
@@ -436,7 +303,7 @@ light_color = Color(0.019758865, 0.4126242, 1.2513996e-06, 1)
 light_energy = 0.08
 
 [node name="Shifter" parent="Interactables" unique_id=539942766 node_paths=PackedStringArray("van") instance=ExtResource("16_p6ryh")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.552905, 0.98689425, -0.17902327)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.168, 0.987, -0.1)
 van = NodePath("../..")
 
 [node name="Terminal" type="Node3D" parent="Interactables" unique_id=1532090027]
@@ -481,10 +348,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0022888184, 0.0002861023, 
 shape = SubResource("BoxShape3D_6shvx")
 
 [node name="BackSlidingDoor" parent="Interactables" unique_id=1926316879 instance=ExtResource("19_h8jyc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9210978, 2.0916715, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6813635, 1.857647, 0)
 
 [node name="FLWheel" type="VehicleWheel3D" parent="." unique_id=915528560]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.64193463, 1.0260843)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.736836, 0.44023365, 1.1984664)
 use_as_traction = true
 use_as_steering = true
 wheel_roll_influence = 1.0
@@ -497,7 +364,7 @@ damping_compression = 3.0
 damping_relaxation = 3.0
 
 [node name="FRWheel" type="VehicleWheel3D" parent="." unique_id=623757071]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.072, 0.64155066, -1.026)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.737, 0.44, -1.198)
 use_as_traction = true
 use_as_steering = true
 wheel_roll_influence = 1.0
@@ -510,7 +377,7 @@ damping_compression = 3.0
 damping_relaxation = 3.0
 
 [node name="BRWheel" type="VehicleWheel3D" parent="." unique_id=1952387294]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.64155066, -1.026)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.762, 0.44, -1.198)
 use_as_traction = true
 wheel_roll_influence = 1.0
 wheel_rest_length = 0.4
@@ -522,7 +389,7 @@ damping_compression = 3.0
 damping_relaxation = 3.0
 
 [node name="BLWheel" type="VehicleWheel3D" parent="." unique_id=893523208]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.056, 0.64193463, 1.0260843)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.76224756, 0.44, 1.198)
 use_as_traction = true
 wheel_roll_influence = 1.0
 wheel_rest_length = 0.4
@@ -534,7 +401,7 @@ damping_compression = 3.0
 damping_relaxation = 3.0
 
 [node name="driver_camera" type="Camera3D" parent="." unique_id=2145093388 node_paths=PackedStringArray("raycast")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.2865431, 2.3048959, 0.33949423)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.8224028, 2.3048959, 0.42625403)
 script = ExtResource("4_41kux")
 is_driver_camera = true
 raycast = NodePath("RayCast3D")
@@ -575,26 +442,14 @@ texture = ExtResource("22_xj4sg")
 [node name="Seat" type="Node3D" parent="." unique_id=1493445537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8319781, 0, 0)
 
-[node name="LowerBack" type="CSGBox3D" parent="Seat" unique_id=1926553934]
-transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -2.8805428, 1.6248243, 0.40500563)
-size = Vector3(0.23977041, 111.35081, 0.5915772)
-
-[node name="HeadRest" type="CSGBox3D" parent="Seat" unique_id=1893355003]
-transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -2.8805428, 2.3613796, 0.3995841)
-size = Vector3(0.23977041, 29.449783, 0.3333191)
-
-[node name="Bottom" type="CSGBox3D" parent="Seat" unique_id=1289722197]
-transform = Transform3D(1, 0, 0, 0, 0.009926849, 0, 0, 0, 1, -3.1636183, 1.2274368, 0.40256423)
-size = Vector3(0.80592036, 26.466938, 0.59646)
-
 [node name="exit_seat_point" type="Node3D" parent="Seat" unique_id=1961050043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8981159, 1.9746696, -0.13003965)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6124691, 1.9746696, -0.13003965)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Seat" unique_id=382070318]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.67407, 1.8252766, 0.23588437)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Seat/StaticBody3D" unique_id=506492557]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2740128, -0.07472229, -0.24398041)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5257777, -0.12739944, -0.24398041)
 shape = SubResource("BoxShape3D_ncwiu")
 
 [node name="Particles" type="Node3D" parent="." unique_id=1347126365]
@@ -608,15 +463,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52576923, 3.3488991, 0.011
 size = Vector3(5.4823017, 5.050976, 2.269165)
 
 [node name="Right Wall" type="CollisionShape3D" parent="." unique_id=910215187]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7635416, 1.9745605, -1.0015229)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0509337, 1.7380209, -1.0095214)
 shape = SubResource("BoxShape3D_73gqn")
 
 [node name="Left Wall" type="CollisionShape3D" parent="." unique_id=186814234]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7609329, 1.9745605, 0.98483133)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0413246, 1.728636, 0.98483133)
 shape = SubResource("BoxShape3D_ewbuq")
 
 [node name="Roof" type="CollisionShape3D" parent="." unique_id=2042107730]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2720375, 2.996966, -0.0024352074)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2720375, 2.7501721, -0.0024352074)
 shape = SubResource("BoxShape3D_pbryw")
 
 [node name="Front" type="CollisionShape3D" parent="." unique_id=1566441550]
@@ -648,7 +503,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6953888, 1.9135742, -0.017
 shape = SubResource("BoxShape3D_mqskd")
 
 [node name="Floor" type="CollisionShape3D" parent="." unique_id=317536556]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6754761, 0.8320798, -0.0029907227)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6754761, 0.7160494, -0.0029907227)
 shape = SubResource("BoxShape3D_pyp5x")
 
 [node name="DoorArea3D" type="Area3D" parent="." unique_id=464136619 node_paths=PackedStringArray("van_area3d", "pos_node") groups=["interactive_objects"]]
@@ -658,11 +513,11 @@ van_area3d = NodePath("../InteriorArea3D")
 pos_node = NodePath("PosNode")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorArea3D" unique_id=1876321704]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6407012, 2.0432968, -0.012420654)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6407012, 1.8203106, -0.021751404)
 shape = SubResource("BoxShape3D_h8jyc")
 
 [node name="PosNode" type="Node3D" parent="DoorArea3D" unique_id=1545014312]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4192878, 1.8948637, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2065629, 1.8948637, 0)
 
 [node name="DriveArea3D" type="Area3D" parent="." unique_id=1324360748 node_paths=PackedStringArray("van_area3d") groups=["interactive_objects"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.476565, 1.4092753, 0.43477666)
@@ -671,8 +526,13 @@ script = ExtResource("25_f57vw")
 van_area3d = NodePath("../InteriorArea3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DriveArea3D" unique_id=1806282759]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56546783, 0.52297974, -0.41983032)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3943026, 0.52297974, -0.41983032)
 shape = SubResource("BoxShape3D_p6ryh")
+
+[node name="VanModel" parent="." unique_id=103178247 instance=ExtResource("31_pp06v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24280828, 0)
 
 [connection signal="body_entered" from="InteriorArea3D" to="." method="_on_interior_body_entered"]
 [connection signal="body_exited" from="InteriorArea3D" to="." method="_on_interior_body_exited"]
+
+[editable path="VanModel"]

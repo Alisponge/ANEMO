@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://t4a7xp15s0ba"]
+[gd_scene format=3 uid="uid://t4a7xp15s0ba"]
 
 [ext_resource type="Script" uid="uid://dovh8q0p2bv8v" path="res://entities/van/interactables/backdoor/sliding_back_door.gd" id="1_b2wnb"]
 [ext_resource type="Texture2D" uid="uid://bumit2jpxkjnq" path="res://entities/van/interactables/shutter/back_shutter.png" id="2_hh2do"]
@@ -69,31 +69,31 @@ func process_drag(mouse_delta: Vector2):
 size = Vector3(0.25704384, 0.18951416, 1.8969479)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dtj2d"]
-size = Vector3(0.1, 2.2, 1.9)
+size = Vector3(0.12570801, 1.5568626, 1.359739)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_tnicw"]
 random_pitch = 1.1
 streams_count = 1
 stream_0/stream = ExtResource("6_tnicw")
 
-[node name="BackSlidingDoor" type="Node3D" node_paths=PackedStringArray("door_thud", "door_falling")]
+[node name="BackSlidingDoor" type="Node3D" unique_id=1030446093 node_paths=PackedStringArray("door_thud", "door_falling")]
 script = ExtResource("1_b2wnb")
 door_thud = NodePath("DoorThud")
 door_falling = NodePath("DoorBody/DoorFalling")
 num_door_slide_noises = 5.0
 
-[node name="DoorBody" type="MeshInstance3D" parent="."]
+[node name="DoorBody" type="MeshInstance3D" parent="." unique_id=958215515]
 mesh = SubResource("BoxMesh_t65kn")
 
-[node name="InsideFace" type="MeshInstance3D" parent="DoorBody"]
+[node name="InsideFace" type="MeshInstance3D" parent="DoorBody" unique_id=1396962787]
 transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, -0.059722424, 0, 0)
 mesh = SubResource("PlaneMesh_pgl5x")
 
-[node name="OutsideFace" type="MeshInstance3D" parent="DoorBody"]
+[node name="OutsideFace" type="MeshInstance3D" parent="DoorBody" unique_id=1867158580]
 transform = Transform3D(1.3113416e-07, 1, 4.371139e-08, 3.821371e-15, 4.371139e-08, -1, -1, 1.3113416e-07, 1.9106855e-15, 0.061086297, 0, 0)
 mesh = SubResource("PlaneMesh_w8mf0")
 
-[node name="DoorFalling" type="AudioStreamPlayer3D" parent="DoorBody"]
+[node name="DoorFalling" type="AudioStreamPlayer3D" parent="DoorBody" unique_id=357508393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1007272, 0)
 stream = SubResource("AudioStreamRandomizer_jwbxm")
 volume_db = -12.0
@@ -101,27 +101,28 @@ pitch_scale = 0.7
 max_polyphony = 4
 bus = &"SFX"
 
-[node name="LinearDragComponent" type="Node3D" parent="."]
+[node name="LinearDragComponent" type="Node3D" parent="." unique_id=287894136]
 script = ExtResource("4_hh2do")
 drag_sensitivity = 0.002
 invert_drag = true
 
-[node name="ClickArea" type="Area3D" parent="LinearDragComponent" groups=["grippable_objects"]]
+[node name="ClickArea" type="Area3D" parent="LinearDragComponent" unique_id=599331331 groups=["grippable_objects"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.1286929, 0)
 collision_layer = 16
 script = SubResource("GDScript_ncwiu")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LinearDragComponent/ClickArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LinearDragComponent/ClickArea" unique_id=222516034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0035748482, 0.09786987, -0.001326561)
 shape = SubResource("BoxShape3D_spy6p")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=220119212]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005898237, 0, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=966960154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00039287098, -0.060088933, -0.028481722)
 shape = SubResource("BoxShape3D_dtj2d")
+disabled = true
 
-[node name="DoorThud" type="AudioStreamPlayer3D" parent="."]
+[node name="DoorThud" type="AudioStreamPlayer3D" parent="." unique_id=1517674691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0757579, 0)
 stream = SubResource("AudioStreamRandomizer_tnicw")
 volume_db = -5.0

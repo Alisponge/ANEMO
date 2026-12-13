@@ -102,7 +102,9 @@ func _ready() -> void:
 			player.toggle_drive()
 		_:
 			print("GARAGE: No entry state set")
-
+		
+	GameManager.presence.set_activity({"details": "In the Garage"}) # Discord Rich Presence
+		
 func open_garage_door(is_instant: bool = false) -> void:
 	
 	print("GARAGE: Open door")
@@ -169,9 +171,11 @@ func give_player_control() -> void:
 	GameManager.give_player.emit("flashlight")
 
 func _on_tunnel_zone_body_entered(body: Node3D) -> void:
-	print(body)
+	print("TESTTTTT L174")
 	if body is VehicleBody3D:
 		FadeTransition.transition_to_scene("res://environment/main_room.tscn", true)
+	else:
+		print("NOT VEHICLE")
 
 # Entering / Leaving the inside and balcony
 
