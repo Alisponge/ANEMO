@@ -9,6 +9,8 @@ extends VehicleBody3D
 @export var steer_target_r: Node3D
 
 @export_category("Gadgets")
+@export var left_headlight: SpotLight3D
+@export var right_headlight: SpotLight3D
 @export var electronics: Array[Node]
 @export var steering_wheel_mesh: MeshInstance3D
 @onready var driver_camera: Camera3D = $driver_camera
@@ -32,7 +34,15 @@ var pitch: float
 var anemometer
 var tornado
 
+var van_upgrades: Dictionary = {
+	"headlights": 1,
+	"engine": 1,
+	"armour": 1
+}
+
 func _ready() -> void:
+	
+	van_upgrades = ArcadeSaveManager.active_run # includes other things, maybe add a new thing later
 	
 	if get_tree().current_scene.name != "MainRoom":
 		roof_rain_audio.queue_free() # Delete the rain
@@ -70,9 +80,26 @@ func _ready() -> void:
 		start_engine()
 	else:
 		disable_electronics()
-		
-	raise_elevator()
 	
+	set_upgrades()
+	raise_elevator()
+
+# Upgrades
+
+func set_upgrades() -> void:
+	# Headlights
+	var brightness: float
+	match int(van_upgrades["headlights_level"]):
+		1: brightness = 10
+		2: brightness = 15
+		3: brightness = 20
+		4: brightness = 25
+		5: brightness = 30
+		_: print("VAN: Headlights upgrade out of range (" + str(van_upgrades["headlights_level"]) + ")")
+	print("VAN: Headlight level: " + str(int(van_upgrades["headlights_level"])))
+	right_headlight.light_energy = brightness
+	left_headlight.light_energy = brightness
+
 # Delayed Elevator Raising
 
 func raise_elevator() -> void:

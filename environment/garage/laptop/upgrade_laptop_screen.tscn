@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://lwlp13ht8mty"]
+
+[ext_resource type="Script" uid="uid://bs5aswtfq7emw" path="res://environment/garage/laptop/upgrade_laptop_screen.gd" id="1_ab4uv"]
+
+[node name="UpgradeLaptopScreen" type="Control" unique_id=969719224]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -72.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ab4uv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=755567460]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.6647181, 0.66826695, 1)
+
+[node name="Button" type="Button" parent="ColorRect" unique_id=1295212870]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 145.0
+offset_right = 853.0
+offset_bottom = 563.0
+text = "PRESS ME PLEASE"
+
+[connection signal="pressed" from="ColorRect/Button" to="." method="_on_button_pressed"]

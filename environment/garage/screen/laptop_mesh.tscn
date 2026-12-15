@@ -1,5 +1,5 @@
-[gd_scene load_steps=2 format=3 uid="uid://bfs5t1hrakvs3"]
+[gd_scene format=3 uid="uid://bfs5t1hrakvs3"]
 
-[ext_resource type="PackedScene" uid="uid://ci2gk8wfmd78i" path="res://environment/garage/furniture/desk/laptop/laptop.glb" id="1_yqa6k"]
+[ext_resource type="PackedScene" uid="uid://ci2gk8wfmd78i" path="res://environment/garage/laptop/laptop.glb" id="1_yqa6k"]
 
-[node name="laptop" instance=ExtResource("1_yqa6k")]
+[node name="laptop" unique_id=56052017 instance=ExtResource("1_yqa6k")]

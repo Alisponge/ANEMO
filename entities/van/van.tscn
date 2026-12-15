@@ -121,7 +121,7 @@ size = Vector3(0.38464355, 1.7466221, 1.6946869)
 [sub_resource type="BoxShape3D" id="BoxShape3D_p6ryh"]
 size = Vector3(0.06581116, 2.0459595, 1.9042358)
 
-[node name="Van" type="VehicleBody3D" unique_id=488831436 node_paths=PackedStringArray("interior_exit_point", "steer_target_l", "steer_target_r", "electronics", "steering_wheel_mesh", "listener", "engine_hum_audio", "roof_rain_audio", "hand_manager") groups=["van"]]
+[node name="Van" type="VehicleBody3D" unique_id=488831436 node_paths=PackedStringArray("interior_exit_point", "steer_target_l", "steer_target_r", "left_headlight", "right_headlight", "electronics", "steering_wheel_mesh", "listener", "engine_hum_audio", "roof_rain_audio", "hand_manager") groups=["van"]]
 mass = 3000.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(-0.5, -0.5, 0)
@@ -135,6 +135,8 @@ interior_exit_point = NodePath("Seat/exit_seat_point")
 steering_speed = 0.5
 steer_target_l = NodePath("Structure/SteeringPivot/Wheel/SteerTargetL")
 steer_target_r = NodePath("Structure/SteeringPivot/Wheel/SteerTargetR")
+left_headlight = NodePath("Lighting/LeftHeadlight")
+right_headlight = NodePath("Lighting/RightHeadlight")
 electronics = [NodePath("Lighting/GreenLight"), NodePath("Lighting/LeftHeadlight"), NodePath("Lighting/DoorLight"), NodePath("Lighting/FrontLight"), NodePath("Lighting/RightHeadlight"), NodePath("Interactables/Radar/Radar")]
 steering_wheel_mesh = NodePath("Structure/SteeringPivot/Wheel")
 listener = NodePath("driver_camera/AudioListener3D")
@@ -210,7 +212,7 @@ mesh = SubResource("CylinderMesh_f57vw")
 [node name="Lighting" type="Node3D" parent="." unique_id=736298720]
 
 [node name="GreenLight" type="OmniLight3D" parent="Lighting" unique_id=241105138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5903215, 2.535693, 0.53838444)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1034813, 2.5618749, 0.07949498)
 light_color = Color(0.07463672, 0.3382492, 3.3691526e-07, 1)
 omni_range = 0.8
 

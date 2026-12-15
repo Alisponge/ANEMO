@@ -5,10 +5,12 @@ extends Node3D
 @export var button_container: VBoxContainer
 
 var settings_open: bool = false
+var arcade_open: bool = false 
 
 @export_category("Panel References")
 @export var transition_panel: ColorRect
 @export var settings_panel: ColorRect
+@export var arcade_panel: ColorRect
 @export var shader: ColorRect
 
 @export_category("Audio")
@@ -37,7 +39,9 @@ func stop_audio() -> void:
 
 func _ready() -> void:
 	
+	
 	settings_panel.hide()
+	arcade_panel.hide()
 	
 	for child in button_container.get_children():
 		if child is Button:
@@ -51,7 +55,7 @@ func _play_hover_sound():
 	button_hover_stream.pitch_scale = 1.0 + randf_range(-0.05, 0.05)
 	button_hover_stream.play()
 
-func _on_start_button_pressed() -> void:
+func load_arcade_garage() -> void:
 	print("MENU: Start button pressed")
 	
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
@@ -62,6 +66,7 @@ func _on_start_button_pressed() -> void:
 	GameManager.garage_entry_state = "from_menu"
 	
 	FadeTransition.transition_to_scene("res://environment/garage/garage.tscn", false)
+	
 
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
@@ -96,3 +101,11 @@ func lightning() -> void:
 	var instance = lightning_strike.instantiate()
 	parent.add_child(instance)
 	instance.position = random_pos
+
+
+func _on_arcade_button_pressed() -> void:
+	arcade_open = !arcade_open
+	if arcade_open == true:
+		arcade_panel.show()
+	elif arcade_open == false:
+		arcade_panel.hide()

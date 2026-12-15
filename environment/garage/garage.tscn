@@ -26,7 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://bf5imyls3jka5" path="res://environment/garage/furniture/vinylshelf/shelf.glb" id="20_ng6b7"]
 [ext_resource type="Script" uid="uid://bi7ton5o5wwl8" path="res://environment/garage/furniture/printer/document_printer.gd" id="21_3v6vu"]
 [ext_resource type="PackedScene" uid="uid://drf683uhj7xsu" path="res://environment/garage/furniture/vinylshelf/vinylplayer/vinylplayer.tscn" id="21_h16ec"]
-[ext_resource type="PackedScene" uid="uid://b4yasbhvpp44u" path="res://environment/garage/furniture/desk/laptop/laptop.tscn" id="21_jhf6i"]
+[ext_resource type="PackedScene" uid="uid://b4yasbhvpp44u" path="res://environment/garage/laptop/laptop.tscn" id="21_jhf6i"]
 [ext_resource type="PackedScene" uid="uid://bk4a0iij4qg7p" path="res://entities/handhelds/vinyls/reggae/physical_vinyl_reggae.tscn" id="22_4mb1p"]
 [ext_resource type="PackedScene" uid="uid://b1dkj5aphtq7t" path="res://environment/garage/furniture/printer/page.tscn" id="22_xqjm5"]
 [ext_resource type="PackedScene" uid="uid://drpym3htcqhk7" path="res://entities/handhelds/vinyls/indie/physical_vinyl_indie.tscn" id="23_jabd2"]

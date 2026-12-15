@@ -31,6 +31,7 @@ AudioManager="*res://systems/managers/audio_manager.gd"
 RadarManager="*res://systems/managers/radar_manager.gd"
 ItemRegistry="*res://systems/managers/item_registry.gd"
 SettingsManager="*res://systems/managers/settings_manager.gd"
+ArcadeSaveManager="*uid://ceao4u7peh0s1"
 
 [display]
 

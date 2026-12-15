@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://dpfnbheiiiaj0"]
+[gd_scene format=3 uid="uid://dpfnbheiiiaj0"]
 
 [ext_resource type="Script" uid="uid://cqdncf7plsbdx" path="res://ui/menu/pause_menu.gd" id="1_m5you"]
 [ext_resource type="Texture2D" uid="uid://cbg7cgm7fv0v1" path="res://ui/menu/main_menu/main_menu_assets/non_functional/corner_bars.png" id="2_640tw"]
@@ -26,7 +26,7 @@ font_size = 128
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wxnrq"]
 content_margin_left = 32.0
 
-[node name="PauseMenu" type="Control" node_paths=PackedStringArray("canvas", "shader_colour_rect", "button_containers", "settings_panel", "button_hover_stream")]
+[node name="PauseMenu" type="Control" unique_id=448190859 node_paths=PackedStringArray("canvas", "shader_colour_rect", "button_containers", "settings_panel", "button_hover_stream")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -42,13 +42,13 @@ button_containers = [NodePath("HUD/ColorRect/MarginContainer/VBoxContainer/TopCo
 settings_panel = NodePath("HUD/SettingsPanel")
 button_hover_stream = NodePath("Audio/ButtonHover")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1150861346]
 process_mode = 3
 
-[node name="CRT" type="CanvasLayer" parent="HUD"]
+[node name="CRT" type="CanvasLayer" parent="HUD" unique_id=1082267682]
 layer = 100
 
-[node name="ColorRect" type="ColorRect" parent="HUD/CRT"]
+[node name="ColorRect" type="ColorRect" parent="HUD/CRT" unique_id=1082748683]
 material = SubResource("ShaderMaterial_wxqc1")
 anchors_preset = 15
 anchor_right = 1.0
@@ -57,7 +57,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ColorRect" type="ColorRect" parent="HUD"]
+[node name="ColorRect" type="ColorRect" parent="HUD" unique_id=1322289953]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -66,7 +66,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.29411766)
 
-[node name="CornerBars" type="TextureRect" parent="HUD/ColorRect"]
+[node name="CornerBars" type="TextureRect" parent="HUD/ColorRect" unique_id=1674057405]
 modulate = Color(1, 1, 1, 0.29411766)
 layout_mode = 1
 anchors_preset = 15
@@ -78,7 +78,7 @@ mouse_filter = 2
 texture = ExtResource("2_640tw")
 expand_mode = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="HUD/ColorRect"]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/ColorRect" unique_id=558672444]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -90,21 +90,21 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD/ColorRect/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/ColorRect/MarginContainer" unique_id=128338011]
 layout_mode = 2
 theme_override_constants/separation = 50
 alignment = 1
 
-[node name="TopContainer" type="VBoxContainer" parent="HUD/ColorRect/MarginContainer/VBoxContainer"]
+[node name="TopContainer" type="VBoxContainer" parent="HUD/ColorRect/MarginContainer/VBoxContainer" unique_id=629225526]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="PausedLabel" type="Label" parent="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer"]
+[node name="PausedLabel" type="Label" parent="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer" unique_id=338335595]
 layout_mode = 2
 text = "PAUSED"
 label_settings = SubResource("LabelSettings_bygbl")
 
-[node name="ResumeButton" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer"]
+[node name="ResumeButton" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer" unique_id=1658696945]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxEmpty_wxnrq")
@@ -113,7 +113,7 @@ theme_override_styles/hover = ExtResource("5_56tqy")
 text = " > > > RESUME GAME"
 alignment = 0
 
-[node name="SettingsButton" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer"]
+[node name="SettingsButton" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/TopContainer" unique_id=916015535]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxEmpty_wxnrq")
@@ -122,11 +122,11 @@ theme_override_styles/hover = ExtResource("5_56tqy")
 text = " > > > SETTINGS"
 alignment = 0
 
-[node name="BottomContainer" type="VBoxContainer" parent="HUD/ColorRect/MarginContainer/VBoxContainer"]
+[node name="BottomContainer" type="VBoxContainer" parent="HUD/ColorRect/MarginContainer/VBoxContainer" unique_id=790840558]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ExitToGarageButton" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/BottomContainer"]
+[node name="ExitToGarageButton" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/BottomContainer" unique_id=839650875]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxEmpty_wxnrq")
@@ -135,7 +135,7 @@ theme_override_styles/hover = ExtResource("5_56tqy")
 text = " > > > EXIT TO GARAGE"
 alignment = 0
 
-[node name="ExitToMainMenu" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/BottomContainer"]
+[node name="ExitToMainMenu" type="Button" parent="HUD/ColorRect/MarginContainer/VBoxContainer/BottomContainer" unique_id=951489054]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxEmpty_wxnrq")
@@ -144,16 +144,16 @@ theme_override_styles/hover = ExtResource("5_56tqy")
 text = " > > > EXIT TO MAIN MENU"
 alignment = 0
 
-[node name="SettingsPanel" parent="HUD" instance=ExtResource("6_wxnrq")]
+[node name="SettingsPanel" parent="HUD" unique_id=892461684 instance=ExtResource("6_wxnrq")]
 visible = false
 offset_left = 534.0
 offset_top = 68.0
 offset_right = 999.0
 offset_bottom = 566.0
 
-[node name="Audio" type="Node" parent="."]
+[node name="Audio" type="Node" parent="." unique_id=1878599287]
 
-[node name="ButtonHover" type="AudioStreamPlayer" parent="Audio"]
+[node name="ButtonHover" type="AudioStreamPlayer" parent="Audio" unique_id=1933389354]
 stream = ExtResource("6_56tqy")
 volume_db = -25.0
 

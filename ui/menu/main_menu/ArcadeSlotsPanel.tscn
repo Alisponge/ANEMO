@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://7gnkenvr7sp4"]
+
+[ext_resource type="Script" uid="uid://ctig31in714oy" path="res://ui/menu/main_menu/arcade_slots_panel.gd" id="1_pcbyi"]
+
+[node name="ArcadeSlotsPanel" type="ColorRect" unique_id=86512914 node_paths=PackedStringArray("slot_1", "slot_2", "slot_3")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -612.0
+offset_bottom = -414.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.31764707, 0.5294118, 1, 1)
+script = ExtResource("1_pcbyi")
+slot_1 = NodePath("MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot1")
+slot_2 = NodePath("MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot2")
+slot_3 = NodePath("MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot3")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1346553208]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer" unique_id=883607363]
+layout_mode = 2
+color = Color(0.08806545, 0.21794972, 0.43282774, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ColorRect" unique_id=383615647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopMarginContainer" type="MarginContainer" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=1289138597]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ColorRect/VBoxContainer/TopMarginContainer" unique_id=1112247886]
+layout_mode = 2
+
+[node name="ArcadeSaveSlotsLabel" type="Label" parent="MarginContainer/ColorRect/VBoxContainer/TopMarginContainer/VBoxContainer" unique_id=115460687]
+layout_mode = 2
+text = "> > > ARCADE SAVE SLOTS"
+
+[node name="InformationLabel" type="Label" parent="MarginContainer/ColorRect/VBoxContainer/TopMarginContainer/VBoxContainer" unique_id=1762357811]
+layout_mode = 2
+text = "- UPGRADE YOUR VAN AND SURVIVE MISSIONS UNTIL YOU DIE"
+
+[node name="MiddleMarginContainer" type="MarginContainer" parent="MarginContainer/ColorRect/VBoxContainer" unique_id=368593211]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer" unique_id=1907749379]
+layout_mode = 2
+
+[node name="Slot1" type="PanelContainer" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer" unique_id=886401481]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot1" unique_id=130537405]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot1/MarginContainer" unique_id=305896921]
+layout_mode = 2
+
+[node name="NameAndStateLabel" type="Label" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot1/MarginContainer/VBoxContainer" unique_id=1052682964]
+layout_mode = 2
+text = "X"
+
+[node name="NewSave" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot1/MarginContainer/VBoxContainer" unique_id=885643296]
+layout_mode = 2
+text = "NEW ARCADE SAVE"
+
+[node name="ContinueSave" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot1/MarginContainer/VBoxContainer" unique_id=399138201]
+layout_mode = 2
+text = "CONTINUE SAVE"
+
+[node name="DeleteSave" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot1/MarginContainer/VBoxContainer" unique_id=758159483]
+layout_mode = 2
+text = "DELETE SAVE"
+
+[node name="Slot2" type="PanelContainer" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer" unique_id=1214150346]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot2" unique_id=1320495285]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot2/MarginContainer" unique_id=1395947037]
+layout_mode = 2
+
+[node name="NameAndStateLabel" type="Label" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot2/MarginContainer/VBoxContainer" unique_id=492596503]
+layout_mode = 2
+text = "X"
+
+[node name="NewSave" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot2/MarginContainer/VBoxContainer" unique_id=1763657374]
+layout_mode = 2
+text = "NEW ARCADE SAVE"
+
+[node name="ContinueSave" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot2/MarginContainer/VBoxContainer" unique_id=1994281437]
+layout_mode = 2
+text = "CONTINUE SAVE"
+
+[node name="DeleteSave" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot2/MarginContainer/VBoxContainer" unique_id=671870971]
+layout_mode = 2
+text = "DELETE SAVE"
+
+[node name="Slot3" type="PanelContainer" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer" unique_id=329461562]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot3" unique_id=1894809500]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot3/MarginContainer" unique_id=1585858939]
+layout_mode = 2
+
+[node name="NameAndStateLabel" type="Label" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot3/MarginContainer/VBoxContainer" unique_id=279024590]
+layout_mode = 2
+text = "X"
+
+[node name="NewSave" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot3/MarginContainer/VBoxContainer" unique_id=1808603371]
+layout_mode = 2
+text = "NEW ARCADE SAVE"
+
+[node name="ContinueSave" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot3/MarginContainer/VBoxContainer" unique_id=1961870416]
+layout_mode = 2
+text = "CONTINUE SAVE"
+
+[node name="DeleteSave" type="Button" parent="MarginContainer/ColorRect/VBoxContainer/MiddleMarginContainer/HBoxContainer/Slot3/MarginContainer/VBoxContainer" unique_id=1811388698]
+layout_mode = 2
+text = "DELETE SAVE"

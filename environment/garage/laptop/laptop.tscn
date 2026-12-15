@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://b4yasbhvpp44u"]
+
+[ext_resource type="PackedScene" uid="uid://ci2gk8wfmd78i" path="res://environment/garage/laptop/laptop.glb" id="1_fmgfi"]
+[ext_resource type="Script" uid="uid://b2l8so7jf7vay" path="res://environment/garage/laptop/laptop_interaction.gd" id="1_ne8cu"]
+[ext_resource type="PackedScene" uid="uid://lwlp13ht8mty" path="res://environment/garage/laptop/upgrade_laptop_screen.tscn" id="2_s75l5"]
+[ext_resource type="Script" uid="uid://54dcfr0r3ubl" path="res://environment/garage/screen/monitor_interaction.gd" id="4_8iiag"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ne8cu"]
+size = Vector3(0.35687256, 0.27612305, 0.3804016)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ne8cu"]
+viewport_path = NodePath("Screen_001/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8iiag"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_ne8cu")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eewsb"]
+size = Vector3(0.3597412, 0.012268066, 0.23120117)
+
+[node name="Laptop" type="Node3D" unique_id=626443816]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1425531635]
+transform = Transform3D(1, 0, 0, 0, -0.86077756, -0.50898147, 0, 0.50898147, -0.86077756, 0, 0.10342397, -0.15253189)
+light_energy = 0.5
+shadow_enabled = true
+spot_range = 1.0
+spot_angle = 85.0
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1400068046 node_paths=PackedStringArray("terminal_screen", "terminal_camera") groups=["interactive_objects"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4901161e-08, 2.9802322e-08)
+collision_layer = 16
+script = ExtResource("1_ne8cu")
+terminal_screen = NodePath("../laptop/Screen_001")
+terminal_camera = NodePath("../Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=379413994]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004058838, 0.07873535, -0.05531311)
+shape = SubResource("BoxShape3D_ne8cu")
+
+[node name="laptop" parent="." unique_id=1683967066 instance=ExtResource("1_fmgfi")]
+
+[node name="Screen_001" parent="laptop" index="4" unique_id=2133089243]
+material_override = SubResource("StandardMaterial3D_8iiag")
+
+[node name="SubViewport" type="SubViewport" parent="laptop/Screen_001" index="0" unique_id=1122884297]
+size = Vector2i(1080, 720)
+size_2d_override_stretch = true
+
+[node name="UpgradeLaptopScreen" parent="laptop/Screen_001/SubViewport" unique_id=969719224 instance=ExtResource("2_s75l5")]
+
+[node name="Area3D" type="Area3D" parent="laptop/Screen_001" index="1" unique_id=590817247 node_paths=PackedStringArray("viewport", "screen_mesh")]
+script = ExtResource("4_8iiag")
+viewport = NodePath("../SubViewport")
+screen_mesh = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="laptop/Screen_001/Area3D" unique_id=1438404224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00079345703, 0.00027024746, -0.010021806)
+shape = SubResource("BoxShape3D_eewsb")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1326116514]
+transform = Transform3D(1, 0, 0, 0, 0.8899276, 0.4561019, 0, -0.4561019, 0.8899276, 0, 0.18037184, -0.028017342)
+
+[editable path="laptop"]
