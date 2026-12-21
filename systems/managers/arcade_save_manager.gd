@@ -1,9 +1,13 @@
 extends Node # This script contains all of the functions relating to the arcade mode saves
 
+signal refresh_van()
+
 var active_run: Dictionary = {
-	"money": 1,
+	"money": 0,
 	"level": 1,
-	"headlights_level": 1
+	"headlights_level": 1,
+	"engine_level": 1,
+	"radar_level": 1
 }
 
 var active_slot: int = -1
@@ -15,9 +19,11 @@ func get_slot_path(slot: int) -> String:
 
 func make_new_run(slot: int) -> void:
 	var run: Dictionary = {
-		"money": 1,
+		"money": 1000, # TEMP HIGH VALUE
 		"level": 1,
-		"headlights_level": 1
+		"headlights_level": 1,
+		"engine_level": 1,
+		"radar_level": 1
 	}
 	
 	active_run = run
@@ -77,3 +83,15 @@ func preview_slot(slot: int) -> Dictionary:
 	else:
 		print("ARCADE: Improper data recieved")
 		return {}
+
+# Upgrades
+
+func upgrade(property: String) -> void:
+	match property:
+		"headlights": active_run["headlights_level"] += 1 
+		"engine": active_run["engine_level"] += 1 
+		"radar": active_run["radar_level"] += 1 
+		_: print("VAN: Unrecognised upgrade")
+	
+	refresh_van.emit()
+	save_run(active_slot)

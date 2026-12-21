@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://sm05jkvyk21q"]
+
+[resource]
+resource_name = "Highlights"
+cull_mode = 2
+albedo_color = Color(0.22783943, 0.22783943, 0.22783943, 1)
+roughness = 0.25

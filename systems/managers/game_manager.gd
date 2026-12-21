@@ -38,6 +38,7 @@ var left_hand_out: bool
 signal start_engine
 signal stop_engine
 var van_pos: Vector3
+var van_rot: float # coderot? (DEGREES)
 var engine_on: bool
 var van_initial_ignition_state: bool = false
 
@@ -85,7 +86,14 @@ signal raise_elevator
 signal lower_elevator
 var van_spawn_pos: Vector3
 
-signal map_created
+signal map_created(image: ImageTexture)
+var current_map: ImageTexture
+var radar_refresh_timer: float = 0.0
+
+func set_map_texture(image: ImageTexture) -> void:
+	current_map = image
+	map_created.emit(image)
+
 var map_max: float
 
 # RICH PRESENCE

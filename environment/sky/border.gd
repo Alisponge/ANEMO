@@ -8,7 +8,7 @@ func _ready() -> void:
 	resize()
 
 func resize() -> void:
-	var new_radius: float = 0.5 * float(GameManager.map_max)
+	var new_radius: float = 0.5 * float(GameManager.map_max) + 10
 	
 	if mesh_instance and mesh_instance.mesh is SphereMesh:
 		var sphere := mesh_instance.mesh as SphereMesh

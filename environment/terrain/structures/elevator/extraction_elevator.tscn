@@ -71,7 +71,7 @@ audio = NodePath("AnimatableBody3D/MeshInstance3D/ElevatorAudio")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -11, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=1176077154]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.9942007, 0)
 shape = SubResource("BoxShape3D_vae86")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D" unique_id=69419565]
@@ -178,6 +178,23 @@ mesh = SubResource("BoxMesh_2qch6")
 [node name="MainLight" type="OmniLight3D" parent="Tower" unique_id=871323007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.6366019, -2.1857188, -0.18720278)
 light_color = Color(0.89349484, 0.3473637, 0.32231474, 1)
-light_energy = 12.0
+light_energy = 5.0
 light_volumetric_fog_energy = 15.0
+shadow_enabled = true
+shadow_caster_mask = 4294967279
+distance_fade_enabled = true
+distance_fade_begin = 25.0
+distance_fade_shadow = 25.0
+omni_range = 25.0
+omni_shadow_mode = 0
+
+[node name="FarLight" type="OmniLight3D" parent="Tower" unique_id=826120106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.6366019, -2.1857188, -0.18720278)
+light_color = Color(0.89349484, 0.3473637, 0.32231474, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 30.0
+shadow_caster_mask = 4294967279
+distance_fade_begin = 25.0
+distance_fade_shadow = 25.0
 omni_range = 100.0
+omni_shadow_mode = 0

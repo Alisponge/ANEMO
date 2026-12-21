@@ -39,7 +39,40 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"Glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://entities/van/textures/blender_materials/Glass.tres",
+"use_external/path": "uid://ckfobpjpkpcic"
+},
+"Highlights": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://entities/van/textures/blender_materials/Highlights.tres",
+"use_external/path": "uid://sm05jkvyk21q"
+},
+"Mat_Exterior": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://entities/van/textures/blender_materials/Mat_Exterior.tres",
+"use_external/path": "uid://dbya6406u7y6l"
+},
+"Mat_Interior": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://entities/van/textures/blender_materials/Mat_Interior.tres",
+"use_external/path": "uid://dj65gwv7a5342"
+},
+"Seat": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://entities/van/textures/blender_materials/Seat.tres",
+"use_external/path": "uid://cpub7wg3ln224"
+},
+"logo": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://entities/van/textures/blender_materials/logo.tres",
+"use_external/path": "uid://dmqsl4mqysuc1"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

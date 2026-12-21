@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://7x0dlvvbre63"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_eewsb"]
+size = Vector3(0.15, 12, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sgiov"]
+size = Vector3(2.2302735, 0.2, 0.15)
+
+[node name="LightPole" type="Node3D" unique_id=2037762147]
+
+[node name="PoleMesh" type="MeshInstance3D" parent="." unique_id=255874507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_eewsb")
+
+[node name="PoleMesh2" type="MeshInstance3D" parent="." unique_id=3394894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0401367, 12.111591, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_sgiov")
+
+[node name="OmniLight3D" type="SpotLight3D" parent="." unique_id=40058281]
+transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 2.0855317, 12, 0)
+light_color = Color(1, 1, 0.8, 1)
+light_energy = 10.0
+light_volumetric_fog_energy = 40.0
+distance_fade_begin = 100.0
+distance_fade_shadow = 100.0
+spot_range = 15.0

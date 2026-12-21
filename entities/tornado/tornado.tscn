@@ -4,8 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://yxjjftmr23my" path="res://environment/terrain/props/rural/cornstalk/cornstalk_rigidbody.tscn" id="2_mdjqp"]
 [ext_resource type="PackedScene" uid="uid://d0pb67illka70" path="res://entities/tornado/vfx/vortex_particles.tscn" id="2_shahy"]
 [ext_resource type="Script" uid="uid://djc44lwb1jlnd" path="res://entities/tornado/storm_updraft.gd" id="3_3gxx4"]
-[ext_resource type="Script" uid="uid://bhqq688xjjlvu" path="res://entities/tornado/lightning/lightning_manager.gd" id="4_2nlrq"]
-[ext_resource type="PackedScene" uid="uid://dfqdqy01u2yqs" path="res://entities/tornado/lightning/lightning_lighting.tscn" id="4_vctls"]
 [ext_resource type="AudioStream" uid="uid://cermubpyr54dm" path="res://entities/tornado/audio/wall_wind.mp3" id="6_yxxy5"]
 [ext_resource type="Texture2D" uid="uid://dsql8w2tugo06" path="res://entities/tornado/smoke.jpg" id="8_2nqqh"]
 [ext_resource type="AudioStream" uid="uid://dlek6ydwy4sjl" path="res://entities/tornado/audio/waterfall.mp3" id="10_dchbo"]
@@ -33,12 +31,6 @@ albedo_texture = ExtResource("8_2nqqh")
 material = SubResource("StandardMaterial3D_g5iue")
 top_radius = 250.0
 height = 100.0
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_ido5e"]
-material = SubResource("StandardMaterial3D_g5iue")
-top_radius = 100.0
-bottom_radius = 25.0
-height = 300.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rub1b"]
 cull_mode = 1
@@ -75,18 +67,9 @@ script = ExtResource("3_3gxx4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 500, 0)
 shape = SubResource("CylinderShape3D_shahy")
 
-[node name="lightning_spawner" type="Node3D" parent="." unique_id=784849363]
-script = ExtResource("4_2nlrq")
-lightning_scene = ExtResource("4_vctls")
-
 [node name="WallCloudFiller" type="MeshInstance3D" parent="." unique_id=127942484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 288.10248, 0)
 mesh = SubResource("CylinderMesh_c1uv1")
-
-[node name="FunnelFiller" type="MeshInstance3D" parent="." unique_id=1744440865]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 154.86865, 0)
-visible = false
-mesh = SubResource("CylinderMesh_ido5e")
 
 [node name="Audio" type="Node3D" parent="." unique_id=1367238559]
 

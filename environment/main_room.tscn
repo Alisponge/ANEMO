@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://deq3ebb3p6oyq" path="res://environment/terrain/props/rural/transmission_tower.tscn" id="7_sxkcy"]
 [ext_resource type="PackedScene" uid="uid://cp8ynaclung72" path="res://environment/terrain/props/rural/tree.tscn" id="8_2tc8b"]
 [ext_resource type="PackedScene" uid="uid://pxoheeu0ed8f" path="res://environment/terrain/coastline/sea_mesh.tscn" id="8_omxjc"]
+[ext_resource type="PackedScene" uid="uid://7x0dlvvbre63" path="res://environment/terrain/props/rural/light_pole.tscn" id="9_fkgc3"]
 [ext_resource type="PackedScene" uid="uid://bx3s5bq7yr156" path="res://environment/terrain/props/rural/cornstalk/cornstalk.tscn" id="9_r53lr"]
 [ext_resource type="PackedScene" uid="uid://c5qap87sstv87" path="res://environment/terrain/structures/elevator/extraction_elevator.tscn" id="10_fkgc3"]
 [ext_resource type="PackedScene" uid="uid://bo610oiydry06" path="res://entities/van/van.tscn" id="12_0q83i"]
@@ -63,13 +64,12 @@ glow_levels/6 = 0.5
 glow_levels/7 = 0.5
 glow_intensity = 1.2
 glow_blend_mode = 0
-fog_enabled = true
-fog_light_color = Color(0.019607844, 0.023529412, 0.03137255, 1)
-fog_density = 0.08
+fog_light_color = Color(0.18428007, 0.20273644, 0.23486033, 1)
+fog_density = 0.04
 fog_height_density = 0.2
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.008
-volumetric_fog_albedo = Color(0.12941177, 0.12941177, 0.14509805, 1)
+volumetric_fog_density = 0.006
+volumetric_fog_albedo = Color(0.34813598, 0.31700167, 0.27138093, 1)
 volumetric_fog_emission_energy = 0.0
 volumetric_fog_length = 2000.0
 volumetric_fog_ambient_inject = 0.5
@@ -234,16 +234,21 @@ lightning_strike = ExtResource("3_3nnlv")
 
 [node name="Terrain" type="MeshInstance3D" parent="." unique_id=1323167368 node_paths=PackedStringArray("environment", "play_zone")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -750, 0, -750)
+layers = 16
 script = ExtResource("6_lgd2l")
 height_scale = 17.0
 noise = SubResource("FastNoiseLite_2noi8")
-road_width = 14.0
+road_width = 18.0
 verge_width = 2.0
 transmission_tower_scene = ExtResource("7_sxkcy")
 transmission_tower_distance = 150
 tree_scene = ExtResource("8_2tc8b")
 number_of_trees = 50
 corn_scene = ExtResource("9_r53lr")
+light_pole_scene = ExtResource("9_fkgc3")
+light_pole_spacing = 50.0
+light_pole_offset = 2.0
+light_pole_rotation_offset = 90.0
 sea_mesh_scene = ExtResource("8_omxjc")
 terrain_material = SubResource("ShaderMaterial_10fbw")
 environment = NodePath("../WorldEnvironment")
@@ -324,7 +329,7 @@ visible = false
 mesh = SubResource("BoxMesh_phake")
 
 [node name="SkyDome" type="MeshInstance3D" parent="Border" unique_id=1242783780]
-transform = Transform3D(0.9999991, 0.0011266441, 0.0007158228, -0.0011263959, 0.9999993, -0.00034592918, -0.00071621337, 0.00034511992, 0.99999964, -0.0054411143, -4.8294854, -0.0016667531)
+transform = Transform3D(0.9999991, 0.0011266441, 0.0007158228, -0.0011263959, 0.9999993, -0.00034592918, -0.00071621337, 0.00034511992, 0.99999964, -0.046387013, -41.172703, -0.014209529)
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("SphereMesh_q8it2")

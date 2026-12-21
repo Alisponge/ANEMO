@@ -40,7 +40,7 @@ func set_slot_states(slot: int) -> void:
 		continue_button.hide()
 		delete_button.hide()
 	else:
-		name_and_state_label.text = "SLOT " +str(slot) + " - LEVEL " + str(int(data["level"])) # this may cahnge
+		name_and_state_label.text = "SLOT " +str(slot) + " - LEVEL " + str(int(data["level"])) + "\n$" + str(floori(data["money"])) # this may cahnge
 		continue_button.show()
 		delete_button.show()
 		new_button.hide()

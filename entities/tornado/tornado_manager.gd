@@ -1,7 +1,7 @@
 extends Node3D
 
 @export_category("Factors")
-@export var tornado_speed: float = 5
+@export var tornado_speed: float = 3
 @export var tornado_speed_variance: float = 2
 @export var radius: int = 500
 

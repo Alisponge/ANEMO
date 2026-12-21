@@ -149,6 +149,7 @@ tab={
 
 3d_render/layer_1="General Objects"
 3d_render/layer_2="Player"
+3d_render/layer_5="Terrain"
 3d_physics/layer_1="Standard Objects"
 3d_physics/layer_2="Player"
 3d_physics/layer_3="Pickupable Items"

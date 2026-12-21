@@ -42,7 +42,11 @@ func _on_submit_button_pressed() -> void:
 	var overall_multiplier: float = core_ws_acc + shape_acc + level_acc
 	var final_pay: int = roundi(float(GameManager.current_mission_information["base_pay"]) * overall_multiplier)
 	
-	submit_label.text = ("FINAL PAY - $" + str(final_pay))
+	submit_label.text = ("FINAL PAY - $" + str(final_pay) + "\n MONEY ADDED TO ACCOUNT")
+	
+	ArcadeSaveManager.active_run["money"] += final_pay
+	
+	ArcadeSaveManager.save_run(ArcadeSaveManager.active_slot)
 	
 	await get_tree().create_timer(5).timeout
 	

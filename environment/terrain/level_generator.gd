@@ -1,5 +1,6 @@
 @tool 
 extends MeshInstance3D 
+class_name TerrainGenerator
 
 @export_category("Map Sizing")
 @export var map_size: int = 750
@@ -10,12 +11,21 @@ extends MeshInstance3D
 @export_category("Great Plains Properties")
 @export var road_width: float = 8.0
 @export var verge_width: float = 6.0
+@export_group("Transmission Towers")
 @export var transmission_tower_scene: PackedScene
 @export var transmission_tower_distance: int = 15
+@export_group("Trees")
 @export var tree_scene: PackedScene
 @export var number_of_trees: int = 20
+@export_group("Corn")
 @export var corn_scene: PackedScene
 @export var corn_spacing: float = 2.0 
+@export_group("Light Poles")
+@export var light_pole_scene: PackedScene
+@export var light_pole_spacing: float = 45.0
+@export var light_pole_offset: float = 1.2 # Distance past the edge of the road
+@export var light_pole_rotation_offset: float = 0.0
+@export var alternate_pole_sides: bool = true # Poles appear at only one side of the road or both sides
 
 @export_category("Coastline Properties")
 @export var sea_mesh_scene: PackedScene
@@ -27,11 +37,25 @@ extends MeshInstance3D
 @export var play_zone: Node3D
 @export var death_camera: PackedScene
 
+@export_enum("Great Plains", "Coastline") var preview_biome: String = "Great Plains"
 @export var generate_new_map: bool = false:
 	set(value):
 		generate_new_map = false
 		if is_inside_tree():
-			generate_terrain("Coastline")
+			generate_terrain(preview_biome)
+
+enum Surface {
+	GRASS = 0,
+	FARM_MUD = 1,
+	DIRT = 2,
+	ASPHALT = 3,
+	COASTLINE = 4,
+	VERGE = 5,
+	SHALLOW_WATER = 6,
+	METAL = 7,
+}
+
+const SEA_LEVEL_Y: float = -3.0
 
 var extraction_zones: Array[Rect2]
 var extraction_elevator_rest_height: float
@@ -46,10 +70,36 @@ var sea_zones: Array[Rect2]
 var biome
 var ns_center_x: float
 var ew_center_z: float
-var last_road_dist: float
 var half_road: float
 var road_and_verge: float
 var half_physical_size: float
+
+# Radar map generator
+
+func create_map_image(res: int = 512) -> ImageTexture:
+	var image: Image = Image.create_empty(res, res, false, Image.FORMAT_RGB8)
+	var physical_size: float = float(map_size) * float(spacing)
+	var pixel_scale: float = physical_size / float(res)
+	
+	var surface_colors := {
+		Surface.GRASS: Color("1c261d"),
+		Surface.FARM_MUD: Color("2d2a1e"),
+		Surface.DIRT: Color("5c4e3c"),
+		Surface.ASPHALT: Color("4e4e47ff"),
+		Surface.VERGE: Color("253326"),
+		Surface.COASTLINE: Color("4a483a"),
+	}
+	
+	for y in range(res):
+		var vz: float = float(y) * pixel_scale
+		for x in range(res):
+			var vx: float = float(x) * pixel_scale
+			var surface: Surface = get_surface_local(vx, vz, 0.0)
+			image.set_pixel(x, y, surface_colors.get(surface, Color.BLACK))
+	
+	print("TYPE " + str(ImageTexture.create_from_image(image).get_class()))
+	return ImageTexture.create_from_image(image)
+
 
 # Death
 
@@ -58,16 +108,16 @@ func end_chase(reason: String) -> void:
 	get_tree().current_scene.add_child(instance)
 	instance.make_current()
 
-
 func _ready() -> void:
 	
+	add_to_group("terrain")
 	GameManager.game_over.connect(end_chase)
 	
 	if not Engine.is_editor_hint():
 		biome = GameManager.current_mission_information["biome"]
 		match biome:
 			"Great Plains":
-				environment.environment.volumetric_fog_density = 0.006
+				environment.environment.volumetric_fog_density = 0.008
 				map_size = 750
 				spacing = 2.0
 				height_scale = 20.0
@@ -88,6 +138,9 @@ func set_editor_owner(node: Node) -> void:
 func get_height(vx: float, vz: float, precalc_ns_x: float = NAN, precalc_ew_z: float = NAN) -> float:
 	if noise == null:
 		return 0.0
+	
+	if zone_check(vx, vz, extraction_zones):
+		return -100.0
 		
 	var original_vy: float = float(noise.get_noise_2d(vx, vz)) * float(height_scale)
 	var vy: float = original_vy
@@ -104,9 +157,7 @@ func get_height(vx: float, vz: float, precalc_ns_x: float = NAN, precalc_ew_z: f
 		ew_road_z = precalc_ew_z if not is_nan(precalc_ew_z) else (ew_center_z + sin(vx * 0.02) * 15.0)
 		dist_to_ns = abs(vx - ns_road_x)
 		dist_to_ew = abs(vz - ew_road_z)
-		dist_to_closest_road = min(dist_to_ns, dist_to_ew)
-		
-	last_road_dist = dist_to_closest_road
+		dist_to_closest_road = minf(dist_to_ns, dist_to_ew)
 	
 	if dist_to_closest_road <= road_and_verge:
 		var road_center_height: float = 0.0
@@ -129,14 +180,9 @@ func get_height(vx: float, vz: float, precalc_ns_x: float = NAN, precalc_ew_z: f
 			var ditch_profile: float = sin(t * PI) * ditch_depth
 			
 			vy = base_vy - ditch_profile
-	
-	# Other zones
-	if zone_check(vx, vz, dirt_path_zones) == true:
+	elif zone_check(vx, vz, dirt_path_zones):
 		vy = original_vy - 0.5
-	if zone_check(vx, vz, extraction_zones) == true:
-		extraction_elevator_rest_height = original_vy
-		vy = -100
-	if zone_check(vx, vz, sea_zones) == true:
+	elif zone_check(vx, vz, sea_zones):
 		vy = original_vy - ((vz - half_physical_size) * 0.08)
 		
 	return vy
@@ -159,7 +205,42 @@ func get_curved_road_distance(vx: float, vz: float) -> float:
 	
 	return min(dist_to_ns_road, dist_to_ew_road)
 
-func generate_terrain(biome: String) -> void:
+func get_surface_at_world(world_pos: Vector3) -> Surface:
+	var local_pos: Vector3 = to_local(world_pos)
+	return get_surface_local(local_pos.x, local_pos.z, world_pos.y)
+
+func get_surface_local(vx: float, vz: float, wy: float, dist_to_road: float = NAN) -> Surface:
+	match biome:
+		"Great Plains":
+			var road_dist: float = dist_to_road if not is_nan(dist_to_road) else get_curved_road_distance(vx, vz)
+			if road_dist <= half_road:
+				return Surface.ASPHALT
+			if zone_check(vx, vz, dirt_path_zones):
+				return Surface.DIRT
+			if zone_check(vx, vz, farm_zones):
+				return Surface.FARM_MUD
+			if road_dist <= road_and_verge:
+				return Surface.VERGE
+			return Surface.GRASS
+		"Coastline":
+			if zone_check(vx, vz, sea_zones) and wy <= SEA_LEVEL_Y:
+				return Surface.SHALLOW_WATER
+			return Surface.COASTLINE
+		_:
+			return Surface.GRASS
+
+func surface_to_texture_id(surface: Surface) -> float:
+	match surface:
+		Surface.VERGE:
+			return float(Surface.GRASS) # verge text ure here
+		Surface.SHALLOW_WATER:
+			return float(Surface.COASTLINE) # Keeps the seabed textured as coastline ground
+		_:
+			return float(surface)
+
+func generate_terrain(target_biome: String) -> void:
+	
+	biome = target_biome
 	
 	if not Engine.is_editor_hint():
 		GameManager.map_max = float(map_size) * float(spacing)
@@ -173,28 +254,29 @@ func generate_terrain(biome: String) -> void:
 	half_road = road_width * 0.5
 	road_and_verge = half_road + verge_width
 	half_physical_size = physical_size * 0.5
-		
+	
+	road_zones.clear()
+	farm_zones.clear()
+	dirt_path_zones.clear()
+	sea_zones.clear()
+	extraction_zones.clear()
+	
 	# Zone generation
 	
 	match biome:
 		"Great Plains":
-			road_zones.clear()
 			road_zones = road_generation(8)
 			
 			ns_center_x = road_zones[0].get_center().x
 			ew_center_z = road_zones[1].get_center().y
 			
-			farm_zones.clear()
 			farm_zones = farmland_generation()
 			
-			dirt_path_zones.clear()
 			dirt_path_zones = generate_dirt_paths()
 			
 		"Coastline":
-			sea_zones.clear()
 			sea_zones = sea_generation()
 		
-	extraction_zones.clear()
 	extraction_zones = extraction_generation()
 
 	var st = SurfaceTool.new()
@@ -210,7 +292,6 @@ func generate_terrain(biome: String) -> void:
 	noise.seed = randi()
 	var height_data = PackedFloat32Array()
 	
-	var base_texture_id: float = 0.0 if biome == "Great Plains" else 4.0
 	var ew_road_z_table := PackedFloat32Array()
 	ew_road_z_table.resize(map_size + 1)
 	for x in range(map_size + 1):
@@ -234,13 +315,19 @@ func generate_terrain(biome: String) -> void:
 			var noise_normalized: float = (color_noise + 1.0) * 0.5
 			var brightness: float = lerp(0.3, 1.0, noise_normalized)
 			
-			var texture_id: float = base_texture_id
+			var dist_to_road: float = 99999.0
 			
-			if last_road_dist <= half_road:
+			if road_zones.size() >= 2:
+				dist_to_road = minf(abs(vx - ns_road_x), abs(vz - ew_road_z_table[x]))
+				
+			var surface: Surface = get_surface_local(vx, vz, vy, dist_to_road)
+			var texture_id: float = surface_to_texture_id(surface)
+			
+			if dist_to_road <= half_road:
 				texture_id = 3.0
-			elif zone_check(vx, vz, farm_zones) == true:
+			elif zone_check(vx, vz, farm_zones):
 				texture_id = 1.0
-			elif zone_check(vx, vz, dirt_path_zones) == true:
+			elif zone_check(vx, vz, dirt_path_zones):
 				texture_id = 2.0
 			
 			st.set_custom(0, Color(texture_id, 0.0, 0.0, 0.0))
@@ -274,6 +361,7 @@ func generate_terrain(biome: String) -> void:
 	match biome:
 		"Great Plains":
 			random_walk(transmission_tower_scene, transmission_tower_distance, "TransmissionTowers")
+			generate_road_poles()
 			
 			random_placement(tree_scene, number_of_trees, "Dotted Trees")
 			random_cluster_placement(tree_scene, 6, "Clustered Trees", 120)
@@ -284,9 +372,10 @@ func generate_terrain(biome: String) -> void:
 	
 	elevator_generation(extraction_zones)
 	
-	setup_player_van()
+	var img = create_map_image(512)
+	GameManager.set_map_texture(img)
 	
-	GameManager.map_created.emit()
+	setup_player_van()
 	
 	print("LEVEL GENERATOR: Map created")
 
@@ -329,16 +418,24 @@ func random_walk(object: PackedScene, distance: int, parent_name: String) -> voi
 	var map_max: float = float(map_size) * float(spacing)
 	var starting_x: float = 0.0
 	var starting_z: float = randf_range(0.0, map_max)
-	var starting_y: float = get_height(starting_x, starting_z)
-	var current_pos: Vector3 = Vector3(starting_x, starting_y, starting_z)
+	var current_pos: Vector3 = Vector3(starting_x, 0.0, starting_z)
 	var current_rotation: float = 0.0
 	
 	for i in range(50):
 		if object:
-			if not (current_pos.x < 0.0 or current_pos.x > map_max or current_pos.z < 0.0 or current_pos.z > map_max):
+			var in_bounds: bool = not (current_pos.x < 0.0 or current_pos.x > map_max or current_pos.z < 0.0 or current_pos.z > map_max)
+			var on_road: bool = get_curved_road_distance(current_pos.x, current_pos.z) <= road_and_verge
+			var near_extraction: bool = false
+			for zone in extraction_zones:
+				if zone.grow(6.0).has_point(Vector2(current_pos.x, current_pos.z)):
+					near_extraction = true
+					break
+			
+			if in_bounds and not on_road and not near_extraction:
 				var instance = object.instantiate()
 				parent.add_child(instance)
-				instance.position = current_pos + Vector3(0, 21.0, 0)
+				var spawn_y: float = get_height(current_pos.x, current_pos.z)
+				instance.position = Vector3(current_pos.x, spawn_y + 21.0, current_pos.z)
 				instance.rotation.y = current_rotation + deg_to_rad(90.0)
 				set_editor_owner(instance)
 			
@@ -347,7 +444,6 @@ func random_walk(object: PackedScene, distance: int, parent_name: String) -> voi
 		
 		var direction = Vector3(1, 0, 0).rotated(Vector3.UP, current_rotation)
 		current_pos += direction * distance
-		current_pos.y = get_height(current_pos.x, current_pos.z)
 
 func random_placement(object: PackedScene, number: int, parent_name: String) -> void:
 	var parent = Node3D.new()
@@ -360,15 +456,23 @@ func random_placement(object: PackedScene, number: int, parent_name: String) -> 
 	for i in range(number):
 		if object:
 			var random_pos = Vector3(randf_range(0.0, map_max), 0.0, randf_range(0.0, map_max))
-			random_pos.y = get_height(random_pos.x, random_pos.z)
 			
-			if zone_check(random_pos.x, random_pos.y, road_zones) == true:
+			if get_curved_road_distance(random_pos.x, random_pos.z) <= (road_width / 2.0) + verge_width:
 				continue
+			if zone_check(random_pos.x, random_pos.z, farm_zones):
+				continue
+			if zone_check(random_pos.x, random_pos.z, dirt_path_zones):
+				continue
+			if zone_check(random_pos.x, random_pos.z, extraction_zones):
+				continue
+			
+			random_pos.y = get_height(random_pos.x, random_pos.z)
 			
 			var instance = object.instantiate()
 			parent.add_child(instance)
 			instance.position = random_pos
 			set_editor_owner(instance)
+
 
 func random_cluster_placement(object: PackedScene, number_of_clusters: int, parent_name: String, cluster_size: int) -> void:
 	var parent = Node3D.new()
@@ -384,22 +488,96 @@ func random_cluster_placement(object: PackedScene, number_of_clusters: int, pare
 			var cluster_centre = Vector3(randf_range(0.0, map_max), 0.0, randf_range(0.0, map_max))
 			for j in range(cluster_size):
 				var random_pos = cluster_centre + Vector3(randf_range(-size_range, size_range), 0, randf_range(-size_range, size_range) )
-				random_pos.y = get_height(random_pos.x, random_pos.z)
 				
 				if random_pos.x < 0 or random_pos.x > map_max or random_pos.z < 0 or random_pos.z > map_max:
 					continue
 				
 				if get_curved_road_distance(random_pos.x, random_pos.z) <= (road_width / 2.0) + verge_width:
 					continue
-				elif zone_check(random_pos.x, random_pos.z, farm_zones) == true:
+				elif zone_check(random_pos.x, random_pos.z, farm_zones):
 					continue
-				elif zone_check(random_pos.x, random_pos.z, dirt_path_zones) == true:
+				elif zone_check(random_pos.x, random_pos.z, dirt_path_zones):
 					continue
+				elif zone_check(random_pos.x, random_pos.z, extraction_zones):
+					continue
+				
+				random_pos.y = get_height(random_pos.x, random_pos.z)
 				
 				var instance = object.instantiate()
 				parent.add_child(instance)
 				instance.position = random_pos
 				set_editor_owner(instance)
+
+func generate_road_poles() -> void:
+	if light_pole_scene == null or road_zones.size() < 2:
+		return
+	
+	var parent := Node3D.new()
+	parent.name = "LightPoles"
+	add_child(parent)
+	set_editor_owner(parent)
+	
+	var map_max: float = float(map_size) * float(spacing)
+	var offset_from_center: float = half_road + light_pole_offset
+	var step_index: int = 0
+	
+	# North-south road
+	var vz: float = light_pole_spacing * 0.5
+	while vz < map_max:
+		var p1 := Vector2(ns_center_x + sin(vz * 0.02) * 15.0, vz)
+		var p2 := Vector2(ns_center_x + sin((vz + 1.0) * 0.02) * 15.0, vz + 1.0)
+		var road_dir: Vector2 = (p2 - p1).normalized()
+		var side_dir := Vector2(road_dir.y, -road_dir.x)
+		var side: float = 1.0 if (not alternate_pole_sides or step_index % 2 == 0) else -1.0
+		
+		var pole_2d: Vector2 = p1 + side_dir * offset_from_center * side
+		var to_road: Vector2 = -side_dir * side
+		
+		# Skip if this pole lands on the crossing E-W road
+		var ew_road_z: float = ew_center_z + sin(pole_2d.x * 0.02) * 15.0
+		if abs(pole_2d.y - ew_road_z) > road_and_verge:
+			_spawn_road_pole(parent, pole_2d, to_road, map_max)
+		
+		vz += light_pole_spacing
+		step_index += 1
+	
+	# East-west road
+	step_index = 0
+	var vx: float = light_pole_spacing * 0.5
+	while vx < map_max:
+		var p1 := Vector2(vx, ew_center_z + sin(vx * 0.02) * 15.0)
+		var p2 := Vector2(vx + 1.0, ew_center_z + sin((vx + 1.0) * 0.02) * 15.0)
+		var road_dir: Vector2 = (p2 - p1).normalized()
+		var side_dir := Vector2(road_dir.y, -road_dir.x)
+		var side: float = 1.0 if (not alternate_pole_sides or step_index % 2 == 0) else -1.0
+		
+		var pole_2d: Vector2 = p1 + side_dir * offset_from_center * side
+		var to_road: Vector2 = -side_dir * side
+		
+		# Skip if this pole lands on the crossing N-S road
+		var ns_road_x: float = ns_center_x + sin(pole_2d.y * 0.02) * 15.0
+		if abs(pole_2d.x - ns_road_x) > road_and_verge:
+			_spawn_road_pole(parent, pole_2d, to_road, map_max)
+		
+		vx += light_pole_spacing
+		step_index += 1
+
+func _spawn_road_pole(parent: Node3D, pole_2d: Vector2, to_road: Vector2, map_max: float) -> void:
+	if pole_2d.x < 0.0 or pole_2d.x > map_max or pole_2d.y < 0.0 or pole_2d.y > map_max:
+		return
+	if zone_check(pole_2d.x, pole_2d.y, dirt_path_zones):
+		return
+	if zone_check(pole_2d.x, pole_2d.y, extraction_zones):
+		return
+	
+	var instance := light_pole_scene.instantiate() as Node3D
+	parent.add_child(instance)
+	
+	var ground_y: float = get_height(pole_2d.x, pole_2d.y)
+	instance.position = Vector3(pole_2d.x, ground_y, pole_2d.y)
+	instance.rotation.y = atan2(-to_road.x, -to_road.y) + deg_to_rad(light_pole_rotation_offset)
+	set_editor_owner(instance)
+
 
 # Zone Generation
 
@@ -462,33 +640,31 @@ func generate_dirt_paths() -> Array[Rect2]:
 	dirt_path_zones.clear()
 	
 	for farm in farm_zones:
-		var farm_center = farm.get_center()
+		var farm_center: Vector2 = farm.get_center()
 		var path_rect: Rect2
-
-		var ns_road = road_zones[0]
-		var ew_road = road_zones[1]
-
-		var dist_to_ns = abs(farm_center.x - ns_road.get_center().x)
-		var dist_to_ew = abs(farm_center.y - ew_road.get_center().y)
+		
+		var dist_to_ns: float = abs(farm_center.x - ns_center_x)
+		var dist_to_ew: float = abs(farm_center.y - ew_center_z)
 		
 		if dist_to_ns < dist_to_ew:
-			var road_x = ns_road.get_center().x
-			if farm_center.x < road_x:
-				var path_width = (ns_road.position.x + 20.0)- farm.end.x
-				path_rect = Rect2(Vector2(farm.end.x, farm_center.y - 4), Vector2(path_width, 8))
+			var exact_road_x: float = ns_center_x + sin(farm_center.y * 0.02) * 15.0
+			if farm_center.x < ns_center_x:
+				var path_width: float = exact_road_x - farm.end.x
+				path_rect = Rect2(Vector2(farm.end.x, farm_center.y - 4.0), Vector2(path_width, 8.0))
 			else:
-				var path_width = farm.position.x - (ns_road.end.x - 20.0)
-				path_rect = Rect2(Vector2(ns_road.end.x - 20.0, farm_center.y - 4), Vector2(path_width, 8))
+				var path_width: float = farm.position.x - exact_road_x
+				path_rect = Rect2(Vector2(exact_road_x, farm_center.y - 4.0), Vector2(path_width, 8.0))
 		else:
-			var road_y = ew_road.get_center().y
-			if farm_center.y < road_y:
-				var path_height = (ew_road.position.y + 20.0) - farm.end.y
-				path_rect = Rect2(Vector2(farm_center.x - 4, farm.end.y), Vector2(8, path_height))
+			var exact_road_z: float = ew_center_z + sin(farm_center.x * 0.02) * 15.0
+			if farm_center.y < ew_center_z:
+				var path_height: float = exact_road_z - farm.end.y
+				path_rect = Rect2(Vector2(farm_center.x - 4.0, farm.end.y), Vector2(8.0, path_height))
 			else:
-				var path_height = farm.position.y - (ew_road.end.y - 20.0)
-				path_rect = Rect2(Vector2(farm_center.x - 4, ew_road.end.y - 20.0), Vector2(8, path_height))
-				
-		dirt_path_zones.append(path_rect)
+				var path_height: float = farm.position.y - exact_road_z
+				path_rect = Rect2(Vector2(farm_center.x - 4.0, exact_road_z), Vector2(8.0, path_height))
+		
+		if path_rect.size.x > 0.0 and path_rect.size.y > 0.0:
+			dirt_path_zones.append(path_rect)
 			
 	return dirt_path_zones
 	
@@ -612,6 +788,10 @@ func extraction_generation() -> Array[Rect2]:
 					if extraction_rect.intersects(farm):
 						does_intersect = true
 						break
+				for path in dirt_path_zones:
+					if extraction_rect.intersects(path):
+						does_intersect = true
+						break
 				if does_intersect:
 					continue
 				
@@ -652,12 +832,16 @@ func elevator_generation(extraction_zones: Array[Rect2]):
 	
 	for zone in extraction_zones:
 		var centre = zone.get_center()
-		var instance = elevator.instantiate()
+		var rest_height: float = 0.0
+		if noise != null:
+			rest_height = float(noise.get_noise_2d(centre.x, centre.y)) * float(height_scale)
 		
-		instance.position = Vector3(centre.x, extraction_elevator_rest_height, centre.y)
+		extraction_elevator_rest_height = rest_height
+		
+		var instance = elevator.instantiate()
+		instance.position = Vector3(centre.x, rest_height, centre.y)
 		
 		parent.add_child(instance)
-
 		set_editor_owner(instance)
 		
 # Player and Van

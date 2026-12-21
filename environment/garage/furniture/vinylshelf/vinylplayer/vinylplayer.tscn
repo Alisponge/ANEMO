@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://drf683uhj7xsu"]
+[gd_scene format=3 uid="uid://drf683uhj7xsu"]
 
 [ext_resource type="PackedScene" uid="uid://qdq1m5mxblxe" path="res://environment/garage/furniture/vinylshelf/vinylplayer/vinylplayer.glb" id="1_f8odq"]
 [ext_resource type="AudioStream" uid="uid://d0clixtg3luvy" path="res://environment/garage/furniture/vinylshelf/vinylplayer/songs/indie.wav" id="2_mevjf"]
@@ -12,16 +12,16 @@ size = Vector3(0.33911133, 0.042114258, 0.3695984)
 [sub_resource type="BoxShape3D" id="BoxShape3D_mevjf"]
 size = Vector3(0.0211792, 0.0362854, 0.037475586)
 
-[node name="vinylplayer" instance=ExtResource("1_f8odq")]
+[node name="vinylplayer" unique_id=1384833919 instance=ExtResource("1_f8odq")]
 
 [node name="Base" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012457371, 7.450581e-09, -0.0004696995)
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Speakers" index="0"]
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Speakers" index="0" unique_id=203110725]
 transform = Transform3D(-0.27548635, 0, -0.96130496, 0, 1, 0, 0.96130496, 0, -0.27548635, -0.19777526, -0.0251, 4.2378767e-09)
 stream = ExtResource("2_mevjf")
-volume_db = -1.0
-unit_size = 3.0
+volume_db = -6.0
+unit_size = 6.0
 max_db = 6.0
 attenuation_filter_cutoff_hz = 2500.0
 
@@ -30,16 +30,16 @@ script = ExtResource("4_nss2a")
 play_button = NodePath("../PlayButton")
 vinyl_mesh = NodePath("VinylMesh")
 
-[node name="ClickArea" type="Area3D" parent="Platter" index="0" groups=["grippable_objects"]]
+[node name="ClickArea" type="Area3D" parent="Platter" index="0" unique_id=2089501443 groups=["grippable_objects"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030267552, -0.030348172, -0.038199354)
 collision_layer = 16
 script = ExtResource("4_46lek")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Platter/ClickArea" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platter/ClickArea" index="0" unique_id=569797258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02722168, 0.039489746, 0.03388977)
 shape = SubResource("BoxShape3D_giub3")
 
-[node name="VinylMesh" type="MeshInstance3D" parent="Platter" index="1"]
+[node name="VinylMesh" type="MeshInstance3D" parent="Platter" index="1" unique_id=111209908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007866606, 0)
 
 [node name="PlayButton" parent="." index="7" node_paths=PackedStringArray("pivot", "spindle", "platter", "audio_player")]
@@ -49,10 +49,10 @@ spindle = NodePath("../Spindle")
 platter = NodePath("../Platter")
 audio_player = NodePath("../Speakers/AudioStreamPlayer3D")
 
-[node name="ClickArea" type="Area3D" parent="PlayButton" index="0" groups=["grippable_objects"]]
+[node name="ClickArea" type="Area3D" parent="PlayButton" index="0" unique_id=2145208666 groups=["grippable_objects"]]
 collision_layer = 16
 script = ExtResource("4_46lek")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayButton/ClickArea" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayButton/ClickArea" index="0" unique_id=1507697794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
 shape = SubResource("BoxShape3D_mevjf")

@@ -7,7 +7,6 @@ var tornado: Node3D
 var material: ParticleProcessMaterial
 var debris_material: ParticleProcessMaterial
 var cloud_filler: MeshInstance3D
-var funnel_filler: MeshInstance3D
 
 var lightning_timer: float = 0.0
 var lightning_timer_2: float = 0.0
@@ -27,7 +26,6 @@ func spawn_tornado() -> void:
 	material = vortex_particles.process_material as ParticleProcessMaterial
 	debris_material = debris_particles.process_material as ParticleProcessMaterial
 	cloud_filler = tornado.get_node("WallCloudFiller")
-	funnel_filler = tornado.get_node("FunnelFiller")
 	
 	shape_tornado("stovepipe")
 	
@@ -54,8 +52,6 @@ func shape_tornado(_type: String) -> void:
 		debris_material.emission_ring_radius = scale + 100 
 		
 		cloud_filler.mesh.top_radius = scale * 4
-		funnel_filler.mesh.top_radius = scale
-		funnel_filler.mesh.bottom_radius = scale / 4
 		
 		print("STORM MANAGER: Storm shaped with emission size: ", scale)
 

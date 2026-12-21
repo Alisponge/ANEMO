@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cpub7wg3ln224"]
+
+[resource]
+resource_name = "Seat"
+cull_mode = 2
+albedo_color = Color(0.21518266, 0.22783895, 0.24049923, 1)
+roughness = 0.72
