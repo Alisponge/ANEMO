@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bvkleuxdrf7gr"]
+
+[ext_resource type="PackedScene" uid="uid://8icemxobwvpj" path="res://environment/terrain/props/rural/billboard.glb" id="1_f2jho"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eewsb"]
+size = Vector3(0.048706055, 2.007866, 0.042419434)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f2jho"]
+size = Vector3(5.94442, 2.9758062, 0.042419434)
+
+[node name="Billboard" type="Node3D" unique_id=1236042154]
+
+[node name="billboard" parent="." unique_id=1775381932 instance=ExtResource("1_f2jho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+
+[node name="LeftLight" type="SpotLight3D" parent="." unique_id=307026802]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2, 0.78, 0.13)
+light_energy = 2.0
+
+[node name="MiddleLight" type="SpotLight3D" parent="." unique_id=131781586]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 2, 0.78, 0.13)
+light_energy = 2.0
+
+[node name="RightLight" type="SpotLight3D" parent="." unique_id=1360907920]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.78, 0.13)
+light_energy = 2.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1888662226]
+
+[node name="LCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=2116477892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.6, 0)
+shape = SubResource("BoxShape3D_eewsb")
+
+[node name="MCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=826148086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_eewsb")
+
+[node name="RCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=1898326260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.6, 0)
+shape = SubResource("BoxShape3D_eewsb")
+
+[node name="PanelCol" type="CollisionShape3D" parent="StaticBody3D" unique_id=1688621568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015590668, 3.0982008, 0)
+shape = SubResource("BoxShape3D_f2jho")

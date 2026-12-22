@@ -48,6 +48,85 @@ signal message_end()
 
 signal disable_electronics()
 
+# UPGRADES
+
+const UPGRADES: Dictionary = {
+	"headlights": {
+		"name": "Headlights",
+		"save_key": "headlights_level",
+		"unit": "lx",
+		"explainer": "Increase headlight luminosity:",
+		"levels": {
+			1: 4.0,
+			2: 7.0,
+			3: 10.0,
+			4: 14.0,
+			5: 16.0,
+		},
+		"costs": {
+			2: 50,
+			3: 75,
+			4: 100,
+			5: 150
+		},
+	},
+	"engine": {
+		"name": "Engine",
+		"save_key": "engine_level",
+		"unit": "N",
+		"explainer": "Increase engine force:",
+		"levels": {
+			1: 3500.0,
+			2: 4000.0,
+			3: 4500.0,
+			4: 5000.0,
+			5: 6000.0,
+		},
+		"costs": {
+			2: 100,
+			3: 200,
+			4: 300,
+			5: 400
+		},
+	},
+	"radar": {
+		"name": "Radar",
+		"save_key": "radar_level",
+		"unit": "s",
+		"explainer": "Decrease radar scan time:",
+		"levels": {
+			1: 5.0,
+			2: 4.0,
+			3: 3.0,
+			4: 2.0,
+			5: 1.0,
+		},
+		"costs": {
+			2: 25,
+			3: 50,
+			4: 75,
+			5: 100
+		},
+	},
+}
+
+func get_upgrade_value(upgrade_id: String, level: int) -> float:
+	var data: Dictionary = UPGRADES[upgrade_id]
+	var max_level: int = data["levels"].size()
+	return data["levels"][clampi(level, 1, max_level)]
+
+func get_upgrade_preview(upgrade_id: String, current_level: int) -> String:
+	var data: Dictionary = UPGRADES[upgrade_id]
+	var levels: Dictionary = data["levels"]
+	var unit: String = data["unit"]
+	var current_val = levels[current_level]
+	
+	if not levels.has(current_level + 1):
+		return str(current_val) + " " + unit + " (MAX)"
+	
+	var next_val = levels[current_level + 1]
+	return data["explainer"] + " " + str(current_val) + " " + unit + " -> " + str(next_val) + " " + unit
+
 # MISSION INFORMATION / PROCEDURES
 
 signal toggle_task_state(state: bool, task: String)

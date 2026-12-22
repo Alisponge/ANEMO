@@ -26,6 +26,8 @@ class_name TerrainGenerator
 @export var light_pole_offset: float = 1.2 # Distance past the edge of the road
 @export var light_pole_rotation_offset: float = 0.0
 @export var alternate_pole_sides: bool = true # Poles appear at only one side of the road or both sides
+@export_group("Billboards")
+@export var billboard_scene: PackedScene
 
 @export_category("Coastline Properties")
 @export var sea_mesh_scene: PackedScene
@@ -361,7 +363,8 @@ func generate_terrain(target_biome: String) -> void:
 	match biome:
 		"Great Plains":
 			random_walk(transmission_tower_scene, transmission_tower_distance, "TransmissionTowers")
-			generate_road_poles()
+			generate_roadside_objects(light_pole_scene, light_pole_offset, light_pole_spacing, light_pole_rotation_offset, true, "LightPoles")
+			generate_roadside_objects(billboard_scene, verge_width + 8.0, 140.0, 210.0, false, "Billboards")
 			
 			random_placement(tree_scene, number_of_trees, "Dotted Trees")
 			random_cluster_placement(tree_scene, 6, "Clustered Trees", 120)
@@ -508,75 +511,91 @@ func random_cluster_placement(object: PackedScene, number_of_clusters: int, pare
 				instance.position = random_pos
 				set_editor_owner(instance)
 
-func generate_road_poles() -> void:
-	if light_pole_scene == null or road_zones.size() < 2:
+func generate_roadside_objects(
+	object: PackedScene,
+	verge_dist: float = 2.0,
+	spacing_dist: float = 15.0,
+	angle: float = 90.0,
+	is_consistent_spacing: bool = true,
+	parent_name: String = "RoadsideObjects",
+	alternate_sides: bool = true
+) -> void:
+	if object == null or road_zones.size() < 2 or spacing_dist <= 0.0:
 		return
 	
 	var parent := Node3D.new()
-	parent.name = "LightPoles"
+	parent.name = parent_name
 	add_child(parent)
 	set_editor_owner(parent)
 	
 	var map_max: float = float(map_size) * float(spacing)
-	var offset_from_center: float = half_road + light_pole_offset
-	var step_index: int = 0
+	var offset_from_center: float = half_road + verge_dist
+	var crossing_clearance: float = maxf(road_and_verge, offset_from_center)
 	
 	# North-south road
-	var vz: float = light_pole_spacing * 0.5
+	var step_index: int = 0
+	var vz: float = spacing_dist * 0.5 if is_consistent_spacing else randf_range(spacing_dist * 0.5, spacing_dist * 1.5)
 	while vz < map_max:
 		var p1 := Vector2(ns_center_x + sin(vz * 0.02) * 15.0, vz)
 		var p2 := Vector2(ns_center_x + sin((vz + 1.0) * 0.02) * 15.0, vz + 1.0)
 		var road_dir: Vector2 = (p2 - p1).normalized()
 		var side_dir := Vector2(road_dir.y, -road_dir.x)
-		var side: float = 1.0 if (not alternate_pole_sides or step_index % 2 == 0) else -1.0
+		var side: float = _pick_roadside(step_index, alternate_sides, is_consistent_spacing)
 		
-		var pole_2d: Vector2 = p1 + side_dir * offset_from_center * side
+		var prop_2d: Vector2 = p1 + side_dir * offset_from_center * side
 		var to_road: Vector2 = -side_dir * side
 		
-		# Skip if this pole lands on the crossing E-W road
-		var ew_road_z: float = ew_center_z + sin(pole_2d.x * 0.02) * 15.0
-		if abs(pole_2d.y - ew_road_z) > road_and_verge:
-			_spawn_road_pole(parent, pole_2d, to_road, map_max)
+		# Skip if this object lands on the crossing E-W road
+		var ew_road_z: float = ew_center_z + sin(prop_2d.x * 0.02) * 15.0
+		if abs(prop_2d.y - ew_road_z) > crossing_clearance:
+			_spawn_roadside_object(parent, object, prop_2d, to_road, angle, map_max)
 		
-		vz += light_pole_spacing
+		vz += spacing_dist if is_consistent_spacing else randf_range(spacing_dist * 0.5, spacing_dist * 1.5)
 		step_index += 1
 	
 	# East-west road
 	step_index = 0
-	var vx: float = light_pole_spacing * 0.5
+	var vx: float = spacing_dist * 0.5 if is_consistent_spacing else randf_range(spacing_dist * 0.5, spacing_dist * 1.5)
 	while vx < map_max:
 		var p1 := Vector2(vx, ew_center_z + sin(vx * 0.02) * 15.0)
 		var p2 := Vector2(vx + 1.0, ew_center_z + sin((vx + 1.0) * 0.02) * 15.0)
 		var road_dir: Vector2 = (p2 - p1).normalized()
 		var side_dir := Vector2(road_dir.y, -road_dir.x)
-		var side: float = 1.0 if (not alternate_pole_sides or step_index % 2 == 0) else -1.0
+		var side: float = _pick_roadside(step_index, alternate_sides, is_consistent_spacing)
 		
-		var pole_2d: Vector2 = p1 + side_dir * offset_from_center * side
+		var prop_2d: Vector2 = p1 + side_dir * offset_from_center * side
 		var to_road: Vector2 = -side_dir * side
 		
-		# Skip if this pole lands on the crossing N-S road
-		var ns_road_x: float = ns_center_x + sin(pole_2d.y * 0.02) * 15.0
-		if abs(pole_2d.x - ns_road_x) > road_and_verge:
-			_spawn_road_pole(parent, pole_2d, to_road, map_max)
+		var ns_road_x: float = ns_center_x + sin(prop_2d.y * 0.02) * 15.0
+		if abs(prop_2d.x - ns_road_x) > crossing_clearance:
+			_spawn_roadside_object(parent, object, prop_2d, to_road, angle, map_max)
 		
-		vx += light_pole_spacing
+		vx += spacing_dist if is_consistent_spacing else randf_range(spacing_dist * 0.5, spacing_dist * 1.5)
 		step_index += 1
 
-func _spawn_road_pole(parent: Node3D, pole_2d: Vector2, to_road: Vector2, map_max: float) -> void:
-	if pole_2d.x < 0.0 or pole_2d.x > map_max or pole_2d.y < 0.0 or pole_2d.y > map_max:
+func _pick_roadside(step_index: int, alternate_sides: bool, is_consistent_spacing: bool) -> float:
+	if not alternate_sides:
+		return 1.0
+	if not is_consistent_spacing:
+		return 1.0 if randf() > 0.5 else -1.0
+	return 1.0 if step_index % 2 == 0 else -1.0
+
+func _spawn_roadside_object(parent: Node3D, object: PackedScene, prop_2d: Vector2, to_road: Vector2, angle: float, map_max: float) -> void:
+	if prop_2d.x < 0.0 or prop_2d.x > map_max or prop_2d.y < 0.0 or prop_2d.y > map_max:
 		return
-	if zone_check(pole_2d.x, pole_2d.y, dirt_path_zones):
+	if zone_check(prop_2d.x, prop_2d.y, dirt_path_zones):
 		return
-	if zone_check(pole_2d.x, pole_2d.y, extraction_zones):
+	if zone_check(prop_2d.x, prop_2d.y, extraction_zones):
 		return
 	
-	var instance := light_pole_scene.instantiate() as Node3D
+	var instance := object.instantiate() as Node3D
 	parent.add_child(instance)
 	
-	var ground_y: float = get_height(pole_2d.x, pole_2d.y)
-	instance.position = Vector3(pole_2d.x, ground_y, pole_2d.y)
-	instance.rotation.y = atan2(-to_road.x, -to_road.y) + deg_to_rad(light_pole_rotation_offset)
+	var ground_y: float = get_height(prop_2d.x, prop_2d.y)
+	instance.position = Vector3(prop_2d.x, ground_y, prop_2d.y)
+	instance.rotation.y = atan2(-to_road.x, -to_road.y) + deg_to_rad(angle)
 	set_editor_owner(instance)
+
 
 
 # Zone Generation

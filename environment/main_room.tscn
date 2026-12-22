@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://7x0dlvvbre63" path="res://environment/terrain/props/rural/light_pole.tscn" id="9_fkgc3"]
 [ext_resource type="PackedScene" uid="uid://bx3s5bq7yr156" path="res://environment/terrain/props/rural/cornstalk/cornstalk.tscn" id="9_r53lr"]
 [ext_resource type="PackedScene" uid="uid://c5qap87sstv87" path="res://environment/terrain/structures/elevator/extraction_elevator.tscn" id="10_fkgc3"]
+[ext_resource type="PackedScene" uid="uid://bvkleuxdrf7gr" path="res://environment/terrain/props/rural/billboard.tscn" id="10_g43q8"]
 [ext_resource type="PackedScene" uid="uid://bo610oiydry06" path="res://entities/van/van.tscn" id="12_0q83i"]
 [ext_resource type="PackedScene" uid="uid://bbr6pwbd03sl" path="res://environment/terrain/deathcam/death_camera.tscn" id="12_cpmp1"]
 [ext_resource type="PackedScene" uid="uid://dop6qtc0acb4n" path="res://entities/player/player.tscn" id="13_6h3oi"]
@@ -248,7 +249,7 @@ corn_scene = ExtResource("9_r53lr")
 light_pole_scene = ExtResource("9_fkgc3")
 light_pole_spacing = 50.0
 light_pole_offset = 2.0
-light_pole_rotation_offset = 90.0
+billboard_scene = ExtResource("10_g43q8")
 sea_mesh_scene = ExtResource("8_omxjc")
 terrain_material = SubResource("ShaderMaterial_10fbw")
 environment = NodePath("../WorldEnvironment")

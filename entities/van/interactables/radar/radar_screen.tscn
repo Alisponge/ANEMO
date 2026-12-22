@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://dg7ckk7n0d33p" path="res://entities/van/interactables/radar/van_pointer.png" id="3_utql6"]
 [ext_resource type="Texture2D" uid="uid://h8lkmek1we61" path="res://entities/van/interactables/radar/elevator_pointer.png" id="4_ispy8"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_eewsb"]
+font_size = 32
+
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_r0d1b"]
 frequency = 0.0059
 
@@ -23,6 +26,23 @@ shader_parameter/max_opacity = 0.750000035625
 [node name="RadarScreen" type="Node2D" unique_id=162267411]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1778150699]
+
+[node name="OffColorRect" type="ColorRect" parent="CanvasLayer" unique_id=837930940]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.11119685, 0.11119684, 0.11119684, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/OffColorRect" unique_id=1593023979]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 265.0
+offset_right = 636.0
+offset_bottom = 298.0
+text = "NO SIGNAL"
+label_settings = SubResource("LabelSettings_eewsb")
 
 [node name="Map" type="TextureRect" parent="CanvasLayer" unique_id=814081406]
 anchors_preset = 15

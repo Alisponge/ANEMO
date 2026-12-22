@@ -157,38 +157,17 @@ func _ready() -> void:
 
 func set_upgrades() -> void:
 	# Headlights
-	var brightness: float
-	match int(van_upgrades["headlights_level"]):
-		1: brightness = 4
-		2: brightness = 7
-		3: brightness = 10
-		4: brightness = 14
-		5: brightness = 16
-		_: print("VAN: Headlights upgrade out of range (" + str(van_upgrades["headlights_level"]) + ")")
-	print("VAN: Headlight level: " + str(int(van_upgrades["headlights_level"])))
-	
+	var brightness: float = GameManager.get_upgrade_value("headlights", int(van_upgrades["headlights_level"]))
 	right_headlight.light_energy = brightness
 	left_headlight.light_energy = brightness
 	
 	# Engine
 	
-	match int(van_upgrades["engine_level"]):
-		1: max_engine_force = 3500
-		2: max_engine_force = 4000
-		3: max_engine_force = 4500
-		4: max_engine_force = 5000
-		5: max_engine_force = 6000
-		_: print("VAN: Engine upgrade out of range (" + str(van_upgrades["headlights_level"]) + ")")
+	max_engine_force = GameManager.get_upgrade_value("engine", int(van_upgrades["engine_level"]))
 	
 	# Radar
 	
-	
-	match int(van_upgrades["radar_level"]):
-		1: GameManager.radar_refresh_timer = 5.0
-		2: GameManager.radar_refresh_timer = 4.0
-		3: GameManager.radar_refresh_timer = 3.0
-		4: GameManager.radar_refresh_timer = 2.0
-		5: GameManager.radar_refresh_timer = 1.0
+	GameManager.radar_refresh_timer = GameManager.get_upgrade_value("radar", int(van_upgrades["radar_level"]))
 	
 # Delayed Elevator Raising
 

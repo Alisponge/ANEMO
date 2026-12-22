@@ -13,7 +13,7 @@ border_color = Color(1, 1, 1, 0.18431373)
 [sub_resource type="LabelSettings" id="LabelSettings_eewsb"]
 font_size = 32
 
-[node name="UpgradeLaptopScreen" type="Control" unique_id=969719224 node_paths=PackedStringArray("stats_label", "money_label", "headlights_button", "engine_button", "radar_button")]
+[node name="UpgradeLaptopScreen" type="Control" unique_id=969719224 node_paths=PackedStringArray("money_label", "desc_label", "headlights_button", "engine_button", "radar_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,11 +22,11 @@ offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ab4uv")
-stats_label = NodePath("")
-money_label = NodePath("ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer/CurrentMoneyLabel")
-headlights_button = NodePath("ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer/HeadlightsUpgradeButton")
-engine_button = NodePath("ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer/EngineUpgradeButton")
-radar_button = NodePath("ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer/RadarUpgradeButton")
+money_label = NodePath("ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/CurrentMoneyLabel")
+desc_label = NodePath("ColorRect/MarginContainer/VBoxContainer/DescPanel/MarginContainer/DescriptionLabel")
+headlights_button = NodePath("ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/HeadlightsUpgradeButton")
+engine_button = NodePath("ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/EngineUpgradeButton")
+radar_button = NodePath("ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/RadarUpgradeButton")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=755567460]
 layout_mode = 1
@@ -49,42 +49,65 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="Panel" type="PanelContainer" parent="ColorRect/MarginContainer" unique_id=742438077]
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer" unique_id=2107771061]
+layout_mode = 2
+
+[node name="ButtonPanel" type="PanelContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=742438077]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_eewsb")
 
-[node name="MarginContainer" type="MarginContainer" parent="ColorRect/MarginContainer/Panel" unique_id=1539236745]
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/MarginContainer/VBoxContainer/ButtonPanel" unique_id=1539236745]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer/Panel/MarginContainer" unique_id=1306953016]
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer" unique_id=1306953016]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=1793044671]
+[node name="TitleLabel" type="Label" parent="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer" unique_id=1793044671]
 layout_mode = 2
 text = "VAN UPGRADES SHOP"
 label_settings = SubResource("LabelSettings_eewsb")
 
-[node name="CurrentMoneyLabel" type="Label" parent="ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=505481339]
+[node name="CurrentMoneyLabel" type="Label" parent="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer" unique_id=505481339]
 layout_mode = 2
 text = "CURRENT MONEY: X"
 label_settings = SubResource("LabelSettings_eewsb")
 
-[node name="HeadlightsUpgradeButton" type="Button" parent="ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=998115089]
+[node name="HeadlightsUpgradeButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer" unique_id=998115089]
 layout_mode = 2
 text = "UPGRADE HEADLIGHTS TO LEVEL X (Y)"
 
-[node name="EngineUpgradeButton" type="Button" parent="ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=2012121002]
+[node name="EngineUpgradeButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer" unique_id=2012121002]
 layout_mode = 2
 text = "UPGRADE ENGINE TO LEVEL X (Y)"
 
-[node name="RadarUpgradeButton" type="Button" parent="ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer" unique_id=1350753840]
+[node name="RadarUpgradeButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer" unique_id=1350753840]
 layout_mode = 2
 text = "UPGRADE RADAR TO LEVEL X (Y)"
 
-[connection signal="pressed" from="ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer/HeadlightsUpgradeButton" to="." method="_on_headlights_upgrade_button_pressed"]
-[connection signal="pressed" from="ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer/EngineUpgradeButton" to="." method="_on_engine_upgrade_button_pressed"]
-[connection signal="pressed" from="ColorRect/MarginContainer/Panel/MarginContainer/VBoxContainer/RadarUpgradeButton" to="." method="_on_radar_upgrade_button_pressed"]
+[node name="DescPanel" type="PanelContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=1655549818]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eewsb")
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/MarginContainer/VBoxContainer/DescPanel" unique_id=868087419]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="DescriptionLabel" type="Label" parent="ColorRect/MarginContainer/VBoxContainer/DescPanel/MarginContainer" unique_id=1499710079]
+layout_mode = 2
+
+[connection signal="mouse_entered" from="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/HeadlightsUpgradeButton" to="." method="_on_headlights_upgrade_button_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/HeadlightsUpgradeButton" to="." method="_on_headlights_upgrade_button_mouse_exited"]
+[connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/HeadlightsUpgradeButton" to="." method="_on_headlights_upgrade_button_pressed"]
+[connection signal="mouse_entered" from="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/EngineUpgradeButton" to="." method="_on_engine_upgrade_button_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/EngineUpgradeButton" to="." method="_on_engine_upgrade_button_mouse_exited"]
+[connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/EngineUpgradeButton" to="." method="_on_engine_upgrade_button_pressed"]
+[connection signal="mouse_entered" from="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/RadarUpgradeButton" to="." method="_on_radar_upgrade_button_mouse_entered"]
+[connection signal="mouse_exited" from="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/RadarUpgradeButton" to="." method="_on_radar_upgrade_button_mouse_exited"]
+[connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/ButtonPanel/MarginContainer/VBoxContainer/RadarUpgradeButton" to="." method="_on_radar_upgrade_button_pressed"]

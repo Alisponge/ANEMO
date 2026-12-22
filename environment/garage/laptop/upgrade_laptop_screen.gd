@@ -3,6 +3,7 @@ extends Control
 @export_category("Labels")
 @export var stats_label: Label
 @export var money_label: Label
+@export var desc_label: Label
 
 @export_category("Buttons")
 @export var headlights_button: Button
@@ -19,39 +20,39 @@ func _process(delta: float) -> void:
 		update_text()
 		timer = 0.0
 	
-func update_text() -> void: # not very optimal for now need to fix it edit: this is genuinely buns i ahte this shit
-	var current_money: float = ArcadeSaveManager.active_run["money"]
-	
-	money_label.text = "CURRENT MONEY: $" + str(floori(current_money))
-	headlights_button.text = "UPGRADE HEADLIGHTS TO LEVEL " + str(int(ArcadeSaveManager.active_run["headlights_level"]) + 1) + " (COSTS $" + str(int(get_upgrade_price("headlights"))) + ")"
-	engine_button.text = "UPGRADE ENGINE TO LEVEL " + str(int(ArcadeSaveManager.active_run["engine_level"]) + 1) + " (COSTS $" + str(int(get_upgrade_price("engine"))) + ")"
-	radar_button.text = "UPGRADE RADAR TO LEVEL " + str(int(ArcadeSaveManager.active_run["radar_level"]) + 1) + " (COSTS $" + str(int(get_upgrade_price("radar"))) + ")"
-	
-	if int(ArcadeSaveManager.active_run["headlights_level"]) == 5:
-		headlights_button.text = "HEADLIGHTS MAX LEVEL"
-		headlights_button.disabled = true
-	if int(ArcadeSaveManager.active_run["engine_level"]) == 5:
-		engine_button.text = "ENGINE MAX LEVEL"
-		engine_button.disabled = true
-	if int(ArcadeSaveManager.active_run["radar_level"]) == 5:
-		radar_button.text = "RADAR MAX LEVEL"
-		radar_button.disabled = true
-	
 func _on_headlights_upgrade_button_pressed() -> void:
 	var current_money: float = ArcadeSaveManager.active_run["money"]
 	if current_money >= get_upgrade_price("headlights"):
 		ArcadeSaveManager.active_run["money"] -= get_upgrade_price("headlights")
 		ArcadeSaveManager.upgrade("headlights")
 		update_text()
+		_on_headlights_upgrade_button_mouse_entered()
 	else:
 		print("VAN: Not enough money to upgrade headlights")
 
 func get_upgrade_price(upgrade: String) -> float:
-	match upgrade:
-		"headlights": return (ArcadeSaveManager.active_run["headlights_level"] + 3) * 10
-		"engine": return (ArcadeSaveManager.active_run["engine_level"] + 5) * 10
-		"radar": return (ArcadeSaveManager.active_run["radar_level"] + 2) * 10
-	return 0.0
+	var next_level: int = int(ArcadeSaveManager.active_run[upgrade + "_level"]) + 1
+	return float(GameManager.UPGRADES[upgrade]["costs"].get(next_level, -1.0))
+
+func update_text() -> void:
+	var current_money: float = ArcadeSaveManager.active_run["money"]
+	money_label.text = "CURRENT MONEY: $" + str(floori(current_money))
+	
+	_update_button(headlights_button, "headlights")
+	_update_button(engine_button, "engine")
+	_update_button(radar_button, "radar")
+
+func _update_button(button: Button, upgrade: String) -> void:
+	var level: int = int(ArcadeSaveManager.active_run[upgrade + "_level"])
+	var price: float = get_upgrade_price(upgrade)
+	var label_name: String = upgrade.to_upper()
+	
+	if price < 0.0:
+		button.text = label_name + " MAX LEVEL"
+		button.disabled = true
+	else:
+		button.text = "UPGRADE %s TO LEVEL %d (COSTS $%d)" % [label_name, level + 1, int(price)]
+		button.disabled = false
 
 func _on_engine_upgrade_button_pressed() -> void:
 	var current_money: float = ArcadeSaveManager.active_run["money"]
@@ -59,6 +60,7 @@ func _on_engine_upgrade_button_pressed() -> void:
 		ArcadeSaveManager.active_run["money"] -= get_upgrade_price("engine")
 		ArcadeSaveManager.upgrade("engine")
 		update_text()
+		_on_engine_upgrade_button_mouse_entered()
 	else:
 		print("VAN: Not enough money to upgrade engine")
 
@@ -68,5 +70,26 @@ func _on_radar_upgrade_button_pressed() -> void:
 		ArcadeSaveManager.active_run["money"] -= get_upgrade_price("radar")
 		ArcadeSaveManager.upgrade("radar")
 		update_text()
+		_on_radar_upgrade_button_mouse_entered()
 	else:
 		print("VAN: Not enough money to upgrade radar")
+
+# Description managing
+
+func _on_headlights_upgrade_button_mouse_entered() -> void:
+	desc_label.text = GameManager.get_upgrade_preview("headlights", ArcadeSaveManager.active_run["headlights_level"])
+
+func _on_headlights_upgrade_button_mouse_exited() -> void:
+	desc_label.text = ""
+
+func _on_engine_upgrade_button_mouse_entered() -> void:
+	desc_label.text = GameManager.get_upgrade_preview("engine", ArcadeSaveManager.active_run["engine_level"])
+	
+func _on_engine_upgrade_button_mouse_exited() -> void:
+	desc_label.text = ""
+
+func _on_radar_upgrade_button_mouse_entered() -> void:
+	desc_label.text = GameManager.get_upgrade_preview("radar", ArcadeSaveManager.active_run["radar_level"])
+
+func _on_radar_upgrade_button_mouse_exited() -> void:
+	desc_label.text = ""
