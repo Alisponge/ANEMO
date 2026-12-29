@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bvlnnskk3wtfo"
-path="res://.godot/imported/billboard.blend-878123fa533588ee92128db324270dc0.scn"
+path="res://.godot/imported/billboard.blend-dc99d70bf3d5c7dfec9905e3e8bbbfc8.scn"
 
 [deps]
 
-source_file="res://environment/terrain/props/rural/billboard.blend"
-dest_files=["res://.godot/imported/billboard.blend-878123fa533588ee92128db324270dc0.scn"]
+source_file="res://environment/terrain/props/rural/billboard/billboard.blend"
+dest_files=["res://.godot/imported/billboard.blend-dc99d70bf3d5c7dfec9905e3e8bbbfc8.scn"]
 
 [params]
 

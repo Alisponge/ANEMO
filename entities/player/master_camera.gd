@@ -23,6 +23,7 @@ var tornado: Node3D
 
 func _ready() -> void:
 	GameManager.camera_shake_pulse.connect(camera_shake)
+	GameManager.lightning.connect(lightning)
 	
 	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
 	noise.frequency = 0.5
@@ -191,3 +192,12 @@ func camera_shake(strength: float) -> void:
 		
 	shake_tween.tween_property(self, "h_offset", 0.0, step_time)
 	shake_tween.parallel().tween_property(self, "v_offset", 0.0, step_time)
+	
+# Lightning Shake
+
+func lightning(pos: Vector3) -> void:
+	var dist: float = global_position.distance_to(pos)
+	if dist < 400:
+		var weight: float = pow(1 - clampf(dist / 400.0, 0, 1.0), 2)
+		var strength: float = lerpf(0, 0.25, weight)
+		camera_shake(weight)

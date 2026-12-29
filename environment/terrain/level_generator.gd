@@ -364,7 +364,7 @@ func generate_terrain(target_biome: String) -> void:
 		"Great Plains":
 			random_walk(transmission_tower_scene, transmission_tower_distance, "TransmissionTowers")
 			generate_roadside_objects(light_pole_scene, light_pole_offset, light_pole_spacing, light_pole_rotation_offset, true, "LightPoles")
-			generate_roadside_objects(billboard_scene, verge_width + 8.0, 140.0, 210.0, false, "Billboards")
+			generate_roadside_objects(billboard_scene, verge_width + 9.0, 400, 210.0, false, "Billboards")
 			
 			random_placement(tree_scene, number_of_trees, "Dotted Trees")
 			random_cluster_placement(tree_scene, 6, "Clustered Trees", 120)

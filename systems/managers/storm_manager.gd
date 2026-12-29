@@ -46,10 +46,16 @@ func spawn_tornado() -> void:
 func shape_tornado(_type: String) -> void:
 	if GameManager.current_tornado["shape"] == "stovepipe":
 		var scale: float = float(GameManager.current_tornado["width"])
+		var updraft: Area3D = tornado.get_node("Updraft")
+		var updraft_col: CollisionShape3D = tornado.get_node("Updraft/CollisionShape3D")
 		
 		material.emission_ring_radius = scale
 		material.emission_ring_inner_radius = scale
 		debris_material.emission_ring_radius = scale + 100 
+		updraft_col.shape.radius = scale + 50
+		updraft.max_suction_radius = updraft_col.shape.radius
+		
+		print("RADIUS: " + str(updraft_col.shape.radius))
 		
 		cloud_filler.mesh.top_radius = scale * 4
 		
@@ -89,6 +95,14 @@ func lightning() -> void:
 	instance.position = random_pos
 
 # Debug functions
+
+func _unhandled_input(event: InputEvent) -> void:
+	# DEBUG! Screenshot tools (for capturing shots)
+	
+	if event.is_action_pressed("ui_home"): # Spawn lightning
+		lightning()
+		print("STORM MANAGER: Spawned lightning")
+	
 
 func spawn_nearby_lightning() -> void:
 	var van_pos = GameManager.van_pos

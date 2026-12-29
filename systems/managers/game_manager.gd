@@ -184,3 +184,4 @@ var presence := DiscordRichPresence.new()
 var locked_into_monitor: bool = false
 var current_fps: float
 signal spawn_nearby_lightning
+signal lightning(pos: Vector3)

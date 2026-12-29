@@ -1,10 +1,54 @@
 [gd_scene format=3 uid="uid://7x0dlvvbre63"]
 
 [ext_resource type="PackedScene" uid="uid://cipk7440xdqxg" path="res://environment/terrain/props/rural/light_pole.glb" id="1_ut47p"]
+[ext_resource type="Script" uid="uid://dpftpspnqjqsa" path="res://environment/terrain/props/rural/lightpole.gd" id="2_ta8ue"]
+[ext_resource type="PackedScene" uid="uid://dwylvk2n6ju8o" path="res://environment/terrain/props/rural/broken_light_pole.tscn" id="3_8ka2d"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_eewsb"]
 height = 13.367676
 radius = 0.25341797
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_58pah"]
+height = 13.987793
+radius = 4.4814453
+
+[sub_resource type="Gradient" id="Gradient_8ka2d"]
+offsets = PackedFloat32Array(0.05891473, 0.6015504, 0.9953488)
+colors = PackedColorArray(1, 1, 1, 1, 0.018475771, 0.88693535, 0.88731915, 1, 0.019607844, 0.8862745, 0.8862745, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_305sh"]
+gradient = SubResource("Gradient_8ka2d")
+
+[sub_resource type="Curve" id="Curve_f8mhk"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1e-05, 1), 0.0, 0.0, 0, 0, Vector2(0.5022355, 0.7578948), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_1jlxv"]
+curve = SubResource("Curve_f8mhk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eewsb"]
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_box_extents = Vector3(0.3, 0.1, 0.8)
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 4.0
+initial_velocity_max = 12.0
+scale_curve = SubResource("CurveTexture_1jlxv")
+color_ramp = SubResource("GradientTexture1D_305sh")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_es50d"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_u8tn8"]
+material = SubResource("StandardMaterial3D_es50d")
+size = Vector2(0.05, 0.05)
 
 [node name="LightPole" type="Node3D" unique_id=2037762147]
 
@@ -24,3 +68,29 @@ spot_range = 15.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=694903351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.39917, 0)
 shape = SubResource("CylinderShape3D_eewsb")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=435707310 node_paths=PackedStringArray("pole_mesh", "light", "static_collider", "light_sparks") groups=["terrain_object"]]
+monitoring = false
+script = ExtResource("2_ta8ue")
+broken_pole_scene = ExtResource("3_8ka2d")
+pole_mesh = NodePath("../light_pole/Pole")
+light = NodePath("../OmniLight3D")
+static_collider = NodePath("../StaticBody3D/CollisionShape3D")
+light_sparks = NodePath("../LightSparks")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=974912014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.9938965, 0)
+shape = SubResource("CylinderShape3D_58pah")
+
+[node name="LightSparks" type="GPUParticles3D" parent="." unique_id=902456674]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.014478534, 11.991416, -1.3203433)
+emitting = false
+amount = 75
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.9
+fixed_fps = 15
+process_material = SubResource("ParticleProcessMaterial_eewsb")
+draw_pass_1 = SubResource("QuadMesh_u8tn8")
+
+[editable path="light_pole"]

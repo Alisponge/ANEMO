@@ -8,6 +8,8 @@ extends Node3D
 var timer: float = 0
 var targetPosition: Vector3
 
+var is_frozen: bool = false
+
 var standard_environment: Environment
 @export var tornado_environment: Environment
 
@@ -43,6 +45,8 @@ func _get_target_position():
 func _process(delta):
 	GameManager.tornado_pos = global_position
 	
+	if is_frozen: return # DEBUG SCREENSHOT LINE
+	
 	var direction = targetPosition - global_position
 	
 	if direction.length() < 0.5:
@@ -53,11 +57,23 @@ func _process(delta):
 	global_position += direction * tornado_speed * delta
 
 func _physics_process(delta: float) -> void:
+
 	timer += delta
 	if timer > 0.5:
 		pickup_corn()
 		timer = 0
 
+func _unhandled_input(event: InputEvent) -> void:
+	# DEBUG! Screenshot tools (for capturing shots)
+	
+	if event.is_action_pressed("ui_page_down"): # Freeze tornado
+		is_frozen = !is_frozen
+		print("TORNADO: Frozen: " + str(is_frozen))
+		
+	if event.is_action_pressed("tornado_here"): # Freeze tornado
+		print("TORNADO: Approaching current player position")
+		targetPosition = Vector3(GameManager.player_pos.x, global_position.y, GameManager.player_pos.z)
+	
 # Debris
 
 

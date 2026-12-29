@@ -1,12 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://d0cs5yk0ij0xb"]
+[gd_scene format=3 uid="uid://d0cs5yk0ij0xb"]
 
 [ext_resource type="Script" uid="uid://dvx8q503d4rqr" path="res://ui/debug/debug_information.gd" id="1_wl0fn"]
 
-[node name="DebugOverlay" type="Node2D"]
+[node name="DebugOverlay" type="Node2D" unique_id=1752585343]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=15343579]
 
-[node name="Control" type="Control" parent="CanvasLayer" node_paths=PackedStringArray("van_speed_label", "wind_speed_label", "van_position_label", "fps_label", "line_edit")]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1119174093 node_paths=PackedStringArray("van_speed_label", "wind_speed_label", "van_position_label", "fps_label", "line_edit")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 372.0
@@ -18,27 +18,27 @@ van_position_label = NodePath("Van Position")
 fps_label = NodePath("FPS")
 line_edit = NodePath("../LineEdit")
 
-[node name="Van Speed" type="Label" parent="CanvasLayer/Control"]
+[node name="Van Speed" type="Label" parent="CanvasLayer/Control" unique_id=1504169329]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "Van Speed: 0.0 m/s"
 
-[node name="Wind Speed" type="Label" parent="CanvasLayer/Control"]
+[node name="Wind Speed" type="Label" parent="CanvasLayer/Control" unique_id=40443369]
 layout_mode = 0
 offset_top = 33.0
 offset_right = 40.0
 offset_bottom = 56.0
 text = "Wind Speed: 0.0 m/s"
 
-[node name="Van Position" type="Label" parent="CanvasLayer/Control"]
+[node name="Van Position" type="Label" parent="CanvasLayer/Control" unique_id=871396513]
 layout_mode = 0
 offset_top = 66.0
 offset_right = 40.0
 offset_bottom = 89.0
 text = "Van Position: 0, 0, 0"
 
-[node name="FPS" type="Label" parent="CanvasLayer/Control"]
+[node name="FPS" type="Label" parent="CanvasLayer/Control" unique_id=1029884573]
 layout_mode = 0
 offset_left = 1035.0
 offset_top = 9.0
@@ -46,7 +46,7 @@ offset_right = 1112.0
 offset_bottom = 32.0
 text = "Current FPS:"
 
-[node name="LineEdit" type="LineEdit" parent="CanvasLayer"]
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer" unique_id=107159859]
 offset_left = 111.0
 offset_top = 571.0
 offset_right = 977.0

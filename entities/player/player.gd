@@ -64,6 +64,8 @@ func toggle_checklist(p: bool):
 
 # Inventory
 
+var ui_showing: bool = true
+
 var can_use_inventory: bool = true
 var inventory: Array[ItemData] = [null, null, null]
 
@@ -151,9 +153,11 @@ func unequip_item() -> void:
 
 func show_ui() -> void:
 	hud.show()
+	ui_showing = true
 	
 func hide_ui() -> void:
 	hud.hide()
+	ui_showing = false
 
 func show_inv() -> void:
 	inv_ui.show()
@@ -385,6 +389,19 @@ func _unhandled_input(event):
 		toggle_crouch(true)
 	elif event.is_action_released("crouch"):
 		toggle_crouch(false)
+	
+	# Toggle UI
+	
+	if event.is_action_pressed("toggle_ui"):
+		if ui_showing == true:
+			hide_ui()
+		elif ui_showing == false:
+			show_ui()
+	
+	# DEBUG! Screenshot tools (for capturing shots)
+	
+	if event.is_action_pressed("ui_page_up"): # Toggle slow-mo to catch lightning
+		Engine.time_scale = 0.05 if Engine.time_scale == 1.0 else 1.0
 	
 	# Interaction framework
 	

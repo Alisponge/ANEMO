@@ -291,8 +291,8 @@ func _physics_process(delta):
 			engine_force = 0
 			brake = 40.0
 		elif current_gear == "Reverse":
-			if accel_input < 0:
-				engine_force = accel_input * max_engine_force
+			if accel_input > 0:
+				engine_force = -accel_input * max_engine_force
 				brake = 0.0
 			elif accel_input > 0:
 				engine_force = 0.0

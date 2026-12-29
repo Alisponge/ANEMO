@@ -115,7 +115,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 36.560028, 0)
 shape = SubResource("CylinderShape3D_rub1b")
 
 [connection signal="area_entered" from="Updraft" to="Updraft" method="_on_area_entered"]
-[connection signal="area_exited" from="Updraft" to="Updraft" method="_on_area_exited"]
 [connection signal="body_entered" from="Updraft" to="Updraft" method="_on_body_entered"]
 [connection signal="body_exited" from="Updraft" to="Updraft" method="_on_body_exited"]
 [connection signal="body_entered" from="InnerWindWall" to="." method="_on_inner_wind_wall_body_entered"]

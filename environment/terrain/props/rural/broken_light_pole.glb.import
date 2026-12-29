@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://8icemxobwvpj"
-path="res://.godot/imported/billboard.glb-818af0995b7af0ee9984daf8268de00e.scn"
+uid="uid://bmrnjh3f4f5gu"
+path="res://.godot/imported/broken_light_pole.glb-6d4f4adae20136a4d93534c7940a0255.scn"
 
 [deps]
 
-source_file="res://environment/terrain/props/rural/billboard.glb"
-dest_files=["res://.godot/imported/billboard.glb-818af0995b7af0ee9984daf8268de00e.scn"]
+source_file="res://environment/terrain/props/rural/broken_light_pole.glb"
+dest_files=["res://.godot/imported/broken_light_pole.glb-6d4f4adae20136a4d93534c7940a0255.scn"]
 
 [params]
 

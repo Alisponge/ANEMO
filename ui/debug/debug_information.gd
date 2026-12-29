@@ -16,6 +16,7 @@ func _ready() -> void:
 	van_speed_label.hide()
 	wind_speed_label.hide()
 	van_position_label.hide()
+	fps_label.hide()
 	line_edit.hide()
 
 func _process(_delta: float) -> void:
@@ -41,10 +42,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			van_speed_label.show()
 			wind_speed_label.show()
 			van_position_label.show()
+			fps_label.show()
 		elif debug_active == false:
 			van_speed_label.hide()
 			wind_speed_label.hide()
 			van_position_label.hide()
+			fps_label.hide()
 
 func _on_line_edit_text_submitted(new_text: String) -> void:
 	var parts = new_text.split(" ")

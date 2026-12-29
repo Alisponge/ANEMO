@@ -37,6 +37,7 @@ func _ready() -> void:
 	var travel_time = clamp(flat_dist / 850.0, 0.0, 1.5) # Clamps max sound delay at 1.5 seconds
 	
 	get_tree().create_timer(travel_time).timeout.connect(play_thunder)
+	GameManager.lightning.emit(Vector3(global_position.x, 0, global_position.z))
 	
 	for i in range(randi_range(2, 6)):
 		mesh_instance.visible = true

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dwylvk2n6ju8o"]
+
+[ext_resource type="PackedScene" uid="uid://bmrnjh3f4f5gu" path="res://environment/terrain/props/rural/broken_light_pole.glb" id="1_484aw"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_eewsb"]
+height = 11.576843
+radius = 0.24658203
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_58pah"]
+size = Vector3(1, 2.6408997, 0.33599854)
+
+[node name="BrokenLightPole" type="RigidBody3D" unique_id=1078256031]
+mass = 70.0
+center_of_mass_mode = 1
+inertia = Vector3(100, 100, 100)
+
+[node name="broken_light_pole" parent="." unique_id=1669587008 instance=ExtResource("1_484aw")]
+
+[node name="PoleCollider" type="CollisionShape3D" parent="." unique_id=628069261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.085968, 0)
+shape = SubResource("CylinderShape3D_eewsb")
+
+[node name="HeadCollider" type="CollisionShape3D" parent="." unique_id=1770693191]
+transform = Transform3D(1, 0, 0, 0, 1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 12.046932, -1.0003395)
+shape = SubResource("BoxShape3D_58pah")
