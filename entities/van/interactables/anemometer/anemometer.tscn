@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dlhqfixwes3s6" path="res://entities/van/interactables/anemometer/anemometer.gd" id="1_vb4i3"]
 [ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/universal_interaction_relay.gd" id="2_jil0q"]
-[ext_resource type="Script" uid="uid://c4b6cou3mry1v" path="res://entities/van/interactables/anemometer/anemometer_crank.gd" id="3_aqi4j"]
 [ext_resource type="Material" uid="uid://iuxn0jxx3hxk" path="res://entities/van/textures/grey_mat.tres" id="3_fm8kf"]
 [ext_resource type="Script" uid="uid://cb3cpkjvxj7fp" path="res://systems/relays/circular_drag_component.gd" id="5_rhh4k"]
 [ext_resource type="AudioStream" uid="uid://dneld1tfgldui" path="res://entities/van/interactables/anemometer/beep_sound.mp3" id="6_aqi4j"]
@@ -74,7 +73,6 @@ height = 0.6124878
 
 [node name="Pivot" type="Node3D" parent="." unique_id=262613495]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003229633, -0.09581324, 0.092409045)
-script = ExtResource("3_aqi4j")
 
 [node name="Handle" type="MeshInstance3D" parent="Pivot" unique_id=386443189 groups=["grippable_objects"]]
 transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, -0.99999994, 0, 0.99999994, -4.3711385e-08, -0.22563623, 0.0027908906, 0.0510529)
@@ -89,7 +87,8 @@ skeleton = NodePath("../..")
 [node name="CircularDragComponent" type="Node3D" parent="Pivot" unique_id=1848000703]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12026797, 0.0027908906, 0.0021239817)
 script = ExtResource("5_rhh4k")
-max_cycles = 3
+max_cycles = 3.0
+invert_drag = true
 
 [node name="Area3D" type="Area3D" parent="Pivot/CircularDragComponent" unique_id=926311845 groups=["grippable_objects"]]
 collision_layer = 16

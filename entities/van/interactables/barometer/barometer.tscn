@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dqlrdohvb54ms"]
+
+[ext_resource type="Script" uid="uid://duvwtpvebof5m" path="res://entities/van/interactables/barometer/barometer.gd" id="1_cn4mi"]
+[ext_resource type="Material" uid="uid://xc8yj7j3yf11" path="res://entities/van/interactables/barometer/light_materials/green_light.tres" id="2_nxoai"]
+[ext_resource type="PackedScene" uid="uid://oxuxo5j7au6n" path="res://entities/van/interactables/barometer/barometer_crank.glb" id="2_xd2wx"]
+[ext_resource type="Script" uid="uid://cb3cpkjvxj7fp" path="res://systems/relays/circular_drag_component.gd" id="3_eyjf8"]
+[ext_resource type="Material" uid="uid://buh0vwund55t4" path="res://entities/van/interactables/barometer/light_materials/red_light.tres" id="3_fmey5"]
+[ext_resource type="Script" uid="uid://dxsyt6f08klun" path="res://systems/relays/universal_interaction_relay.gd" id="4_nxoai"]
+[ext_resource type="Material" uid="uid://dqv6dhdhglxb3" path="res://entities/van/interactables/barometer/light_materials/off_light.tres" id="4_ypjls"]
+[ext_resource type="PackedScene" uid="uid://c0a0wvmaff1t3" path="res://entities/van/interactables/barometer/barometer.glb" id="5_fmey5"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eewsb"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 0.027038574
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_aqi4j"]
+height = 0.030996094
+radius = 0.009277344
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eewsb"]
+emission_shape = 3
+emission_box_extents = Vector3(0.05, 0.05, 0.16)
+initial_velocity_min = 0.049999997
+initial_velocity_max = 0.19999999
+gravity = Vector3(0, -0.1, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xd2wx"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.5882353)
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_cn4mi"]
+material = SubResource("StandardMaterial3D_xd2wx")
+size = Vector2(0.002, 0.002)
+
+[node name="Barometer" type="Node3D" unique_id=768415864 node_paths=PackedStringArray("drag_component", "mist", "lights")]
+script = ExtResource("1_cn4mi")
+drag_component = NodePath("Pivot/CircularDragComponent")
+mist = NodePath("Mist")
+lights = [NodePath("barometer/Light1/Cylinder"), NodePath("barometer/Light2/Cylinder_001"), NodePath("barometer/Light3/Cylinder_002"), NodePath("barometer/Light4/Cylinder_003"), NodePath("barometer/Light5/Cylinder_004"), NodePath("barometer/Light6/Cylinder_005"), NodePath("barometer/Light7/Cylinder_006"), NodePath("barometer/Light8/Cylinder_007")]
+green = ExtResource("2_nxoai")
+red = ExtResource("3_fmey5")
+off = ExtResource("4_ypjls")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1861416685]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.19012691, 0.09591832, 0.1834918)
+
+[node name="barometer_crank" parent="Pivot" unique_id=251158819 instance=ExtResource("2_xd2wx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.078265235, -0.09821956, -0.15312186)
+
+[node name="ValveWheel" parent="Pivot/barometer_crank" index="0" unique_id=273939128 groups=["grippable_objects"]]
+
+[node name="Handle" type="MeshInstance3D" parent="Pivot/barometer_crank" unique_id=869864548]
+transform = Transform3D(-4.3710244e-08, -0.9999808, 0, 1, -4.371139e-08, 0, 0, 0, 0.9999808, 0.089125566, 0.09832378, 0.2734713)
+mesh = SubResource("CylinderMesh_eewsb")
+
+[node name="CircularDragComponent" type="Node3D" parent="Pivot" unique_id=1029690609]
+script = ExtResource("3_eyjf8")
+spin_axis = 0
+max_cycles = 3.0
+invert_drag = true
+
+[node name="Area3D" type="Area3D" parent="Pivot/CircularDragComponent" unique_id=821653018]
+script = ExtResource("4_nxoai")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/CircularDragComponent/Area3D" unique_id=995035085]
+transform = Transform3D(-4.3711232e-08, -0.9999974, 0, 1, -4.371139e-08, 0, 0, 0, 0.9999974, 0.009259835, 0, 0.12042412)
+shape = SubResource("CylinderShape3D_aqi4j")
+
+[node name="barometer" parent="." unique_id=929067510 instance=ExtResource("5_fmey5")]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.11193204, 0, 0.030809619)
+
+[node name="Mist" type="GPUParticles3D" parent="." unique_id=638857260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13699411, -0.07454038, -0.2723297)
+amount = 100
+lifetime = 2.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_eewsb")
+draw_pass_1 = SubResource("QuadMesh_cn4mi")
+
+[editable path="Pivot/barometer_crank"]
+[editable path="barometer"]

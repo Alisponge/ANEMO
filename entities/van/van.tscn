@@ -24,6 +24,7 @@
 [ext_resource type="Script" uid="uid://5hip1j6dml31" path="res://entities/van/screen_face.gd" id="17_h8jyc"]
 [ext_resource type="PackedScene" uid="uid://bo8uevtgtatqe" path="res://entities/van/wheel_mesh.glb" id="18_q0m7k"]
 [ext_resource type="PackedScene" uid="uid://t4a7xp15s0ba" path="res://entities/van/interactables/backdoor/back_sliding_door.tscn" id="19_h8jyc"]
+[ext_resource type="PackedScene" uid="uid://dqlrdohvb54ms" path="res://entities/van/interactables/barometer/barometer.tscn" id="22_pw6em"]
 [ext_resource type="Texture2D" uid="uid://cny1lruo1j73k" path="res://entities/player/right_hand.png" id="22_xj4sg"]
 [ext_resource type="Texture2D" uid="uid://ddbohjhwh7oug" path="res://entities/player/left_hand.png" id="23_q0m7k"]
 [ext_resource type="Script" uid="uid://vgmmyekvo6t8" path="res://entities/van/jump_into_van.gd" id="24_p6ryh"]
@@ -373,6 +374,9 @@ shape = SubResource("BoxShape3D_6shvx")
 
 [node name="BackSlidingDoor" parent="Interactables" unique_id=1926316879 instance=ExtResource("19_h8jyc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6813635, 1.7979105, 0)
+
+[node name="Barometer" parent="Interactables" unique_id=768415864 instance=ExtResource("22_pw6em")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.6025863, 1.889867, 0.9083954)
 
 [node name="FLWheel" type="VehicleWheel3D" parent="." unique_id=915528560]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.737, 0.651, 1.198)

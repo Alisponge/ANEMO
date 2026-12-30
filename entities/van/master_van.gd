@@ -128,6 +128,7 @@ func _ready() -> void:
 	ArcadeSaveManager.refresh_van.connect(set_upgrades)
 	
 	anemometer = get_tree().get_first_node_in_group("anemometer")
+	
 	tornado = get_tree().get_first_node_in_group("tornado")
 	
 	if get_tree().current_scene.name == "MainRoom":

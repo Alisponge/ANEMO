@@ -1,73 +1,98 @@
 extends Node3D
 class_name CircularDragComponent
 
-@export var spin_sensitivity: float = 1.0
-@export var invert_drag: bool = false
-@export var max_cycles: int = 5
+enum SpinAxis { X, Y, Z }
 
-@export var van_base: Node3D 
+@export var spin_axis: SpinAxis = SpinAxis.Z
+@export var max_cycles: float = 5.0
+@export var spin_sensitivity: float = 1.0
+@export var invert_drag: bool = false  # Flips whether clockwise opens or closes
+@export var flip_visual: bool = false  # Flips which way the 3D pivot spins
+
+const WHEEL_RADIUS_PX := 60.0
+const DEADZONE_PX := 15.0
 
 var total_rotation_degrees: float = 0.0
 var is_dragging: bool = false
 
-var previous_angle: float = 0.0
-var has_started_moving: bool = false
+var _pivot: Node3D
+var _start_basis: Basis
+var _start_scale: Vector3
 
-var local_transform: Transform3D
-var local_plane: Plane
+var _mouse_dot: Vector2 = Vector2.ZERO
+var _last_angle: float = 0.0
+var _has_angle: bool = false
 
 func _ready() -> void:
-	if not van_base:
-		van_base = get_parent().get_parent()
-		
-	if van_base:
-		# 1. Store the crank's transform relative to the van
-		local_transform = van_base.global_transform.affine_inverse() * global_transform
-		# 2. Build the math plane completely in local space
-		local_plane = Plane(local_transform.basis.z, local_transform.origin)
+	_pivot = get_parent() as Node3D
+	if _pivot:
+		_start_basis = _pivot.transform.basis.orthonormalized()
+		_start_scale = _pivot.scale
 
 func start_interact() -> void:
 	is_dragging = true
-	has_started_moving = false
+	_mouse_dot = Vector2.ZERO
+	_has_angle = false
 
 func stop_interact() -> void:
 	is_dragging = false
+	_has_angle = false
 
-func process_drag(_mouse_delta: Vector2) -> void:
-	if not is_dragging: return
-	
-	var camera = get_viewport().get_camera_3d()
-	if not camera or not van_base: return
-	
-	var screen_center = get_viewport().get_visible_rect().size / 2.0
-	var ray_origin = camera.project_ray_origin(screen_center)
-	var ray_dir = camera.project_ray_normal(screen_center)
-	
-	var local_ray_origin = van_base.to_local(ray_origin)
-	var local_ray_dir = (van_base.global_transform.basis.inverse() * ray_dir).normalized()
-	
-	var local_hit = local_plane.intersects_ray(local_ray_origin, local_ray_dir)
-	
-	if local_hit != null:
-		var crank_hit = local_transform.affine_inverse() * local_hit
-		
-		var current_angle = Vector2(crank_hit.x, crank_hit.y).angle()
-		
-		if not has_started_moving:
-			previous_angle = current_angle
-			has_started_moving = true
-			return
-			
-		var delta_angle = angle_difference(previous_angle, current_angle)
-		var degrees_moved = rad_to_deg(delta_angle) * spin_sensitivity
-		
-		if invert_drag:
-			degrees_moved = -degrees_moved
-			
-		total_rotation_degrees += degrees_moved
-		total_rotation_degrees = clamp(total_rotation_degrees, 0.0, max_cycles * 360.0)
-		
-		previous_angle = current_angle
+func process_drag(mouse_delta: Vector2) -> void:
+	if not is_dragging:
+		return
+
+	# 1. Move the invisible dot with the mouse, keeping it riding the circle rim
+	_mouse_dot += mouse_delta
+	var dist := _mouse_dot.length()
+
+	if dist < DEADZONE_PX:
+		_has_angle = false
+		return
+
+	if dist > WHEEL_RADIUS_PX:
+		_mouse_dot = _mouse_dot.normalized() * WHEEL_RADIUS_PX
+
+	# 2. Measure how many degrees the dot moved around the circle
+	var current_angle := _mouse_dot.angle()
+	if not _has_angle:
+		_last_angle = current_angle
+		_has_angle = true
+		return
+
+	var delta_angle := angle_difference(_last_angle, current_angle)
+	_last_angle = current_angle
+
+	# Ignore sudden 180-degree jumps if the mouse slashes across the middle
+	if absf(delta_angle) > PI * 0.45:
+		return
+
+	var degrees_moved := rad_to_deg(delta_angle) * spin_sensitivity
+	if invert_drag:
+		degrees_moved = -degrees_moved
+
+	total_rotation_degrees = clampf(total_rotation_degrees + degrees_moved, 0.0, max_cycles * 360.0)
+
+	# 3. Rotate the parent Pivot node directly
+	_rotate_pivot()
+
+func _rotate_pivot() -> void:
+	if not _pivot:
+		return
+
+	var angle_rad := deg_to_rad(-total_rotation_degrees if flip_visual else total_rotation_degrees)
+	var axis := Vector3.BACK
+	match spin_axis:
+		SpinAxis.X: axis = Vector3.RIGHT
+		SpinAxis.Y: axis = Vector3.UP
+		SpinAxis.Z: axis = Vector3.BACK
+
+	_pivot.transform.basis = (_start_basis * Basis(axis, angle_rad)).scaled_local(_start_scale)
 
 func get_cycles() -> float:
 	return total_rotation_degrees / 360.0
+
+func get_progress() -> float:
+	if max_cycles <= 0.0:
+		return 0.0
+	return total_rotation_degrees / (max_cycles * 360.0)

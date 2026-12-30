@@ -92,6 +92,8 @@ func set_lights(mode):
 
 func _process(delta):
 	
+	current_wind_speed = get_wind_speed()
+	
 	var cycles = drag_component.get_cycles()
 	
 	if cycles == 0:
@@ -157,13 +159,7 @@ func task_check() -> void:
 		
 		GameManager.update_task_number.emit()
 
-
-func record_packet():
-	
-	task_check()
-	
-	beep_sound.play()
-	
+func get_wind_speed() -> float:
 	var tornado = get_tree().get_nodes_in_group("tornado")
 	
 	if tornado.size() > 0:
@@ -179,10 +175,19 @@ func record_packet():
 	else:
 		current_wind_speed = ambient_wind_speed
 	
+	return current_wind_speed
+	
+
+func record_packet():
+	
+	task_check()
+	
+	beep_sound.play()
+	
 	var anemometer = get_tree().get_first_node_in_group("anemometer")
 	
 	if anemometer != null:
-		append_packet("wind_speed", str(snapped(anemometer.current_wind_speed, 0.01)))
+		append_packet("wind_speed", str(snapped(get_wind_speed(), 0.01)))
 		
 	flash_record_label()
 
