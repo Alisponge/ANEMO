@@ -165,14 +165,12 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint() or not drag_component:
 		return
 	
-	# Gravity drop when released partway up
 	if not drag_component.is_dragging and drag_component.progress > 0.0 and drag_component.progress < 1.0:
 		current_speed *= exp(drop_acceleration * delta)
 		drag_component.progress = move_toward(drag_component.progress, 0.0, current_speed * delta)
 	else:
 		current_speed = initial_drop_speed
 	
-	# Shutter notch audio & slam impact
 	var current_notch: int = floori(drag_component.progress * num_door_slide_noises)
 	if current_notch != last_played_notch:
 		if door_falling:

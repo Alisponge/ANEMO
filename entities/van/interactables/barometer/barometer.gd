@@ -21,21 +21,26 @@ func _process(delta: float) -> void:
 		if lights[0].material_override != off:
 			lights_off()
 	elif cycles > 2.75:
-		get_pressure()
+		get_pressure(true)
 		discharge(3)
 	else:
 		discharge(cycles)
+	
+	GameManager.pressure = get_pressure(false)
 
 func discharge(level: float): # Shoots air out of the vents
 	var amount: float = 100 * level
 	mist.emitting = true
 	mist.amount = amount
 
-func get_pressure(): # CHANGE THIS FOR A BETTER SYSTEM LATER, RIGHT NOW UST PROPORTIONAL TO WIND SPEED
+func get_pressure(display: bool): # CHANGE THIS FOR A BETTER SYSTEM LATER, RIGHT NOW UST PROPORTIONAL TO WIND SPEED, also prolly restructure because display bool is dumb and shit and stupid but easy
 	var anemometer := get_tree().get_first_node_in_group("anemometer")
 	var pressure: float = anemometer.current_wind_speed
 	
 	# between 50 (max pressure) to 150 (lowest pressure)
+	
+	if display == false:
+		return pressure
 	
 	var weight = clampf(inverse_lerp(150.0, 50.0, pressure), 0.0, 1.0)
 	var num_lights = snappedf(weight, 0.125) * 8

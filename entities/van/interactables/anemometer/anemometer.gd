@@ -92,7 +92,8 @@ func set_lights(mode):
 
 func _process(delta):
 	
-	current_wind_speed = get_wind_speed()
+	current_wind_speed = get_wind_speed() # replace this later
+	GameManager.wind_speed = get_wind_speed()
 	
 	var cycles = drag_component.get_cycles()
 	
@@ -109,7 +110,6 @@ func _process(delta):
 		set_lights(3)
 		set_height(3)
 	
-	gauge_label.text = "RECORDING \n" + str(round(current_wind_speed)) + " MPH"
 	
 	# Recording packets dependant on the height level
 	
@@ -133,7 +133,7 @@ func flash_record_label():
 	record_label.hide()
 
 func task_check() -> void:
-	GameManager.toggle_task_state.emit(true, "RECORD WIND SPEEDS")
+	GameManager.toggle_task_state.emit(true, "RECORD WIND SPEEDS") #  old
 	var v_pos = GameManager.van_pos
 	var t_pos = GameManager.tornado_pos
 	var dist = v_pos.distance_to(t_pos)
@@ -179,6 +179,8 @@ func get_wind_speed() -> float:
 	
 
 func record_packet():
+	
+	gauge_label.text = "RECORDING \n" + str(round(current_wind_speed)) + " MPH"
 	
 	task_check()
 	

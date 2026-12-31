@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://b71hg5lbe24q7" path="res://entities/van/master_van.gd" id="1_5df7p"]
 [ext_resource type="Script" uid="uid://bb6eba5si2nb4" path="res://entities/van/interactables/shutter/toggle_shutter.gd" id="1_pyp5x"]
+[ext_resource type="Material" uid="uid://djopjg3o20hv4" path="res://entities/van/textures/back_light_mat.tres" id="2_3fm63"]
 [ext_resource type="AudioStream" uid="uid://dadrsdqkfhr5g" path="res://entities/van/audio/grass_driving.mp3" id="2_ylapi"]
 [ext_resource type="AudioStream" uid="uid://b0gbyre0sswb4" path="res://entities/van/interactables/shutter/front_shutter_thud.mp3" id="3_pbryw"]
 [ext_resource type="AudioStream" uid="uid://8ootl7e57qgi" path="res://entities/van/audio/dirt_driving.mp3" id="3_pw6em"]
+[ext_resource type="Texture2D" uid="uid://bwsfvadvi2jy7" path="res://entities/van/textures/windshield_crack_1.png" id="3_ye44g"]
 [ext_resource type="AudioStream" uid="uid://bq37lt7koy8wl" path="res://entities/van/audio/asphalt_driving.mp3" id="4_3fm63"]
 [ext_resource type="Script" uid="uid://bxnml4i8feipn" path="res://entities/player/master_camera.gd" id="4_41kux"]
 [ext_resource type="AudioStream" uid="uid://bdje7u1ag46n2" path="res://entities/van/interactables/shutter/shutter_sliding.mp3" id="4_f5sve"]
 [ext_resource type="AudioStream" uid="uid://dr5108dgjpqn4" path="res://entities/van/audio/mud_driving.mp3" id="5_d3qs7"]
+[ext_resource type="Texture2D" uid="uid://c8vyaadfyacdg" path="res://entities/van/textures/windshield_crack_3.png" id="5_jxw3e"]
 [ext_resource type="Material" uid="uid://iuxn0jxx3hxk" path="res://entities/van/textures/grey_mat.tres" id="6_vhv61"]
 [ext_resource type="PackedScene" uid="uid://c3sweeeul38t5" path="res://entities/van/interactables/anemometer/anemometer.tscn" id="8_h8jyc"]
 [ext_resource type="PackedScene" uid="uid://chwaxnx0dy2gt" path="res://entities/van/screens/van_screen.tscn" id="9_04dlc"]
@@ -35,6 +38,11 @@
 [ext_resource type="AudioStream" uid="uid://d0wks06xuen48" path="res://entities/van/audio/engine_hum_looped.mp3" id="26_f57vw"]
 [ext_resource type="AudioStream" uid="uid://ds28sauk35lm1" path="res://entities/van/audio/roof_rain.mp3" id="28_q0m7k"]
 [ext_resource type="PackedScene" uid="uid://cmkvbs6t66vqr" path="res://entities/van/van_v2.glb" id="31_pp06v"]
+[ext_resource type="Texture2D" uid="uid://db5twv53o8fko" path="res://entities/van/textures/windshield_crack_2.png" id="37_d3qs7"]
+[ext_resource type="AudioStream" uid="uid://ca6r7wrxlrllp" path="res://entities/van/audio/groan_1.wav" id="37_xdm7w"]
+[ext_resource type="AudioStream" uid="uid://da00qm5r172jt" path="res://entities/van/audio/groan_2.wav" id="38_04n4b"]
+[ext_resource type="AudioStream" uid="uid://doe33tf37wob8" path="res://entities/van/audio/crack.mp3" id="39_0mk8d"]
+[ext_resource type="AudioStream" uid="uid://df78apusfvtfs" path="res://entities/van/audio/shatter.mp3" id="40_boiid"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_vhv61"]
 top_radius = 0.1
@@ -112,7 +120,22 @@ size = Vector3(5.8171463, 2.1289978, 0.15539551)
 size = Vector3(4.278572, 0.121276855, 1.8603668)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_f5sve"]
-size = Vector3(0.12939453, 1.7829132, 1.8513184)
+size = Vector3(0.3374939, 0.71212196, 2.1766052)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_eewsb"]
+streams_count = 2
+stream_0/stream = ExtResource("37_xdm7w")
+stream_1/stream = ExtResource("38_04n4b")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_872r0"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("39_0mk8d")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_j2bum"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("40_boiid")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mqskd"]
 size = Vector3(5.4, 2, 2)
@@ -126,7 +149,18 @@ size = Vector3(0.38464355, 1.7466221, 1.6946869)
 [sub_resource type="BoxShape3D" id="BoxShape3D_p6ryh"]
 size = Vector3(0.06581116, 2.0459595, 1.9042358)
 
-[node name="Van" type="VehicleBody3D" unique_id=488831436 node_paths=PackedStringArray("interior_exit_point", "steer_target_l", "steer_target_r", "left_headlight", "right_headlight", "electronics", "steering_wheel_mesh", "radar", "listener", "engine_hum_audio", "roof_rain_audio", "hand_manager") groups=["van"]]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_es50d"]
+transparency = 1
+uv1_scale = Vector3(0.5, 0.5, 1)
+uv1_offset = Vector3(0.4, 0.55, 0)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_u8tn8"]
+material = SubResource("StandardMaterial3D_es50d")
+size = Vector3(1.7999115, 1.5134888, 0.001)
+
+[node name="Van" type="VehicleBody3D" unique_id=488831436 node_paths=PackedStringArray("interior_exit_point", "steer_target_l", "steer_target_r", "left_headlight", "right_headlight", "electronics", "steering_wheel_mesh", "radar", "light_mesh", "listener", "engine_hum_audio", "roof_rain_audio", "hand_manager", "groan_audio", "shatter_audio", "crack_audio", "windshield", "glass") groups=["van"]]
 mass = 3000.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(-0.5, -0.5, 0)
@@ -142,14 +176,22 @@ steer_target_l = NodePath("Structure/SteeringPivot/Wheel/SteerTargetL")
 steer_target_r = NodePath("Structure/SteeringPivot/Wheel/SteerTargetR")
 left_headlight = NodePath("Lighting/LeftHeadlight")
 right_headlight = NodePath("Lighting/RightHeadlight")
-electronics = [NodePath("Lighting/LeftHeadlight"), NodePath("Lighting/RightHeadlight"), NodePath("Lighting/DoorLight"), NodePath("Lighting/FrontLight"), NodePath("Lighting/GreenLight")]
+electronics = [NodePath("Lighting/LeftHeadlight"), NodePath("Lighting/RightHeadlight"), NodePath("Lighting/DoorLight"), NodePath("Lighting/FrontLight"), NodePath("VanModel/Sphere/BackLight")]
 steering_wheel_mesh = NodePath("Structure/SteeringPivot/Wheel")
 radar = NodePath("Interactables/Radar/Radar/SubViewport/RadarScreen")
+light_mesh = NodePath("VanModel/Sphere")
+light_mat = ExtResource("2_3fm63")
 listener = NodePath("driver_camera/AudioListener3D")
 engine_hum_audio = NodePath("Audio/engine_hum")
 roof_rain_audio = NodePath("Audio/RoofRain")
 hand_manager = NodePath("driver_camera/HandManager")
+groan_audio = NodePath("Audio/Groan")
+shatter_audio = NodePath("Audio/Shatter")
+crack_audio = NodePath("Audio/Crack")
 base_tire_db = -16.0
+windshield = NodePath("VanModel/Windshield")
+glass = NodePath("VanModel/Windshield/ShatteredGlass")
+cracked = Array[Texture]([ExtResource("3_ye44g"), ExtResource("37_d3qs7"), ExtResource("5_jxw3e")])
 
 [node name="TireAudio" type="Node3D" parent="." unique_id=1017490655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87786037, 0.43946266, 0)
@@ -233,11 +275,6 @@ mesh = SubResource("CylinderMesh_f57vw")
 
 [node name="Lighting" type="Node3D" parent="." unique_id=736298720]
 
-[node name="GreenLight" type="OmniLight3D" parent="Lighting" unique_id=241105138]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1034813, 2.5618749, 0.07949498)
-light_color = Color(0.07463672, 0.3382492, 3.3691526e-07, 1)
-omni_range = 0.8
-
 [node name="LeftHeadlight" type="SpotLight3D" parent="Lighting" unique_id=1265318352]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.9550614, 1.3057003, 0.9175596)
 light_color = Color(0.88286704, 0.73182803, 0.5145867, 1)
@@ -267,10 +304,10 @@ light_energy = 0.08
 [node name="Interactables" type="Node3D" parent="." unique_id=39635236]
 
 [node name="Anemometer" parent="Interactables" unique_id=2139042319 instance=ExtResource("8_h8jyc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5369253, 2.0681705, -0.8532858)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1902394, 2.1165578, -0.8532858)
 
 [node name="Anchor" parent="Interactables" unique_id=1119557346 node_paths=PackedStringArray("van") instance=ExtResource("10_f57vw")]
-transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.3756696, 2.2106714, 0.7248058)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -0.31582826, 2.2602994, 0.7248058)
 van = NodePath("../..")
 
 [node name="Radio" parent="Interactables" unique_id=1497329252 instance=ExtResource("9_t65kn")]
@@ -376,7 +413,7 @@ shape = SubResource("BoxShape3D_6shvx")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6813635, 1.7979105, 0)
 
 [node name="Barometer" parent="Interactables" unique_id=768415864 instance=ExtResource("22_pw6em")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.6025863, 1.889867, 0.9083954)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.98529917, 1.9139392, 0.9083954)
 
 [node name="FLWheel" type="VehicleWheel3D" parent="." unique_id=915528560]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -2.737, 0.651, 1.198)
@@ -518,6 +555,10 @@ shape = SubResource("BoxShape3D_pbryw")
 transform = Transform3D(0.7923429, 0.610076, 0, -0.610076, 0.7923429, 0, 0, 0, 1, -2.9362433, 2.2625828, 0.0025634766)
 shape = SubResource("BoxShape3D_f5sve")
 
+[node name="Front2" type="CollisionShape3D" parent="." unique_id=1229386298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8434944, 1.03099, 0.012924194)
+shape = SubResource("BoxShape3D_f5sve")
+
 [node name="Audio" type="Node3D" parent="." unique_id=60786471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9173553, 1.6711628, 0)
 
@@ -533,6 +574,19 @@ volume_db = -36.0
 stream = ExtResource("28_q0m7k")
 autoplay = true
 bus = &"Tornado"
+
+[node name="Groan" type="AudioStreamPlayer3D" parent="Audio" unique_id=1972873229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5506885, 1.1227853, 0)
+stream = SubResource("AudioStreamRandomizer_eewsb")
+
+[node name="Crack" type="AudioStreamPlayer3D" parent="Audio" unique_id=1955059106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34245586, 0.63574934, 0)
+stream = SubResource("AudioStreamRandomizer_872r0")
+
+[node name="Shatter" type="AudioStreamPlayer3D" parent="Audio" unique_id=1438965698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37617636, 0.6601641, 0)
+stream = SubResource("AudioStreamRandomizer_j2bum")
+volume_db = -3.0
 
 [node name="InteriorArea3D" type="Area3D" parent="." unique_id=1183550027]
 collision_layer = 32
@@ -571,6 +625,19 @@ shape = SubResource("BoxShape3D_p6ryh")
 
 [node name="VanModel" parent="." unique_id=103178247 instance=ExtResource("31_pp06v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24280828, 0)
+
+[node name="Sphere" parent="VanModel" index="34" unique_id=1847466359]
+cast_shadow = 0
+
+[node name="BackLight" type="OmniLight3D" parent="VanModel/Sphere" index="0" unique_id=601022744]
+transform = Transform3D(3.9999976, 0, 0, 0, 5, 0, 0, 0, 3.9999986, 0, 0.59653854, 0)
+light_color = Color(0.8627394, 0.99999994, 0.8728794, 1)
+light_energy = 0.4
+
+[node name="ShatteredGlass" type="MeshInstance3D" parent="VanModel/Windshield" parent_id_path=PackedInt32Array(103178247, 982477350) index="0" unique_id=605879739]
+transform = Transform3D(-3.6854217e-08, 0.5377154, 0.8431261, 2.3504283e-08, 0.84312636, -0.5377153, -0.99999976, -1.7436041e-15, -4.3711378e-08, 2.4849274, 0.70269203, 0.0056625605)
+visible = false
+mesh = SubResource("BoxMesh_u8tn8")
 
 [node name="WheelRays" type="Node3D" parent="." unique_id=1623167668]
 

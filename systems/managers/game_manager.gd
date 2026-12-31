@@ -185,3 +185,19 @@ var locked_into_monitor: bool = false
 var current_fps: float
 signal spawn_nearby_lightning
 signal lightning(pos: Vector3)
+
+var wind_speed: float
+var pressure: float
+
+# Van Health
+
+var windscreen_health: float
+
+var breakables = {
+	"windshield": {
+		"health": 1, # health is expressed as a float inbetween 1 and 0
+		"endurance": 1, # endurance divides the damage by its value
+		"damage_level": 0, # int between 0 and 3
+		"broken": false # if broken, the part cannot be repaired
+	}
+}

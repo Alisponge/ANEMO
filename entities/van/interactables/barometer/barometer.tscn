@@ -53,8 +53,6 @@ transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.19012691,
 [node name="barometer_crank" parent="Pivot" unique_id=251158819 instance=ExtResource("2_xd2wx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.078265235, -0.09821956, -0.15312186)
 
-[node name="ValveWheel" parent="Pivot/barometer_crank" index="0" unique_id=273939128 groups=["grippable_objects"]]
-
 [node name="Handle" type="MeshInstance3D" parent="Pivot/barometer_crank" unique_id=869864548]
 transform = Transform3D(-4.3710244e-08, -0.9999808, 0, 1, -4.371139e-08, 0, 0, 0, 0.9999808, 0.089125566, 0.09832378, 0.2734713)
 mesh = SubResource("CylinderMesh_eewsb")
@@ -65,10 +63,10 @@ spin_axis = 0
 max_cycles = 3.0
 invert_drag = true
 
-[node name="Area3D" type="Area3D" parent="Pivot/CircularDragComponent" unique_id=821653018]
+[node name="ClickArea" type="Area3D" parent="Pivot/CircularDragComponent" unique_id=821653018 groups=["grippable_objects"]]
 script = ExtResource("4_nxoai")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/CircularDragComponent/Area3D" unique_id=995035085]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/CircularDragComponent/ClickArea" unique_id=995035085]
 transform = Transform3D(-4.3711232e-08, -0.9999974, 0, 1, -4.371139e-08, 0, 0, 0, 0.9999974, 0.009259835, 0, 0.12042412)
 shape = SubResource("CylinderShape3D_aqi4j")
 

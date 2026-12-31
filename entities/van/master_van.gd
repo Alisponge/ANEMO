@@ -15,6 +15,8 @@ extends VehicleBody3D
 @export var steering_wheel_mesh: MeshInstance3D
 @export var radar: Node2D
 @onready var driver_camera: Camera3D = $driver_camera
+@export var light_mesh: MeshInstance3D
+@export var light_mat: StandardMaterial3D
 
 @export_category("Audio")
 @export var listener: AudioListener3D
@@ -23,6 +25,13 @@ extends VehicleBody3D
 
 @export_category("Other")
 @export var hand_manager: Node3D
+
+# Damage Sounds
+
+@export_category("Damage Audio")
+@export var groan_audio: AudioStreamPlayer3D
+@export var shatter_audio: AudioStreamPlayer3D
+@export var crack_audio: AudioStreamPlayer3D
 
 # Wheel Properties
 
@@ -89,6 +98,8 @@ var van_upgrades: Dictionary = {
 }
 
 func _ready() -> void:
+	
+	light_mesh.material_override = light_mat
 	
 	_tire_players = {
 		"asphalt": tire_asphalt,
@@ -194,28 +205,57 @@ func enable_electronics(is_flickering: bool = true) -> void:
 		for light in electronics:
 			await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
 			light.visible = true
+			light_mat.emission = Color("d7ffd7")
 	else:
 		for light in electronics:
 			light.visible = true
+			light_mat.emission = Color("d7ffd7")
 
 func disable_electronics(is_flickering: bool = true) -> void:
 	if is_flickering:
 		for light in electronics:
 			light.visible = false
+			Color("000000ff")
 			await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
 			light.visible = true
+			Color("000000ff")
 			await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
 			light.visible = false
+			Color("000000ff")
 	else:
 		for light in electronics:
 			light.visible = false
+			light_mat.emission = Color("000000ff")
 		
 func play_engine_hum() -> void:
 	await get_tree().create_timer(randf_range(0.7, 1)).timeout
 	engine_hum_audio.play()
 
+var groan_timer: float = 0.0
+var time_between_groan: float = 5.0
+
 func _physics_process(delta):
 	
+	# Pressure
+	
+		# Damage
+	
+	var pressure = GameManager.pressure
+	
+	if pressure > 75: # change later
+		damage("windshield", (pressure * delta / 20000))
+	
+		# Groaning NOT CURRENTLY WORKING
+	
+	groan_timer += delta
+	
+	if groan_timer >= time_between_groan:
+		var lower = 200 / pressure
+		var upper = 1000 / pressure
+		time_between_groan = randf_range(lower, upper)
+		
+		#groan_audio.play()
+		
 	# Wheels
 	
 	if terrain == null:
@@ -476,3 +516,62 @@ func _update_tire_audio(delta: float) -> void:
 		else:
 			player.volume_db = base_tire_db + linear_to_db(current_level)
 		player.pitch_scale = target_pitch
+
+# Damage
+
+@export_category("Breakables")
+@export var windshield: MeshInstance3D
+@export var glass: MeshInstance3D
+@export var cracked: Array[Texture]
+
+var max_pressure_windscreen: float = 80 # Set this depending on the windshield level
+var max_pressure_frame: float # unused for now but same
+
+func damage(part: String, amount: float):	
+	# Health
+	
+	if GameManager.breakables[part]["broken"] == true:
+		return
+	
+	var health: float
+	
+	if GameManager.breakables[part]:
+		health = GameManager.breakables[part]["health"] - (amount / GameManager.breakables[part]["endurance"]) # damage is divided by the endurance
+		GameManager.breakables[part]["health"] = health
+	else:
+		return
+	
+	var damage_level: int
+	
+	if health >= 0.75:
+		damage_level = 0
+	elif health >= 0.5:
+		damage_level = 1
+	elif health >= 0.25:
+		damage_level = 2
+	elif health > 0.0:
+		damage_level = 3
+	elif health <= 0:
+		damage_level = 4
+		GameManager.breakables[part]["broken"] = true
+
+	if damage_level > GameManager.breakables[part]["damage_level"] or GameManager.breakables[part]["broken"] == true: # if the damage has progressed
+		GameManager.breakables[part]["damage_level"] = damage_level
+		
+		if part == "windshield":
+			crack_windshield(damage_level)
+	return
+
+func crack_windshield(level: int) -> void:
+	var mat := glass.get_active_material(0) as StandardMaterial3D
+	
+	if level == 4:
+		glass.hide()
+		mat.albedo_texture = null
+		shatter_audio.play()
+		AudioManager.windshield_broken.emit()
+		
+	elif level > 0 and level < 6:
+		glass.show()
+		mat.albedo_texture = cracked[level - 1]
+		crack_audio.play()
