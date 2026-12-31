@@ -165,7 +165,7 @@ tornado_here={
 3d_physics/layer_2="Player"
 3d_physics/layer_3="Pickupable Items"
 3d_physics/layer_5="Interactable Area3Ds"
-3d_physics/layer_6="Room-based Area3Ds"
+3d_physics/layer_6="Non-Interactable Area3Ds"
 
 [physics]
 

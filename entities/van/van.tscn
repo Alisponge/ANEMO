@@ -43,6 +43,9 @@
 [ext_resource type="AudioStream" uid="uid://da00qm5r172jt" path="res://entities/van/audio/groan_2.wav" id="38_04n4b"]
 [ext_resource type="AudioStream" uid="uid://doe33tf37wob8" path="res://entities/van/audio/crack.mp3" id="39_0mk8d"]
 [ext_resource type="AudioStream" uid="uid://df78apusfvtfs" path="res://entities/van/audio/shatter.mp3" id="40_boiid"]
+[ext_resource type="AudioStream" uid="uid://b3qijqbakqbbw" path="res://entities/van/audio/light_crash.mp3" id="41_b135o"]
+[ext_resource type="AudioStream" uid="uid://5cu3xlt110aa" path="res://entities/van/audio/medium_crash.mp3" id="42_ibf55"]
+[ext_resource type="AudioStream" uid="uid://t34u6yhyjsmf" path="res://entities/van/audio/heavy_crash.mp3" id="43_jeb2a"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_vhv61"]
 top_radius = 0.1
@@ -137,6 +140,21 @@ random_pitch = 1.122462
 streams_count = 1
 stream_0/stream = ExtResource("40_boiid")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_58pah"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("41_b135o")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u8tn8"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("42_ibf55")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_es50d"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("43_jeb2a")
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_mqskd"]
 size = Vector3(5.4, 2, 2)
 
@@ -160,7 +178,7 @@ texture_filter = 0
 material = SubResource("StandardMaterial3D_es50d")
 size = Vector3(1.7999115, 1.5134888, 0.001)
 
-[node name="Van" type="VehicleBody3D" unique_id=488831436 node_paths=PackedStringArray("interior_exit_point", "steer_target_l", "steer_target_r", "left_headlight", "right_headlight", "electronics", "steering_wheel_mesh", "radar", "light_mesh", "listener", "engine_hum_audio", "roof_rain_audio", "hand_manager", "groan_audio", "shatter_audio", "crack_audio", "windshield", "glass") groups=["van"]]
+[node name="Van" type="VehicleBody3D" unique_id=488831436 node_paths=PackedStringArray("interior_exit_point", "steer_target_l", "steer_target_r", "left_headlight", "right_headlight", "electronics", "steering_wheel_mesh", "radar", "light_mesh", "listener", "engine_hum_audio", "roof_rain_audio", "hand_manager", "groan_audio", "shatter_audio", "crack_audio", "light_crash", "med_crash", "heavy_crash", "windshield", "glass") groups=["van"]]
 mass = 3000.0
 center_of_mass_mode = 1
 center_of_mass = Vector3(-0.5, -0.5, 0)
@@ -188,6 +206,9 @@ hand_manager = NodePath("driver_camera/HandManager")
 groan_audio = NodePath("Audio/Groan")
 shatter_audio = NodePath("Audio/Shatter")
 crack_audio = NodePath("Audio/Crack")
+light_crash = NodePath("Audio/LightCrash")
+med_crash = NodePath("Audio/MedCrash")
+heavy_crash = NodePath("Audio/HeavyCrash")
 base_tire_db = -16.0
 windshield = NodePath("VanModel/Windshield")
 glass = NodePath("VanModel/Windshield/ShatteredGlass")
@@ -587,6 +608,15 @@ stream = SubResource("AudioStreamRandomizer_872r0")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37617636, 0.6601641, 0)
 stream = SubResource("AudioStreamRandomizer_j2bum")
 volume_db = -3.0
+
+[node name="LightCrash" type="AudioStreamPlayer3D" parent="Audio" unique_id=65597343]
+stream = SubResource("AudioStreamRandomizer_58pah")
+
+[node name="MedCrash" type="AudioStreamPlayer3D" parent="Audio" unique_id=325637395]
+stream = SubResource("AudioStreamRandomizer_u8tn8")
+
+[node name="HeavyCrash" type="AudioStreamPlayer3D" parent="Audio" unique_id=1261870793]
+stream = SubResource("AudioStreamRandomizer_es50d")
 
 [node name="InteriorArea3D" type="Area3D" parent="." unique_id=1183550027]
 collision_layer = 32

@@ -10,7 +10,7 @@ radius = 0.25341797
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_58pah"]
 height = 13.987793
-radius = 4.4814453
+radius = 0.26464844
 
 [sub_resource type="Gradient" id="Gradient_8ka2d"]
 offsets = PackedFloat32Array(0.05891473, 0.6015504, 0.9953488)
@@ -70,6 +70,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.39917, 0)
 shape = SubResource("CylinderShape3D_eewsb")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=435707310 node_paths=PackedStringArray("pole_mesh", "light", "static_collider", "light_sparks") groups=["terrain_object"]]
+collision_layer = 32
 monitoring = false
 script = ExtResource("2_ta8ue")
 broken_pole_scene = ExtResource("3_8ka2d")

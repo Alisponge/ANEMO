@@ -32,6 +32,9 @@ extends VehicleBody3D
 @export var groan_audio: AudioStreamPlayer3D
 @export var shatter_audio: AudioStreamPlayer3D
 @export var crack_audio: AudioStreamPlayer3D
+@export var light_crash: AudioStreamPlayer3D
+@export var med_crash: AudioStreamPlayer3D
+@export var heavy_crash: AudioStreamPlayer3D
 
 # Wheel Properties
 
@@ -84,7 +87,7 @@ var is_being_driven: bool = false
 var current_driver: Node3D = null
 
 var previous_velocity: Vector3 = Vector3.ZERO
-var fatal_crash_threshold: float = 20.0
+var fatal_crash_threshold: float = 24.0
 var pitch: float
 
 var anemometer
@@ -203,11 +206,21 @@ func enable_electronics(is_flickering: bool = true) -> void:
 	if is_flickering:
 		await get_tree().create_timer(randf_range(1, 2)).timeout
 		for light in electronics:
+			if light.name == "LeftHeadlight" and left_hl_broken:
+				continue
+			if light.name == "RightHeadlight" and right_hl_broken:
+				continue
+			
 			await get_tree().create_timer(randf_range(0.1, 0.2)).timeout
 			light.visible = true
 			light_mat.emission = Color("d7ffd7")
 	else:
 		for light in electronics:
+			if light.name == "LeftHeadlight" and left_hl_broken:
+				continue
+			if light.name == "RightHeadlight" and right_hl_broken:
+				continue
+			
 			light.visible = true
 			light_mat.emission = Color("d7ffd7")
 
@@ -242,7 +255,7 @@ func _physics_process(delta):
 	
 	var pressure = GameManager.pressure
 	
-	if pressure > 75: # change later
+	if pressure > max_pressure_windscreen: # change later
 		damage("windshield", (pressure * delta / 20000))
 	
 		# Groaning NOT CURRENTLY WORKING
@@ -291,7 +304,20 @@ func _physics_process(delta):
 	
 	var current_velocity = linear_velocity
 	var velocity_change = (previous_velocity - current_velocity).length()
+	
+	if velocity_change > 18:
+		light_crash.play()
+	elif velocity_change > 12:
+		med_crash.play()
+	elif velocity_change > 3:
+		light_crash.play()
 		
+	
+	if velocity_change > 8:
+		damage("windshield", velocity_change / 60)
+		damage("hood", velocity_change / 40)
+		
+	
 	if velocity_change > fatal_crash_threshold:
 		if GameManager.is_inside_van and GameManager.death_reason == "":
 			GameManager.death_reason = "severe crash"
@@ -560,6 +586,10 @@ func damage(part: String, amount: float):
 		
 		if part == "windshield":
 			crack_windshield(damage_level)
+		
+		if part == "hood":
+			damage_hood(damage_level)
+		
 	return
 
 func crack_windshield(level: int) -> void:
@@ -567,11 +597,46 @@ func crack_windshield(level: int) -> void:
 	
 	if level == 4:
 		glass.hide()
+		windshield.hide()
 		mat.albedo_texture = null
 		shatter_audio.play()
 		AudioManager.windshield_broken.emit()
 		
-	elif level > 0 and level < 6:
+	elif level > 0 and level < 4:
 		glass.show()
 		mat.albedo_texture = cracked[level - 1]
 		crack_audio.play()
+
+var left_hl_broken: bool = false
+var right_hl_broken: bool = false
+
+func damage_hood(level: int) -> void:
+	
+	if level == 1:
+		disable_electronics(true)
+		enable_electronics(true)
+	
+	if level == 2:
+		disable_electronics(true)
+		match randi_range(1, 2):
+			1: 
+				left_hl_broken = true
+				left_headlight.hide()
+			2:
+				right_hl_broken = true
+				right_headlight.hide()
+		enable_electronics(true)
+		
+		crack_audio.play()
+		
+	if level >= 3:
+		disable_electronics(true)
+		left_hl_broken = true
+		right_hl_broken = true
+		left_headlight.hide()
+		right_headlight.hide()
+		
+		enable_electronics(true)
+		
+		crack_audio.play()
+		

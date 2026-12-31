@@ -199,5 +199,5 @@ func lightning(pos: Vector3) -> void:
 	var dist: float = global_position.distance_to(pos)
 	if dist < 400:
 		var weight: float = pow(1 - clampf(dist / 400.0, 0, 1.0), 2)
-		var strength: float = lerpf(0, 0.25, weight)
+		var strength: float = lerpf(0, 0.12, weight)
 		camera_shake(weight)

@@ -35,7 +35,7 @@ func discharge(level: float): # Shoots air out of the vents
 
 func get_pressure(display: bool): # CHANGE THIS FOR A BETTER SYSTEM LATER, RIGHT NOW UST PROPORTIONAL TO WIND SPEED, also prolly restructure because display bool is dumb and shit and stupid but easy
 	var anemometer := get_tree().get_first_node_in_group("anemometer")
-	var pressure: float = anemometer.current_wind_speed
+	var pressure: float = GameManager.wind_speed
 	
 	# between 50 (max pressure) to 150 (lowest pressure)
 	
@@ -50,11 +50,9 @@ func get_pressure(display: bool): # CHANGE THIS FOR A BETTER SYSTEM LATER, RIGHT
 	
 	if num_lights == 0: num_lights = 1
 	
-	if num_lights < 3:
+	if pressure > 80: #change later
 		mat = red
-	elif num_lights < 6:
-		mat = green
-	elif num_lights < 9:
+	else:
 		mat = green
 	
 	for x in range(num_lights):
